@@ -1,0 +1,69 @@
+---
+title: profile.yaml
+description: 世帯情報・勘定科目・明細の取得元
+sidebar:
+  order: 1
+---
+
+全期間で共有する世帯の定義です。最初の `mise run new` で `templates/profile.yaml` からコピーされます。会社員の例は `examples/employee/profile.yaml` にあります。
+
+## household
+
+世帯名・コード番号・代表者・所在地など、表紙とヘッダーに入る情報です。見本の項目をそのまま書き換えてください。
+
+## accounts
+
+`income`、`expense`、`assets`、`liabilities`、`equity`、`cash-flow` の 6 本の木です。並び順がそのまま表の順になります。
+
+```yaml
+accounts:
+  income:
+    - key: "salary"
+      label: "給与収入"
+      role: "stable-income"
+      children:
+        - key: "salary-1"
+          label: "世帯主 給与"
+        - key: "salary-2"
+          label: "配偶者 給与"
+  equity:
+    - key: "revaluation"
+      label: "固定資産評価差額"
+      oci: "固定資産評価差額"
+```
+
+| 項目 | 意味 |
+| --- | --- |
+| `key` | data.yaml で使うキー（英小文字とハイフン、重複不可） |
+| `label` | 表に出る名前 |
+| `short` | 凡例などの短い名前（省略可） |
+| `role` | 書類が意味で参照する科目の目印（下の表） |
+| `oci` | 純資産のうち、その他の包括収支を受ける科目。包括収支計算書での表示名 |
+| `children` | 内訳。上位の科目の金額は子の合計になる |
+
+次の 6 つの `role` を、それぞれ 1 つの科目に付けてください。
+
+| role | 科目 |
+| --- | --- |
+| `cash` | 現金及び預金等 |
+| `investments` | 投資有価証券 |
+| `retained-earnings` | 繰越剰余金 |
+| `valuation` | 評価差額等 |
+| `living-cost` | 生活費 |
+| `stable-income` | 安定収入 |
+
+車両・住宅は見積時価で `assets` に載せ、時価の変動は `oci` のある純資産の科目で受けます。家電・家具などは買ったときに支出にします。
+
+## sources
+
+明細の取得元です。`/collect-statements` が使います。
+
+```yaml
+sources:
+  - name: "○○銀行 普通預金"
+    kind: "bank"
+    url: null
+    feeds: ["cash"]
+```
+
+`feeds` は残高を入れる科目キーです。ID・パスワード・口座番号は書きません。

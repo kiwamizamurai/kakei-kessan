@@ -1,0 +1,27 @@
+[tools]
+typst = "0.15.1"
+
+[tasks.new]
+description = "期間のフォルダを作る（例: mise run new 2026-12）。前回の同じ種類の期間をコピーし、なければ templates/ から"
+run = "scripts/new.sh"
+
+[tasks.build]
+description = "PDF を disclosures/<期間ID>/ に出力（例: mise run build 2026-12）。引数なしで periods/ の全期間、sample で見本、examples で例"
+run = "scripts/compile.sh"
+
+[tasks.watch]
+description = "保存のたびに再ビルド（例: mise run watch 2026-12 earnings-report）"
+run = "scripts/watch.sh"
+
+[tasks.preview]
+description = "ビルドして PNG を disclosures/<期間ID>/preview/ に出力（例: mise run preview 2026-12）"
+run = "scripts/preview.sh"
+
+[tasks.check]
+description = "見本・例・全期間を、警告もエラー扱いでビルド（CI と同じ）"
+env = { STRICT = "1" }
+run = ["scripts/compile.sh sample", "scripts/compile.sh examples", "scripts/compile.sh"]
+
+[tasks.fonts]
+description = "必要なフォントが Typst から見えるか確認"
+run = 'typst fonts | grep -E "Noto (Sans|Serif) CJK JP" || echo "Noto CJK JP フォントが見つかりません（README の「必要なもの」を参照）"'

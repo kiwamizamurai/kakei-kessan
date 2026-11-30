@@ -1,0 +1,140 @@
+household:
+  name: "○○家計"
+  kind: "個人事業主"
+  code: "K0001"
+  english-name: "○○ Household"
+  representative-title: "世帯主"
+  representative-name: "○○　○○"
+  contact: "世帯主（兼務）"
+  tel: "○○○-○○○○-○○○○"
+  address: "○○県○○市○○"
+  meeting: "世帯会議"
+  saving-day: "毎月○日（自動）"
+accounts:
+  income:
+    - key: "business"
+      label: "事業収入"
+      children:
+        - key: "recurring"
+          label: "継続契約（顧問・保守）"
+          short: "継続契約"
+          role: "stable-income"
+        - key: "spot"
+          label: "スポット開発"
+    - key: "dividend"
+      label: "受取配当・利子等"
+      short: "配当・利子等"
+  expense:
+    - key: "living"
+      label: "生活費"
+      role: "living-cost"
+      children:
+        - key: "housing"
+          label: "住居費"
+        - key: "food"
+          label: "食費"
+        - key: "utilities"
+          label: "光熱・通信費"
+        - key: "other-living"
+          label: "その他生活費"
+    - key: "business-expense"
+      label: "事業経費"
+      children:
+        - key: "outsourcing"
+          label: "外注費"
+        - key: "tools"
+          label: "機材・ソフトウェア費"
+        - key: "other-business"
+          label: "その他経費"
+    - key: "tax"
+      label: "税金・社会保険料"
+  assets:
+    - key: "current"
+      label: "流動資産"
+      children:
+        - key: "cash"
+          label: "現金及び預金等"
+          role: "cash"
+        - key: "receivable"
+          label: "未収金"
+        - key: "other-current"
+          label: "その他流動資産"
+    - key: "fixed"
+      label: "固定資産"
+      children:
+        - key: "securities"
+          label: "投資有価証券"
+          role: "investments"
+        - key: "vehicle"
+          label: "車両"
+        - key: "deposit"
+          label: "敷金"
+  liabilities:
+    - key: "card"
+      label: "カード未払金"
+    - key: "loan"
+      label: "借入金"
+  equity:
+    - key: "capital"
+      label: "家計元本"
+    - key: "retained"
+      label: "繰越剰余金"
+      role: "retained-earnings"
+    - key: "valuation"
+      label: "評価差額等"
+      role: "valuation"
+      oci: "投資有価証券評価差額等"
+    - key: "revaluation"
+      label: "固定資産評価差額"
+      oci: "固定資産評価差額"
+  cash-flow:
+    - key: "operating"
+      label: "生活活動によるキャッシュ・フロー"
+      children:
+        - key: "receivable-change"
+          label: "未収金の増減額（△は増加）"
+        - key: "payable-change"
+          label: "未払金の増減額（△は減少）"
+        - key: "other-operating"
+          label: "その他（減価償却費等）"
+    - key: "investing"
+      label: "投資活動によるキャッシュ・フロー"
+      children:
+        - key: "securities-purchase"
+          label: "投資有価証券の取得による支出"
+        - key: "securities-sale"
+          label: "投資有価証券の売却による収入"
+    - key: "financing"
+      label: "財務活動によるキャッシュ・フロー"
+      children:
+        - key: "borrowing"
+          label: "借入れによる収入"
+        - key: "repayment"
+          label: "借入金の返済による支出"
+        - key: "other-financing"
+          label: "その他財務活動"
+sources:
+  - name: "○○銀行 普通預金（生活口座）"
+    kind: "bank"
+    url: null
+    feeds: ["cash"]
+  - name: "△△銀行 普通預金（事業口座）"
+    kind: "bank"
+    url: null
+    feeds: ["cash", "receivable"]
+  - name: "ネット銀行 定期預金"
+    kind: "bank"
+    url: null
+    feeds: ["cash"]
+  - name: "○○証券（NISA・特定口座）"
+    kind: "securities"
+    url: null
+    feeds: ["securities", "cash"]
+  - name: "カードA（生活費）"
+    kind: "card"
+    url: null
+    feeds: ["card"]
+  - name: "カードB（事業経費）"
+    kind: "card"
+    url: null
+    feeds: ["card"]

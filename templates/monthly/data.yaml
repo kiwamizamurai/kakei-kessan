@@ -1,0 +1,118 @@
+period: {year: 2026, month: 11, published: "2026年12月○日", annual-report-due: "2027年2月○日"}
+pl:
+  current:
+    recurring: 340000
+    spot: 220000
+    dividend: 3200
+    housing: 90000
+    food: 68000
+    utilities: 41000
+    other-living: 67000
+    outsourcing: 20000
+    tools: 25000
+    other-business: 10000
+    tax: 45900
+  previous:
+    recurring: 335000
+    spot: 222000
+    dividend: 3000
+    housing: 90000
+    food: 74000
+    utilities: 43000
+    other-living: 78000
+    outsourcing: 25000
+    tools: 25000
+    other-business: 10000
+    tax: 45000
+  budget:
+    income: 550000
+    housing: 90000
+    food: 70000
+    utilities: 42000
+    other-living: 73000
+    business-expense: 60000
+    tax: 45000
+  next-budget: {income: 550000, expense: 380000}
+  last-year: {income: 530000, expense: 450000}
+  ytd:
+    recurring: 3725000
+    spot: 2242000
+    dividend: 76200
+    living: 3531000
+    business-expense: 805000
+    tax: 700900
+  ytd-last-year:
+    recurring: 3560000
+    spot: 2010000
+    dividend: 65000
+    living: 3300000
+    business-expense: 640000
+    tax: 1075000
+other-comprehensive:
+  current: {valuation: 10000, revaluation: -15000}
+  previous: {valuation: -90000, revaluation: -15000}
+  ytd: {valuation: -420000, revaluation: -165000}
+  ytd-last-year: {valuation: -150000, revaluation: -176000}
+bs:
+  current:
+    cash: 1690000
+    receivable: 100000
+    other-current: 50000
+    securities: 2760000
+    vehicle: 1035000
+    card: 243700
+    loan: 150000
+    capital: 2000000
+    retained: 2761300
+    valuation: -555000
+    revaluation: 1035000
+  previous:
+    cash: 1660000
+    receivable: 50000
+    other-current: 50000
+    securities: 2650000
+    vehicle: 1050000
+    card: 260000
+    loan: 150000
+    capital: 2000000
+    retained: 2565000
+    valuation: -565000
+    revaluation: 1050000
+  fiscal-year-start: {assets: 5250000, equity: 4820000}
+cf:
+  current:
+    receivable-change: -50000
+    payable-change: -16300
+    other-operating: 10000
+    securities-purchase: -100000
+    other-financing: -10000
+    opening: 1660000
+  previous:
+    payable-change: -20000
+    other-operating: 10000
+    securities-purchase: -100000
+    other-financing: 10000
+    opening: 1590000
+saving:
+  this-year: {monthly: 100000, current: 100000, ytd: 1100000, plan: 1200000}
+  last-year: {monthly: 80000, current: 80000, ytd: 880000, plan: 960000}
+forecast: {income: 6593000, expense: 5417000}
+last-fiscal-year: {income: 6150000, expense: 5480000}
+basics:
+  members: {current: 1, fiscal-year-start: 1}
+  bank-accounts: {current: 8, fiscal-year-start: 8}
+segment:
+  allocated: ["business-expense"]
+  cost:
+    current: {recurring: 25000, spot: 30000}
+    previous: {recurring: 27000, spot: 33000}
+history:
+  labels: ["25/12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+  rows: ["25年12月", "26年 1月", "26年 2月", "26年 3月", "26年 4月", "26年 5月", "26年 6月", "26年 7月", "26年 8月", "26年 9月", "26年10月", "26年11月"]
+  income: [515000, 535000, 540000, 535000, 545000, 550000, 555000, 550000, 555000, 555000, 560000, 563200]
+  surplus: [50000, 60000, 50000, 70000, 40000, 40000, 50000, 150000, 120000, 60000, 170000, 196300]
+  net-assets: [4820000, 4865000, 4880000, 4905000, 4920000, 4925000, 4940000, 4955000, 4925000, 4985000, 5050000, 5241300]
+  income-by:
+    recurring: [320000, 330000, 325000, 325000, 340000, 340000, 340000, 350000, 350000, 350000, 335000, 340000]
+    spot: [192000, 200000, 210000, 200000, 200000, 205000, 205000, 195000, 200000, 185000, 222000, 220000]
+    dividend: [3000, 5000, 5000, 10000, 5000, 5000, 10000, 5000, 5000, 20000, 3000, 3200]

@@ -1,0 +1,135 @@
+period: {year: 2026, quarter: 3, published: "2026年10月○日", annual-report-due: "2027年2月○日"}
+pl:
+  ytd:
+    recurring: 3050000
+    spot: 1800000
+    dividend: 70000
+    housing: 810000
+    food: 720000
+    utilities: 380000
+    other-living: 1070000
+    outsourcing: 300000
+    tools: 240000
+    other-business: 150000
+    tax: 610000
+  ytd-last-year:
+    recurring: 2900000
+    spot: 1645000
+    dividend: 65000
+    housing: 800000
+    food: 680000
+    utilities: 350000
+    other-living: 1000000
+    outsourcing: 280000
+    tools: 230000
+    other-business: 160000
+    tax: 590000
+  quarter: {business: 1630000, dividend: 30000, living: 990000, business-expense: 140000, tax: 200000}
+  quarter-last-year: {business: 1540000, dividend: 30000, living: 950000, business-expense: 155000, tax: 195000}
+  plan-ytd: {income: 4800000, expense: 4350000}
+other-comprehensive:
+  ytd: {valuation: -340000, revaluation: -135000}
+  ytd-last-year: {valuation: -310000, revaluation: -144000}
+bs:
+  current:
+    cash: 1590000
+    receivable: 50000
+    securities: 2560000
+    vehicle: 1065000
+    deposit: 150000
+    card: 280000
+    loan: 150000
+    capital: 2000000
+    retained: 2395000
+    valuation: -475000
+    revaluation: 1065000
+  fiscal-year-start:
+    cash: 1450000
+    receivable: 450000
+    securities: 2000000
+    vehicle: 1200000
+    deposit: 150000
+    card: 260000
+    loan: 170000
+    capital: 2000000
+    retained: 1755000
+    valuation: -135000
+    revaluation: 1200000
+  last-year-quarter-end:
+    cash: 1380000
+    receivable: 50000
+    securities: 2100000
+    vehicle: 1256000
+    deposit: 150000
+    liabilities: 270000
+    capital: 2000000
+    retained: 1605000
+    valuation: -195000
+    revaluation: 1256000
+cf:
+  ytd:
+    receivable-change: 400000
+    payable-change: 20000
+    securities-purchase: -900000
+    repayment: -20000
+    opening: 1450000
+  ytd-last-year:
+    receivable-change: 460000
+    securities-purchase: -720000
+    repayment: -60000
+    opening: 1180000
+saving:
+  two-years-ago: {monthly: 80000, annual: 960000, balance: 1690000}
+  last-year:
+    monthly: 80000
+    quarters: [240000, 240000, 240000, 240000]
+  this-year:
+    monthly: 100000
+    quarters: [300000, 300000, 300000]
+    plan: 1200000
+  next-year: {monthly: 110000}
+forecast:
+  income: 6593000
+  expense: 5417000
+  remaining: {recurring: 1015000, spot: 649000, dividend: 9200, expense: 1136900, one-off: 150000}
+last-fiscal-year: {income: 6150000, expense: 5480000}
+basics:
+  members: {current: 1, fiscal-year-start: 1}
+  bank-accounts: {current: 8, fiscal-year-start: 8}
+segment:
+  allocated: ["business-expense"]
+  cost:
+    ytd: {recurring: 430000, spot: 260000}
+    ytd-last-year: {recurring: 420000, spot: 250000}
+history:
+  quarters:
+    -
+      - 2025
+      - 1
+    -
+      - 2025
+      - 2
+    -
+      - 2025
+      - 3
+    -
+      - 2025
+      - 4
+    -
+      - 2026
+      - 1
+    -
+      - 2026
+      - 2
+    -
+      - 2026
+      - 3
+  income-by:
+    recurring: [950000, 970000, 980000, 960000, 980000, 1020000, 1050000]
+    spot: [535000, 550000, 560000, 550000, 610000, 610000, 580000]
+    dividend: [15000, 20000, 30000, 30000, 20000, 20000, 30000]
+  expense: [1370000, 1420000, 1300000, 1390000, 1430000, 1520000, 1330000]
+monthly:
+  income: [535000, 540000, 535000, 545000, 550000, 555000, 550000, 555000, 555000]
+  surplus: [60000, 50000, 70000, 40000, 40000, 50000, 150000, 120000, 60000]
+  net-assets: [4865000, 4880000, 4905000, 4920000, 4925000, 4940000, 4955000, 4925000, 4985000]

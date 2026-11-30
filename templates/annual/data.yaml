@@ -1,0 +1,177 @@
+period: {year: 2026, submitted: "2027年2月○日"}
+filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅書斎"}
+pl:
+  current:
+    recurring: 4065000
+    spot: 2449000
+    dividend: 79200
+    housing: 1080000
+    food: 950000
+    utilities: 510000
+    other-living: 1266000
+    outsourcing: 380000
+    tools: 330000
+    other-business: 155000
+    tax: 745900
+  previous:
+    recurring: 3860000
+    spot: 2225000
+    dividend: 65000
+    housing: 1065000
+    food: 897000
+    utilities: 470000
+    other-living: 1318000
+    outsourcing: 420000
+    tools: 360000
+    other-business: 180000
+    tax: 770000
+other-comprehensive:
+  current: {valuation: -340000, revaluation: -180000}
+  previous: {valuation: -250000, revaluation: -200000}
+bs:
+  current:
+    cash: 1826300
+    receivable: 50000
+    securities: 2860000
+    vehicle: 1020000
+    deposit: 150000
+    card: 280000
+    loan: 150000
+    capital: 2000000
+    retained: 2931300
+    valuation: -475000
+    revaluation: 1020000
+  previous:
+    cash: 1450000
+    receivable: 450000
+    securities: 2000000
+    vehicle: 1200000
+    deposit: 150000
+    card: 260000
+    loan: 170000
+    capital: 2000000
+    retained: 1755000
+    valuation: -135000
+    revaluation: 1200000
+cf:
+  current:
+    receivable-change: 400000
+    payable-change: 20000
+    securities-purchase: -1200000
+    repayment: -20000
+    opening: 1450000
+  previous:
+    receivable-change: 60000
+    payable-change: 60000
+    securities-purchase: -960000
+    securities-sale: 400000
+    borrowing: 100000
+    repayment: -60000
+    opening: 1180000
+history:
+  years: [2022, 2023, 2024, 2025, 2026]
+  income: [5300000, 5600000, 5900000, 6150000, 6593200]
+  surplus: [380000, 450000, 580000, 670000, 1176300]
+  other-comprehensive: [-240000, -270000, -280000, -450000, -520000]
+  net-assets: [4120000, 4300000, 4600000, 4820000, 5476300]
+  total-assets: [4450000, 4650000, 4980000, 5250000, 5906300]
+  cash-flow:
+    operating: [880000, 940000, 1030000, 790000, 1596300]
+    investing: [-840000, -900000, -960000, -560000, -1200000]
+    financing: [30000, 60000, 60000, 40000, -20000]
+  cash-end: [950000, 1050000, 1180000, 1450000, 1826300]
+  living-cost: [3450000, 3560000, 3650000, 3750000, 3806000]
+  saving: [840000, 900000, 960000, 960000, 1200000]
+  members: [1, 1, 1, 1, 1]
+segment:
+  allocated: ["business-expense"]
+  cost:
+    current: {recurring: 540000, spot: 325000}
+securities-detail:
+  - name: "投資信託（NISA口座）"
+    cost: 2600000
+    valuation: -380000
+  - name: "投資信託（特定口座）"
+    cost: 735000
+    valuation: -95000
+borrowings:
+  - name: "借入金（○○銀行）"
+    opening: 170000
+    closing: 150000
+    rate: null
+    due: "2027年○月"
+details:
+  cash:
+    - name: "○○銀行 普通預金（生活口座）"
+      amount: 620000
+    - name: "△△銀行 普通預金（事業口座）"
+      amount: 780300
+    - name: "ネット銀行 定期預金（生活防衛資金）"
+      amount: 300000
+    - name: "○○証券 預り金"
+      amount: 126000
+  receivable:
+    - name: "B社（12月分保守料）"
+      amount: 50000
+  card:
+    - name: "カードA（生活費）"
+      amount: 180000
+    - name: "カードB（事業経費）"
+      amount: 100000
+equipment:
+  - category: "住居"
+    name: "賃貸マンション 1LDK（事業兼用）"
+    acquired: "2020年8月"
+    cost: null
+    account: null
+    form: "賃借"
+    note: "家賃85,000円・共益費5,000円／月、敷金150,000円"
+  - category: "車両"
+    name: "普通乗用車（2021年式）"
+    acquired: "2021年4月"
+    cost: 2400000
+    account: "vehicle"
+    form: "所有"
+    note: "通勤・買物・帰省。中古車相場で評価"
+  - category: "事業用機材"
+    name: "ノートPC・モニター"
+    acquired: "2026年5月"
+    cost: 105000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+  - category: "家電"
+    name: "冷蔵庫・洗濯機・エアコン"
+    acquired: "2020年8月"
+    cost: 380000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+  - category: "家具"
+    name: "ベッド・デスク・収納"
+    acquired: "2020年8月"
+    cost: 220000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+equipment-plans:
+  - name: "事業用PCの更新"
+    timing: "2027年3月"
+    budget: 150000
+    funding: "自己資金（事業口座）"
+    note: "現行機の性能不足への対応"
+  - name: "賃貸契約の更新"
+    timing: "2027年8月"
+    budget: 85000
+    funding: "自己資金（生活口座）"
+    note: "更新料（家賃1か月分）"
+  - name: "冷蔵庫の買替"
+    timing: "2027年中"
+    budget: 120000
+    funding: "自己資金（生活口座）"
+    note: "購入から7年。省エネ型へ"
+  - name: "車両の買替の検討"
+    timing: "2029年"
+    budget: 2500000
+    funding: "積立の一部取崩しと下取り"
+    note: "下取り見込み額は時価を参考に毎年見直す"

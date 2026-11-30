@@ -1,0 +1,122 @@
+period: {year: 2026, month: 11, published: "2026年12月○日", annual-report-due: "2027年2月○日"}
+pl:
+  current:
+    salary-1: 380000
+    salary-2: 240000
+    bonus: 0
+    side-job: 30000
+    dividend: 2000
+    housing: 45000
+    food: 85000
+    utilities: 32000
+    childcare: 40000
+    other-living: 70000
+    insurance: 25000
+    tax: 160000
+  previous:
+    salary-1: 380000
+    salary-2: 240000
+    bonus: 0
+    side-job: 20000
+    dividend: 1500
+    housing: 45000
+    food: 90000
+    utilities: 30000
+    childcare: 40000
+    other-living: 76000
+    insurance: 25000
+    tax: 158000
+  budget:
+    income: 640000
+    housing: 45000
+    food: 85000
+    utilities: 32000
+    childcare: 40000
+    other-living: 75000
+    insurance: 25000
+    tax: 158000
+  next-budget: {income: 1400000, expense: 600000}
+  last-year: {income: 610000, expense: 450000}
+  ytd:
+    salary-1: 4180000
+    salary-2: 2640000
+    bonus: 1200000
+    side-job: 250000
+    dividend: 30500
+    living: 3108000
+    insurance: 275000
+    tax: 1982000
+  ytd-last-year:
+    salary-1: 4070000
+    salary-2: 2530000
+    bonus: 1100000
+    side-job: 150000
+    dividend: 22000
+    living: 2900000
+    insurance: 270000
+    tax: 1950000
+other-comprehensive:
+  current: {valuation: 15000}
+  previous: {valuation: -20000}
+  ytd: {valuation: 180000}
+  ytd-last-year: {valuation: 90000}
+bs:
+  current:
+    cash: 2400000
+    securities: 3100000
+    pension: 1800000
+    home: 32000000
+    card: 180000
+    mortgage: 25000000
+    capital: 10000000
+    retained: 3520000
+    valuation: 600000
+  previous:
+    cash: 2433000
+    securities: 2985000
+    pension: 1777000
+    home: 32000000
+    card: 200000
+    mortgage: 25085000
+    capital: 10000000
+    retained: 3325000
+    valuation: 585000
+  fiscal-year-start: {assets: 37124500, equity: 11004500}
+cf:
+  current:
+    payable-change: -20000
+    securities-purchase: -100000
+    pension-contribution: -23000
+    repayment: -85000
+    opening: 2433000
+  previous:
+    payable-change: 10000
+    securities-purchase: -100000
+    pension-contribution: -23000
+    repayment: -85000
+    opening: 2453500
+saving:
+  this-year: {monthly: 123000, current: 123000, ytd: 1353000, plan: 1476000}
+  last-year: {monthly: 100000, current: 100000, ytd: 1100000, plan: 1200000}
+forecast: {income: 9700500, expense: 5965000}
+last-fiscal-year: {income: 9200000, expense: 5700000}
+basics:
+  members: {current: 4, fiscal-year-start: 4}
+  bank-accounts: {current: 6, fiscal-year-start: 6}
+segment:
+  allocated: []
+  cost:
+    current: {}
+    previous: {}
+history:
+  labels: ["25/12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+  rows: ["25年12月", "26年 1月", "26年 2月", "26年 3月", "26年 4月", "26年 5月", "26年 6月", "26年 7月", "26年 8月", "26年 9月", "26年10月", "26年11月"]
+  income: [1725000, 640500, 635500, 653000, 640500, 640500, 1853000, 640500, 645500, 658000, 641500, 652000]
+  surplus: [1125000, 176500, 182500, 184000, 163500, 182500, 1143000, 171500, 154500, 205000, 177500, 195000]
+  net-assets: [11004500, 11211000, 11383500, 11592500, 11776000, 11973500, 13156500, 13353000, 13502500, 13752500, 13910000, 14120000]
+  income-by:
+    salary-1: [370000, 380000, 380000, 380000, 380000, 380000, 380000, 380000, 380000, 380000, 380000, 380000]
+    salary-2: [235000, 240000, 240000, 240000, 240000, 240000, 240000, 240000, 240000, 240000, 240000, 240000]
+    bonus: [1100000, 0, 0, 0, 0, 0, 1200000, 0, 0, 0, 0, 0]
+    side-job: [15000, 20000, 15000, 25000, 20000, 20000, 25000, 20000, 25000, 30000, 20000, 30000]
+    dividend: [5000, 500, 500, 8000, 500, 500, 8000, 500, 500, 8000, 1500, 2000]

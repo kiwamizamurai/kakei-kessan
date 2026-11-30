@@ -1,0 +1,124 @@
+household:
+  name: "△△家計"
+  kind: "会社員・共働き"
+  code: "K0002"
+  english-name: "△△ Household"
+  representative-title: "世帯主"
+  representative-name: "△△　△△"
+  contact: "配偶者（家計担当）"
+  tel: "○○○-○○○○-○○○○"
+  address: "○○県○○市○○"
+  meeting: "家族会議"
+  saving-day: "毎月25日（給与日）"
+accounts:
+  income:
+    - key: "salary"
+      label: "給与収入"
+      role: "stable-income"
+      children:
+        - key: "salary-1"
+          label: "世帯主 給与"
+          short: "世帯主給与"
+        - key: "salary-2"
+          label: "配偶者 給与"
+          short: "配偶者給与"
+    - key: "bonus"
+      label: "賞与"
+    - key: "side-job"
+      label: "副業収入"
+    - key: "dividend"
+      label: "受取配当・利子等"
+      short: "配当・利子等"
+  expense:
+    - key: "living"
+      label: "生活費"
+      role: "living-cost"
+      children:
+        - key: "housing"
+          label: "住宅ローン・管理費"
+        - key: "food"
+          label: "食費"
+        - key: "utilities"
+          label: "光熱・通信費"
+        - key: "childcare"
+          label: "保育・教育費"
+        - key: "other-living"
+          label: "その他生活費"
+    - key: "insurance"
+      label: "保険料"
+    - key: "tax"
+      label: "税金・社会保険料"
+  assets:
+    - key: "current"
+      label: "流動資産"
+      children:
+        - key: "cash"
+          label: "現金及び預金等"
+          role: "cash"
+    - key: "fixed"
+      label: "固定資産"
+      children:
+        - key: "securities"
+          label: "投資有価証券（NISA）"
+          role: "investments"
+        - key: "pension"
+          label: "確定拠出年金"
+        - key: "home"
+          label: "自宅"
+  liabilities:
+    - key: "card"
+      label: "カード未払金"
+    - key: "mortgage"
+      label: "住宅ローン"
+  equity:
+    - key: "capital"
+      label: "家計元本"
+    - key: "retained"
+      label: "繰越剰余金"
+      role: "retained-earnings"
+    - key: "valuation"
+      label: "評価差額等"
+      role: "valuation"
+      oci: "投資有価証券評価差額等"
+    - key: "revaluation"
+      label: "固定資産評価差額"
+      oci: "固定資産評価差額"
+  cash-flow:
+    - key: "operating"
+      label: "生活活動によるキャッシュ・フロー"
+      children:
+        - key: "payable-change"
+          label: "未払金の増減額（△は減少）"
+    - key: "investing"
+      label: "投資活動によるキャッシュ・フロー"
+      children:
+        - key: "securities-purchase"
+          label: "投資有価証券の取得による支出"
+        - key: "pension-contribution"
+          label: "確定拠出年金の拠出"
+    - key: "financing"
+      label: "財務活動によるキャッシュ・フロー"
+      children:
+        - key: "repayment"
+          label: "住宅ローンの返済による支出"
+sources:
+  - name: "○○銀行 普通預金（給与口座）"
+    kind: "bank"
+    url: null
+    feeds: ["cash"]
+  - name: "○○証券（NISA）"
+    kind: "securities"
+    url: null
+    feeds: ["securities"]
+  - name: "確定拠出年金"
+    kind: "pension"
+    url: null
+    feeds: ["pension"]
+  - name: "クレジットカード"
+    kind: "card"
+    url: null
+    feeds: ["card"]
+  - name: "住宅ローン"
+    kind: "loan"
+    url: null
+    feeds: ["mortgage"]

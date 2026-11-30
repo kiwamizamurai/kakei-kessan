@@ -1,0 +1,7 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'ページが見つかりません', template: 'splash', editUrl: false }}>
+  <p>URL を確かめるか、<a href={import.meta.env.BASE_URL.replace(/\/?$/, '/')}>トップページ</a>から探してください。</p>
+</StarlightPage>
