@@ -5,7 +5,11 @@
   </picture>
 </p>
 
-# kakei-kessan
+<p align="center">
+  <a href="https://github.com/kiwamizamurai/kakei-kessan/actions/workflows/build.yml"><img src="https://github.com/kiwamizamurai/kakei-kessan/actions/workflows/build.yml/badge.svg" alt="build"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37352F" alt="License: MIT"></a>
+  <a href="https://typst.app/"><img src="https://img.shields.io/badge/typst-0.15-239DAD" alt="Typst 0.15"></a>
+</p>
 
 家計を上場企業の開示書類の様式で書く Typst テンプレート集です。決算短信、有価証券報告書、決算説明資料の体裁をまねて、世帯の収支・資産・キャッシュ・フローを「決算」としてまとめます。
 
