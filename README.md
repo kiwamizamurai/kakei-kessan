@@ -1,8 +1,6 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/src/assets/brand/logo-dark.svg">
-    <img src="docs/src/assets/brand/logo-light.svg" alt="kakei-kessan" width="330">
-  </picture>
+  <img src="docs/src/assets/brand/logo-light.svg#gh-light-mode-only" alt="kakei-kessan" width="330">
+  <img src="docs/src/assets/brand/logo-dark.svg#gh-dark-mode-only" alt="kakei-kessan" width="330">
 </p>
 
 <p align="center">

@@ -208,3 +208,22 @@ site-search button[data-open-modal] {
 .social-icons a:hover {
   color: var(--sl-color-white);
 }
+
+@media (max-width: 50rem) {
+  .sl-markdown-content table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .sl-markdown-content th,
+  .sl-markdown-content td {
+    min-width: 6.5em;
+  }
+
+  .sl-markdown-content th:first-child,
+  .sl-markdown-content td:first-child {
+    min-width: 4em;
+  }
+}
