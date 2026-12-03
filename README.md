@@ -45,7 +45,7 @@
 | `data.yaml` | その期間の金額（科目ごと）だけ | 毎期 |
 | `earnings-report.typ` など | 書類の文章とレイアウト | 毎期（状況説明の文章） |
 
-書類は特定の科目を知らず、`profile.yaml` の科目の木をたどって表とグラフを組み立てます。合計・比率・増減率はすべて計算で出すので、表の中や書類どうしで数値が食い違いません。見本はフリーランス世帯（`templates/`）と会社員の共働き世帯（`examples/employee/`）の 2 つです。
+書類は特定の科目を知らず、`profile.yaml` の科目の木をたどって表とグラフを組み立てます。合計・比率・増減率はすべて計算で出すので、表の中や書類どうしで数値が食い違いません。見本はフリーランス世帯（`examples/freelance/`）と会社員の共働き世帯（`examples/employee/`）の 2 つです。書類のひな形（`.typ`）は `templates/` にあり、両方の見本が同じひな形を使います。
 
 ## はじめかた
 
@@ -53,10 +53,13 @@
 
 ```sh
 mise install
-mise run new 2026-11        # periods/profile.yaml と periods/2026-11/ ができる
-# periods/profile.yaml に自分の科目を、periods/2026-11/data.yaml に金額を書く
+mise run new 2026-11        # periods/2026-11/ に書類（.typ）ができる
+cp examples/freelance/profile.yaml periods/profile.yaml            # 最初の 1 回だけ。見本をもとに自分の科目を書く
+cp examples/freelance/monthly/data.yaml periods/2026-11/data.yaml  # 見本をもとにその月の金額を書く
 mise run build 2026-11      # disclosures/2026-11/ に PDF
 ```
+
+翌月からは `mise run new 2026-12` が前月の `data.yaml` と書類を複製します（`periods/profile.yaml` は全期間で共有）。
 
 必要なもの（mise、Noto CJK フォント）、毎回の流れ、profile と data の書き方、コマンドの一覧は、ドキュメントサイトにまとめています。
 

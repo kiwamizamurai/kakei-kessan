@@ -6,14 +6,14 @@
 
 | ディレクトリ | 中身 | git |
 | --- | --- | --- |
-| `templates/` | ひな形（架空のフリーランス世帯のサンプル）。`profile.yaml` と、種類ごとの `monthly/` `quarterly/` `annual/` | 管理する |
+| `templates/` | 書類のひな形（種類ごとの `monthly/` `quarterly/` `annual/` の `.typ` だけ） | 管理する |
 | `lib/` | 共通部品 | 管理する |
-| `examples/<名前>/` | 別の世帯の例（`profile.yaml` と種類ごとの `data.yaml`）。書類は `templates/` のものを使う | 管理する |
+| `examples/<名前>/` | 世帯の見本（架空）。`profile.yaml` と種類ごとの `data.yaml`。書類は `templates/` のものを使う | 管理する |
 | `periods/` | 利用者自身の決算。`profile.yaml` と期間ごとのフォルダ | 既定で管理外（`.gitkeep` のみ） |
 | `disclosures/` | ビルドした PDF と PNG | 管理外（`.gitkeep` のみ） |
 | `.work/` | 例のビルド用の一時フォルダ | 管理外 |
 
-- 利用者の決算は `periods/` で作る。`templates/` を直接書き換えて自分の決算にしない。
+- 利用者の決算は `periods/` で作る。`templates/`（ひな形の書類）を直接書き換えて自分の決算にしない。
 - `periods/` と `disclosures/` には実在の家計の数値が入る。中身を commit・push・外部送信しない。ユーザーが明示的に頼んだ場合も、リポジトリが非公開かどうかを先に確認する。
 
 ## 期間 ID と書類
@@ -26,7 +26,7 @@
 
 - 年は暦年。月は 2 桁ゼロ埋め。
 - 書類のファイル名は公式英訳に合わせている（決算短信 = JPX の Earnings Report、有価証券報告書 = 開示府令英訳の Annual Securities Report）。名前を変えない。ビルドスクリプトがこの名前で探す。
-- `periods/profile.yaml` は全期間で共有する。最初の `mise run new` で `templates/profile.yaml` からコピーされる。
+- `periods/profile.yaml` は全期間で共有する。最初に利用者が用意する（見本の `examples/freelance/profile.yaml` が手本）。`mise run new` は作らない。
 
 ## 出力ファイル名
 
@@ -43,7 +43,7 @@
 
 | やること | コマンド |
 | --- | --- |
-| 新しい期間を始める | `mise run new <期間ID>`（同じ種類の直前の期間をコピー。なければ `templates/<種類>/`） |
+| 新しい期間を始める | `mise run new <期間ID>`（同じ種類の直前の期間を複製。最初の期間は書類を `templates/<種類>/` からコピーし、`profile`・`data` は利用者が用意） |
 | PDF を作る | `mise run build [<期間ID>…\|sample\|examples]`（引数なしで全期間） |
 | 保存ごとに再ビルド | `mise run watch <期間ID> <書類名>` |
 | 見た目を確認 | `mise run preview <期間ID\|sample> [書類名]` |

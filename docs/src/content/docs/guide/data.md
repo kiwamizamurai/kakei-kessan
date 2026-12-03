@@ -31,7 +31,7 @@ other-comprehensive:
 
 ## キー
 
-`<科目>` は末端の科目キーと金額の辞書です。見本は `templates/<種類>/data.yaml` にあります。
+`<科目>` は末端の科目キーと金額の辞書です。見本は `examples/freelance/<種類>/data.yaml` にあります。
 
 ### 月次
 

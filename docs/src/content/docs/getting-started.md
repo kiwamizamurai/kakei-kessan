@@ -20,7 +20,14 @@ mise run build sample   # 見本を disclosures/sample/ にビルド
 ## 3. 最初の決算
 
 ```sh
-mise run new 2026-11      # periods/profile.yaml と periods/2026-11/ ができる
+mise run new 2026-11      # periods/2026-11/ に書類（.typ）ができる
+```
+
+最初の 1 回だけ、見本をもとに自分の `profile.yaml` と最初の `data.yaml` を用意します。
+
+```sh
+cp examples/freelance/profile.yaml periods/profile.yaml            # 世帯情報と勘定科目
+cp examples/freelance/monthly/data.yaml periods/2026-11/data.yaml  # その月の金額
 ```
 
 1. `periods/profile.yaml` に自分の科目を書く（[profile.yaml](../guide/profile/)）
@@ -28,7 +35,7 @@ mise run new 2026-11      # periods/profile.yaml と periods/2026-11/ ができ�
 3. 書類の文章を書き換える
 4. `mise run build 2026-11` で `disclosures/2026-11/` に PDF ができる
 
-Claude Code を使うと、2 と 3 を任せられます（[AI で決算する](../guide/ai/)）。
+翌月からは `mise run new 2026-12` が前月の `data.yaml` と書類を複製します（`periods/profile.yaml` は全期間で共有）。Claude Code を使うと、2 と 3 を任せられます（[AI で決算する](../guide/ai/)）。
 
 ## コマンド
 
