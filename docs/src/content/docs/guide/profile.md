@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-全期間で共有する世帯の定義です。最初に自分で用意します（見本の `examples/freelance/profile.yaml` をコピーするのが早い）。会社員の例は `examples/employee/profile.yaml` にあります。
+全期間で共有する世帯の定義です。最初に自分で用意します（見本の `examples/freelance/profile.yaml` をコピーするのが早い）。自分の家計に近い見本を手本にしてください。`examples/` には個人事業主（`freelance`）・会社員の共働き（`employee`）・会社員の単身（`single`）・会社員の片働き（`single-income`）・学生の一人暮らし（`student`）の 5 世帯があります。
 
 ## household
 

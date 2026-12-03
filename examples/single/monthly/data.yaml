@@ -1,0 +1,103 @@
+period: {year: 2026, month: 11, published: "2026年12月○日", annual-report-due: "2027年2月○日"}
+pl:
+  current:
+    salary: 300000
+    bonus: 0
+    dividend: 1500
+    rent: 72000
+    food: 43000
+    utilities: 21000
+    other-living: 50000
+    insurance: 8000
+    tax: 70000
+  previous:
+    salary: 300000
+    bonus: 0
+    dividend: 500
+    rent: 72000
+    food: 46000
+    utilities: 19000
+    other-living: 54000
+    insurance: 8000
+    tax: 69000
+  budget:
+    income: 301000
+    rent: 72000
+    food: 45000
+    utilities: 20000
+    other-living: 52000
+    insurance: 8000
+    tax: 70000
+  next-budget: {income: 780000, expense: 290000}
+  last-year: {income: 290000, expense: 262000}
+  ytd:
+    salary: 3300000
+    bonus: 460000
+    dividend: 11000
+    living: 2055000
+    insurance: 88000
+    tax: 830000
+  ytd-last-year:
+    salary: 3190000
+    bonus: 440000
+    dividend: 8000
+    living: 2010000
+    insurance: 86000
+    tax: 800000
+other-comprehensive:
+  current: {valuation: 8000}
+  previous: {valuation: -5000}
+  ytd: {valuation: 95000}
+  ytd-last-year: {valuation: 60000}
+bs:
+  current:
+    cash: 1600000
+    securities: 1900000
+    card: 60000
+    student-loan: 1500000
+    capital: 500000
+    retained: 1320000
+    valuation: 120000
+  previous:
+    cash: 1617500
+    securities: 1862000
+    card: 70000
+    student-loan: 1515000
+    capital: 500000
+    retained: 1282500
+    valuation: 112000
+  fiscal-year-start: {assets: 2767000, equity: 1047000}
+cf:
+  current:
+    payable-change: -10000
+    securities-purchase: -30000
+    loan-repayment: -15000
+    opening: 1617500
+  previous:
+    payable-change: 5000
+    securities-purchase: -30000
+    loan-repayment: -15000
+    opening: 1625000
+saving:
+  this-year: {monthly: 30000, current: 30000, ytd: 330000, plan: 360000}
+  last-year: {monthly: 25000, current: 25000, ytd: 275000, plan: 300000}
+forecast: {income: 4560000, expense: 3270000}
+last-fiscal-year: {income: 4350000, expense: 3100000}
+basics:
+  members: {current: 1, fiscal-year-start: 1}
+  bank-accounts: {current: 3, fiscal-year-start: 3}
+segment:
+  allocated: []
+  cost:
+    current: {}
+    previous: {}
+history:
+  labels: ["25/12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+  rows: ["25年12月", "26年 1月", "26年 2月", "26年 3月", "26年 4月", "26年 5月", "26年 6月", "26年 7月", "26年 8月", "26年 9月", "26年10月", "26年11月"]
+  income: [751000, 300500, 300500, 302000, 300500, 300500, 762000, 300500, 300500, 302000, 300500, 301500]
+  surplus: [300000, 33000, 35000, 36000, 34000, 35000, 450000, 33000, 34000, 38000, 32500, 37500]
+  net-assets: [1047000, 1085000, 1122000, 1159000, 1195000, 1232000, 1690000, 1726000, 1764000, 1805000, 1894500, 1940000]
+  income-by:
+    salary: [300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000]
+    bonus: [450000, 0, 0, 0, 0, 0, 460000, 0, 0, 0, 0, 0]
+    dividend: [1000, 500, 500, 2000, 500, 500, 2000, 500, 500, 2000, 500, 1500]

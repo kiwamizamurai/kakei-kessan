@@ -5,7 +5,7 @@
 ## 構成
 
 - `templates/`：書類の空のひな形（`monthly/` `quarterly/` `annual/` の `.typ` だけ。表・グラフはデータ駆動、文章は `〔…〕` のプレースホルダ）
-- `examples/`：世帯の見本（`freelance/` フリーランス・`employee/` 会社員。各 `profile.yaml`・種類ごとの `data.yaml`・専用の書類（`.typ`。文章は世帯ごとに書き下ろし））
+- `examples/`：世帯の見本（`freelance/` 個人事業主・`employee/` 会社員の共働き・`single/` 会社員の単身・`single-income/` 会社員の片働き・子あり・`student/` 学生の一人暮らし。各 `profile.yaml`・種類ごとの `data.yaml`・専用の書類（`.typ`。文章は世帯ごとに書き下ろし））
 - `lib/`：共通部品（theme・format・period・ledger・report・chart・slides）
 - `periods/`：利用者の決算（git 管理外）
 - `disclosures/`：出力 PDF・PNG（git 管理外）

@@ -1,0 +1,124 @@
+period: {year: 2026, submitted: "2027年2月○日"}
+filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+pl:
+  current:
+    salary: 3600000
+    bonus: 940000
+    dividend: 13000
+    rent: 864000
+    food: 528000
+    utilities: 252000
+    other-living: 636000
+    insurance: 96000
+    tax: 920000
+  previous:
+    salary: 3480000
+    bonus: 860000
+    dividend: 10000
+    living: 2180000
+    insurance: 92000
+    tax: 828000
+other-comprehensive:
+  current: {valuation: 40000}
+  previous: {valuation: 60000}
+bs:
+  current:
+    cash: 2019000
+    securities: 1875000
+    card: 65000
+    student-loan: 1485000
+    capital: 500000
+    retained: 1779000
+    valuation: 65000
+  previous:
+    cash: 1292000
+    securities: 1475000
+    card: 55000
+    student-loan: 1665000
+    capital: 500000
+    retained: 522000
+    valuation: 25000
+cf:
+  current:
+    payable-change: 10000
+    securities-purchase: -360000
+    loan-repayment: -180000
+    opening: 1292000
+  previous:
+    payable-change: 5000
+    securities-purchase: -383000
+    loan-repayment: -180000
+    opening: 600000
+history:
+  years: [2024, 2025, 2026]
+  income: [4150000, 4350000, 4553000]
+  surplus: [800000, 1250000, 1257000]
+  other-comprehensive: [30000, 60000, 40000]
+  net-assets: [-263000, 1047000, 2344000]
+  total-assets: [1632000, 2767000, 3894000]
+  cash-flow:
+    operating: [900000, 1255000, 1267000]
+    investing: [-300000, -383000, -360000]
+    financing: [-200000, -180000, -180000]
+  cash-end: [600000, 1292000, 2019000]
+  living-cost: [2100000, 2180000, 2280000]
+  saving: [300000, 383000, 360000]
+  members: [1, 1, 1]
+segment:
+  allocated: []
+  cost:
+    current: {}
+securities-detail:
+  - name: "投資信託（つみたてNISA・全世界株式インデックス）"
+    cost: 1810000
+    valuation: 65000
+borrowings:
+  - name: "奨学金（日本学生支援機構 第二種）"
+    opening: 1665000
+    closing: 1485000
+    rate: null
+    due: "2033年3月"
+details:
+  cash:
+    - name: "○○銀行 普通預金（生活口座）"
+      amount: 1200000
+    - name: "△△銀行 普通預金（給与振込）"
+      amount: 519000
+    - name: "ネット銀行 定期預金（生活防衛資金）"
+      amount: 300000
+  securities:
+    - name: "投資信託（つみたてNISA）"
+      amount: 1875000
+equipment:
+  - category: "住居"
+    name: "賃貸アパート 1K"
+    acquired: "2024年4月"
+    cost: null
+    account: null
+    form: "賃借"
+    note: "家賃72,000円／月、敷金72,000円"
+  - category: "器具備品"
+    name: "ノートパソコン"
+    acquired: "2026年3月"
+    cost: 180000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+  - category: "家電"
+    name: "冷蔵庫・洗濯機ほか"
+    acquired: "2024年4月"
+    cost: 220000
+    account: null
+    form: "所有"
+    note: "入居時に購入。取得時に費用処理"
+equipment-plans:
+  - name: "ノートパソコンの更新"
+    timing: "2028年中"
+    budget: 200000
+    funding: "自己資金"
+    note: "購入から4年を目安に更新"
+  - name: "賃貸契約の更新"
+    timing: "2028年4月"
+    budget: 72000
+    funding: "自己資金"
+    note: "更新料（家賃1か月分）"

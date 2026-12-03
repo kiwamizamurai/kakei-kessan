@@ -1,0 +1,90 @@
+period: {year: 2026, quarter: 3, published: "2026年10月○日", annual-report-due: "2027年2月○日"}
+pl:
+  ytd:
+    allowance: 648000
+    part-time: 494000
+    living: 1245000
+    insurance: 18000
+  ytd-last-year:
+    allowance: 630000
+    part-time: 460000
+    living: 1180000
+    insurance: 16000
+  quarter:
+    allowance: 216000
+    part-time: 162000
+    living: 416000
+    insurance: 6000
+  quarter-last-year:
+    allowance: 210000
+    part-time: 155000
+    living: 400000
+    insurance: 6000
+  plan-ytd: {income: 1150000, expense: 1255000}
+other-comprehensive:
+  ytd: {valuation: 6000}
+  ytd-last-year: {valuation: 4000}
+bs:
+  current:
+    cash: 301000
+    securities: 154000
+    card: 18000
+    student-loan: 670000
+    capital: 100000
+    retained: -343000
+    valuation: 10000
+  fiscal-year-start:
+    cash: 321000
+    securities: 121000
+    card: 25000
+    student-loan: 535000
+    capital: 100000
+    retained: -222000
+    valuation: 4000
+  last-year-quarter-end:
+    cash: 310000
+    securities: 100000
+    card: 24000
+    student-loan: 580000
+    capital: 100000
+    retained: -300000
+    valuation: 6000
+cf:
+  ytd:
+    payable-change: -7000
+    securities-purchase: -27000
+    scholarship-proceeds: 135000
+    opening: 321000
+  ytd-last-year:
+    payable-change: -5000
+    securities-purchase: -20000
+    scholarship-proceeds: 120000
+    opening: 300000
+saving:
+  two-years-ago: {monthly: 1000, annual: 12000, balance: 60000}
+  last-year: {monthly: 2000, quarters: [6000, 6000, 6000, 6000]}
+  this-year: {monthly: 3000, quarters: [9000, 9000, 9000], plan: 36000}
+  next-year: {monthly: 3000}
+forecast:
+  income: 1539000
+  expense: 1702000
+  remaining: {allowance: 216000, part-time: 181000, expense: 439000}
+last-fiscal-year: {income: 1450000, expense: 1600000}
+basics:
+  members: {current: 1, fiscal-year-start: 1}
+  bank-accounts: {current: 2, fiscal-year-start: 2}
+segment:
+  allocated: []
+  cost:
+    ytd: {}
+    ytd-last-year: {}
+history:
+  quarters: [[2024, 4], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 1], [2026, 2], [2026, 3]]
+  expense: [405000, 400000, 410000, 406000, 415000, 417000, 424000, 422000]
+  income-by:
+    allowance: [210000, 210000, 210000, 210000, 210000, 216000, 216000, 216000]
+    part-time: [150000, 148000, 160000, 155000, 158000, 162000, 170000, 162000]
+monthly:
+  income: [124000, 126000, 128000, 122000, 130000, 134000, 125000, 127000, 126000]
+  surplus: [-17000, -12000, -10000, -18000, -11000, -9000, -16000, -13000, -15000]
+  net-assets: [-134000, -145500, -155000, -172000, -182500, -190500, -206000, -218500, -233000]

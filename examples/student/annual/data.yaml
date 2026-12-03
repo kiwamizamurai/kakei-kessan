@@ -1,0 +1,109 @@
+period: {year: 2026, submitted: "2027年2月○日"}
+filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+pl:
+  current:
+    allowance: 864000
+    part-time: 675000
+    rent: 672000
+    food: 444000
+    utilities: 155000
+    books: 90000
+    other-living: 317000
+    insurance: 24000
+  previous:
+    allowance: 840000
+    part-time: 610000
+    rent: 648000
+    food: 432000
+    utilities: 150000
+    books: 85000
+    other-living: 263000
+    insurance: 22000
+other-comprehensive:
+  current: {valuation: 9000}
+  previous: {valuation: 7000}
+bs:
+  current:
+    cash: 297000
+    securities: 166000
+    card: 20000
+    student-loan: 715000
+    capital: 100000
+    retained: -385000
+    valuation: 13000
+  previous:
+    cash: 321000
+    securities: 121000
+    card: 25000
+    student-loan: 535000
+    capital: 100000
+    retained: -222000
+    valuation: 4000
+cf:
+  current:
+    payable-change: -5000
+    securities-purchase: -36000
+    scholarship-proceeds: 180000
+    opening: 321000
+  previous:
+    payable-change: -3000
+    securities-purchase: -24000
+    scholarship-proceeds: 170000
+    opening: 328000
+history:
+  years: [2024, 2025, 2026]
+  income: [1380000, 1450000, 1539000]
+  surplus: [-140000, -150000, -163000]
+  other-comprehensive: [5000, 7000, 9000]
+  net-assets: [25000, -118000, -272000]
+  total-assets: [380000, 442000, 463000]
+  cash-flow:
+    operating: [-130000, -153000, -168000]
+    investing: [-15000, -24000, -36000]
+    financing: [150000, 170000, 180000]
+  cash-end: [328000, 321000, 297000]
+  living-cost: [1500000, 1578000, 1678000]
+  saving: [12000, 24000, 36000]
+  members: [1, 1, 1]
+segment:
+  allocated: []
+  cost:
+    current: {}
+securities-detail:
+  - name: "投資信託（NISA）"
+    cost: 153000
+    valuation: 13000
+borrowings:
+  - name: "奨学金（貸与・日本学生支援機構）"
+    opening: 535000
+    closing: 715000
+    rate: null
+    due: "2037年○月"
+details:
+  cash:
+    - name: "○○銀行 普通預金（仕送り・アルバイト口座）"
+      amount: 297000
+  securities:
+    - name: "投資信託（NISA）"
+      amount: 166000
+equipment:
+  - category: "器具備品"
+    name: "パソコン"
+    acquired: "2025年○月"
+    cost: 130000
+    account: null
+    form: "所有"
+    note: "学業に使用。取得時に費用処理"
+  - category: "器具備品"
+    name: "家具・家電一式"
+    acquired: "―"
+    cost: 150000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+equipment-plans:
+  - name: "パソコンの更新"
+    timing: "卒業後"
+    budget: 150000
+    funding: "自己資金"
+    note: "就労後の更新を想定"
