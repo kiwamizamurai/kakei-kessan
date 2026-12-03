@@ -1,0 +1,117 @@
+period: {year: 2026, quarter: 3, published: "2026年10月○日", annual-report-due: "2027年2月○日"}
+pl:
+  ytd:
+    salary-1: 3420000
+    salary-2: 2160000
+    bonus: 1200000
+    side-job: 200000
+    dividend: 27000
+    living: 2430000
+    insurance: 225000
+    tax: 1789000
+  ytd-last-year:
+    salary-1: 3330000
+    salary-2: 2115000
+    bonus: 1100000
+    side-job: 150000
+    dividend: 24000
+    living: 2350000
+    insurance: 220000
+    tax: 1720000
+  quarter:
+    salary-1: 1140000
+    salary-2: 720000
+    bonus: 0
+    side-job: 75000
+    dividend: 9000
+    living: 810000
+    insurance: 75000
+    tax: 528000
+  quarter-last-year:
+    salary-1: 1110000
+    salary-2: 705000
+    bonus: 0
+    side-job: 60000
+    dividend: 8000
+    living: 780000
+    insurance: 73000
+    tax: 510000
+  plan-ytd: {income: 6975000, expense: 4500000}
+other-comprehensive:
+  ytd: {valuation: 185000}
+  ytd-last-year: {valuation: 90000}
+bs:
+  current:
+    cash: 2428500
+    securities: 2905000
+    pension: 1754000
+    home: 32000000
+    card: 165000
+    mortgage: 25170000
+    capital: 10000000
+    retained: 3147500
+    valuation: 605000
+  fiscal-year-start:
+    cash: 1757500
+    securities: 1820000
+    pension: 1547000
+    home: 32000000
+    card: 185000
+    mortgage: 25935000
+    capital: 10000000
+    retained: 584500
+    valuation: 420000
+  last-year-quarter-end:
+    cash: 1790000
+    securities: 1480000
+    pension: 1340000
+    home: 32000000
+    card: 170000
+    mortgage: 26190000
+    capital: 10000000
+    retained: 20000
+    valuation: 230000
+cf:
+  ytd:
+    payable-change: -20000
+    securities-purchase: -900000
+    pension-contribution: -207000
+    repayment: -765000
+    opening: 1757500
+  ytd-last-year:
+    payable-change: 10000
+    securities-purchase: -720000
+    pension-contribution: -180000
+    repayment: -765000
+    opening: 1016000
+saving:
+  two-years-ago: {monthly: 100000, annual: 1200000, balance: 5000000}
+  last-year: {monthly: 100000, quarters: [300000, 300000, 300000, 300000]}
+  this-year: {monthly: 123000, quarters: [369000, 369000, 369000], plan: 1476000}
+  next-year: {monthly: 140000}
+forecast:
+  income: 9700500
+  expense: 5965000
+  remaining: {salary-1: 1140000, salary-2: 720000, bonus: 760000, side-job: 70000, dividend: 3500, expense: 1521000}
+last-fiscal-year: {income: 9200000, expense: 5700000}
+basics:
+  members: {current: 4, fiscal-year-start: 4}
+  bank-accounts: {current: 6, fiscal-year-start: 6}
+segment:
+  allocated: []
+  cost:
+    ytd: {}
+    ytd-last-year: {}
+history:
+  quarters: [[2024, 4], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 1], [2026, 2], [2026, 3]]
+  expense: [1550000, 1420000, 1500000, 1430000, 1560000, 1450000, 1580000, 1413000]
+  income-by:
+    salary-1: [1110000, 1110000, 1110000, 1110000, 1110000, 1140000, 1140000, 1140000]
+    salary-2: [705000, 705000, 705000, 705000, 705000, 720000, 720000, 720000]
+    bonus: [1100000, 0, 1100000, 0, 1100000, 0, 1200000, 0]
+    side-job: [50000, 55000, 60000, 60000, 65000, 60000, 65000, 75000]
+    dividend: [8000, 1500, 9000, 8000, 8000, 9000, 9000, 9000]
+monthly:
+  income: [640500, 635500, 653000, 640500, 640500, 1853000, 640500, 645500, 658000]
+  surplus: [176500, 182500, 184000, 163500, 182500, 1143000, 171500, 154500, 205000]
+  net-assets: [11211000, 11383500, 11592500, 11776000, 11973500, 13156500, 13353000, 13502500, 13752500]

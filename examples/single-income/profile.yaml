@@ -1,0 +1,105 @@
+household:
+  name: "◇◇家計"
+  kind: "会社員・片働き"
+  code: "K0004"
+  english-name: "◇◇ Household"
+  representative-title: "世帯主"
+  representative-name: "◇◇　◇◇"
+  contact: "配偶者（家計担当）"
+  tel: "○○○-○○○○-○○○○"
+  address: "○○県○○市○○"
+  meeting: "家族会議"
+  saving-day: "毎月25日（給与日）"
+accounts:
+  income:
+    - key: "salary"
+      label: "給与収入"
+      role: "stable-income"
+    - key: "bonus"
+      label: "賞与"
+    - key: "allowance"
+      label: "児童手当等"
+      short: "児童手当"
+    - key: "dividend"
+      label: "受取配当・利子等"
+      short: "配当・利子等"
+  expense:
+    - key: "living"
+      label: "生活費"
+      role: "living-cost"
+      children:
+        - key: "rent"
+          label: "家賃"
+        - key: "food"
+          label: "食費"
+        - key: "utilities"
+          label: "光熱・通信費"
+        - key: "education"
+          label: "教育費"
+        - key: "other-living"
+          label: "その他生活費"
+    - key: "insurance"
+      label: "保険料"
+    - key: "tax"
+      label: "税金・社会保険料"
+  assets:
+    - key: "current"
+      label: "流動資産"
+      children:
+        - key: "cash"
+          label: "現金及び預金等"
+          role: "cash"
+    - key: "fixed"
+      label: "固定資産"
+      children:
+        - key: "securities"
+          label: "投資有価証券（NISA）"
+          role: "investments"
+  liabilities:
+    - key: "card"
+      label: "カード未払金"
+    - key: "auto-loan"
+      label: "自動車ローン"
+  equity:
+    - key: "capital"
+      label: "家計元本"
+    - key: "retained"
+      label: "繰越剰余金"
+      role: "retained-earnings"
+    - key: "valuation"
+      label: "評価差額等"
+      role: "valuation"
+      oci: "投資有価証券評価差額等"
+  cash-flow:
+    - key: "operating"
+      label: "生活活動によるキャッシュ・フロー"
+      children:
+        - key: "payable-change"
+          label: "未払金の増減額（△は減少）"
+    - key: "investing"
+      label: "投資活動によるキャッシュ・フロー"
+      children:
+        - key: "securities-purchase"
+          label: "投資有価証券の取得による支出"
+    - key: "financing"
+      label: "財務活動によるキャッシュ・フロー"
+      children:
+        - key: "loan-repayment"
+          label: "自動車ローンの返済による支出"
+sources:
+  - name: "○○銀行 普通預金（給与口座）"
+    kind: "bank"
+    url: null
+    feeds: ["cash"]
+  - name: "○○証券（NISA）"
+    kind: "securities"
+    url: null
+    feeds: ["securities"]
+  - name: "クレジットカード"
+    kind: "card"
+    url: null
+    feeds: ["card"]
+  - name: "○○銀行（自動車ローン）"
+    kind: "loan"
+    url: null
+    feeds: ["auto-loan"]

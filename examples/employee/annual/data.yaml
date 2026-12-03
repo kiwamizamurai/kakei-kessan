@@ -1,0 +1,142 @@
+period: {year: 2026, submitted: "2027年2月○日"}
+filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+pl:
+  current:
+    salary-1: 4560000
+    salary-2: 2880000
+    bonus: 1958000
+    side-job: 270000
+    dividend: 32500
+    housing: 540000
+    food: 1020000
+    utilities: 384000
+    childcare: 480000
+    other-living: 840000
+    insurance: 300000
+    tax: 2401000
+  previous:
+    salary-1: 4440000
+    salary-2: 2820000
+    bonus: 1700000
+    side-job: 220000
+    dividend: 20000
+    living: 3150000
+    insurance: 288000
+    tax: 2262000
+other-comprehensive:
+  current: {valuation: 200000, revaluation: 500000}
+  previous: {valuation: 120000, revaluation: 0}
+bs:
+  current:
+    cash: 2992000
+    securities: 3220000
+    pension: 1823000
+    home: 32500000
+    card: 180000
+    mortgage: 24915000
+    capital: 10000000
+    retained: 4320000
+    valuation: 620000
+    revaluation: 500000
+  previous:
+    cash: 1757500
+    securities: 1820000
+    pension: 1547000
+    home: 32000000
+    card: 185000
+    mortgage: 25935000
+    capital: 10000000
+    retained: 584500
+    valuation: 420000
+    revaluation: 0
+cf:
+  current:
+    payable-change: -5000
+    securities-purchase: -1200000
+    pension-contribution: -276000
+    repayment: -1020000
+    opening: 1757500
+  previous:
+    payable-change: 10000
+    securities-purchase: -1000000
+    pension-contribution: -240000
+    repayment: -1020000
+    opening: 507500
+history:
+  years: [2024, 2025, 2026]
+  income: [8800000, 9200000, 9700500]
+  surplus: [3100000, 3500000, 3735500]
+  other-comprehensive: [90000, 120000, 700000]
+  net-assets: [7384500, 11004500, 15440000]
+  total-assets: [35500000, 37124500, 40535000]
+  cash-flow:
+    operating: [3000000, 3510000, 3730500]
+    investing: [-1100000, -1240000, -1476000]
+    financing: [-1020000, -1020000, -1020000]
+  cash-end: [507500, 1757500, 2992000]
+  living-cost: [3100000, 3150000, 3264000]
+  saving: [1000000, 1240000, 1476000]
+  members: [4, 4, 4]
+segment:
+  allocated: []
+  cost:
+    current: {}
+securities-detail:
+  - name: "投資信託（つみたてNISA）"
+    cost: 2100000
+    valuation: 400000
+  - name: "投資信託（特定口座）"
+    cost: 500000
+    valuation: 220000
+borrowings:
+  - name: "住宅ローン（○○銀行）"
+    opening: 25935000
+    closing: 24915000
+    rate: null
+    due: "2045年○月"
+details:
+  cash:
+    - name: "○○銀行 普通預金（給与口座）"
+      amount: 2200000
+    - name: "△△銀行 普通預金"
+      amount: 492000
+    - name: "ネット銀行 定期預金（生活防衛資金）"
+      amount: 300000
+  securities:
+    - name: "投資信託（つみたてNISA）"
+      amount: 2500000
+    - name: "投資信託（特定口座）"
+      amount: 720000
+equipment:
+  - category: "住居"
+    name: "自宅（分譲マンション 3LDK）"
+    acquired: "2021年3月"
+    cost: 32000000
+    account: "home"
+    form: "所有"
+    note: "見積時価基準32,000,000円。路線価等に基づき毎年見直し"
+  - category: "器具備品"
+    name: "家電・家具一式"
+    acquired: "2021年3月"
+    cost: 800000
+    account: null
+    form: "所有"
+    note: "入居時に購入。取得時に費用処理"
+  - category: "器具備品"
+    name: "パソコン等"
+    acquired: "2026年4月"
+    cost: 150000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+equipment-plans:
+  - name: "マンションの計画修繕"
+    timing: "2029年"
+    budget: 1500000
+    funding: "自己資金（修繕積立）"
+    note: "外壁・設備の修繕に備える"
+  - name: "自動車の購入検討"
+    timing: "2028年"
+    budget: 2000000
+    funding: "自己資金と一部ローン"
+    note: "子の成長に伴う検討"

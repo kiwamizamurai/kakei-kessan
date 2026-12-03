@@ -1,0 +1,99 @@
+period: {year: 2026, quarter: 3, published: "2026年10月○日", annual-report-due: "2027年2月○日"}
+pl:
+  ytd:
+    salary: 2700000
+    bonus: 460000
+    dividend: 9000
+    living: 1689000
+    insurance: 72000
+    tax: 680000
+  ytd-last-year:
+    salary: 2610000
+    bonus: 450000
+    dividend: 8000
+    living: 1635000
+    insurance: 69000
+    tax: 650000
+  quarter:
+    salary: 900000
+    bonus: 0
+    dividend: 3000
+    living: 561000
+    insurance: 24000
+    tax: 207000
+  quarter-last-year:
+    salary: 870000
+    bonus: 0
+    dividend: 2500
+    living: 548000
+    insurance: 23000
+    tax: 198000
+  plan-ytd: {income: 3150000, expense: 2450000}
+other-comprehensive:
+  ytd: {valuation: 30000}
+  ytd-last-year: {valuation: 20000}
+bs:
+  current:
+    cash: 1625000
+    securities: 1775000
+    card: 65000
+    student-loan: 1530000
+    capital: 500000
+    retained: 1250000
+    valuation: 55000
+  fiscal-year-start:
+    cash: 1292000
+    securities: 1475000
+    card: 55000
+    student-loan: 1665000
+    capital: 500000
+    retained: 522000
+    valuation: 25000
+  last-year-quarter-end:
+    cash: 1470000
+    securities: 1300000
+    card: 60000
+    student-loan: 1710000
+    capital: 500000
+    retained: 490000
+    valuation: 10000
+cf:
+  ytd:
+    payable-change: 10000
+    securities-purchase: -270000
+    loan-repayment: -135000
+    opening: 1292000
+  ytd-last-year:
+    payable-change: 5000
+    securities-purchase: -225000
+    loan-repayment: -135000
+    opening: 1200000
+saving:
+  two-years-ago: {monthly: 20000, annual: 240000, balance: 1000000}
+  last-year: {monthly: 25000, quarters: [75000, 75000, 75000, 75000]}
+  this-year: {monthly: 30000, quarters: [90000, 90000, 90000], plan: 360000}
+  next-year: {monthly: 35000}
+forecast:
+  income: 4560000
+  expense: 3270000
+  remaining: {salary: 900000, bonus: 480000, dividend: 4000, expense: 894000}
+last-fiscal-year: {income: 4350000, expense: 3100000}
+basics:
+  members: {current: 1, fiscal-year-start: 1}
+  bank-accounts: {current: 3, fiscal-year-start: 3}
+segment:
+  allocated: []
+  cost:
+    ytd: {}
+    ytd-last-year: {}
+history:
+  quarters: [[2024, 4], [2025, 1], [2025, 2], [2025, 3], [2025, 4], [2026, 1], [2026, 2], [2026, 3]]
+  expense: [820000, 790000, 820000, 795000, 840000, 795000, 850000, 792000]
+  income-by:
+    salary: [870000, 870000, 870000, 870000, 870000, 900000, 900000, 900000]
+    bonus: [480000, 0, 450000, 0, 480000, 0, 460000, 0]
+    dividend: [2500, 2500, 3000, 2500, 2500, 3000, 3000, 3000]
+monthly:
+  income: [300500, 300500, 302000, 300500, 300500, 762000, 300500, 300500, 302000]
+  surplus: [33000, 35000, 36000, 34000, 35000, 450000, 33000, 34000, 38000]
+  net-assets: [1085000, 1122000, 1159000, 1195000, 1232000, 1690000, 1726000, 1764000, 1805000]

@@ -6,7 +6,6 @@ TEMPLATES="$ROOT/templates"
 PERIODS="$ROOT/periods"
 DISCLOSURES="$ROOT/disclosures"
 EXAMPLES="$ROOT/examples"
-WORK="$ROOT/.work"
 KINDS=(monthly quarterly annual)
 DEFAULT_EXAMPLE="freelance"
 

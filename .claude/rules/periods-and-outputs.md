@@ -8,10 +8,9 @@
 | --- | --- | --- |
 | `templates/` | 書類のひな形（種類ごとの `monthly/` `quarterly/` `annual/` の `.typ` だけ） | 管理する |
 | `lib/` | 共通部品 | 管理する |
-| `examples/<名前>/` | 世帯の見本（架空）。`profile.yaml` と種類ごとの `data.yaml`。書類は `templates/` のものを使う | 管理する |
+| `examples/<名前>/` | 世帯の見本（架空）。`profile.yaml`・種類ごとの `data.yaml`・専用の書類（`.typ`） | 管理する |
 | `periods/` | 利用者自身の決算。`profile.yaml` と期間ごとのフォルダ | 既定で管理外（`.gitkeep` のみ） |
 | `disclosures/` | ビルドした PDF と PNG | 管理外（`.gitkeep` のみ） |
-| `.work/` | 例のビルド用の一時フォルダ | 管理外 |
 
 - 利用者の決算は `periods/` で作る。`templates/`（ひな形の書類）を直接書き換えて自分の決算にしない。
 - `periods/` と `disclosures/` には実在の家計の数値が入る。中身を commit・push・外部送信しない。ユーザーが明示的に頼んだ場合も、リポジトリが非公開かどうかを先に確認する。

@@ -1,0 +1,127 @@
+period: {year: 2026, submitted: "2027年2月○日"}
+filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+pl:
+  current:
+    salary: 5040000
+    bonus: 1479000
+    allowance: 240000
+    dividend: 7900
+    rent: 1140000
+    food: 924000
+    utilities: 330000
+    education: 696000
+    other-living: 1383900
+    insurance: 240000
+    tax: 1553000
+  previous:
+    salary: 4900000
+    bonus: 1413000
+    allowance: 240000
+    dividend: 7000
+    living: 4350000
+    insurance: 232000
+    tax: 1538000
+other-comprehensive:
+  current: {valuation: 23000}
+  previous: {valuation: 18000}
+bs:
+  current:
+    cash: 1963500
+    securities: 1123000
+    card: 85000
+    auto-loan: 885000
+    capital: 1000000
+    retained: 1073500
+    valuation: 43000
+  previous:
+    cash: 1913500
+    securities: 860000
+    card: 115000
+    auto-loan: 1065000
+    capital: 1000000
+    retained: 573500
+    valuation: 20000
+cf:
+  current:
+    payable-change: -30000
+    securities-purchase: -240000
+    loan-repayment: -180000
+    opening: 1913500
+  previous:
+    payable-change: -10000
+    securities-purchase: -200000
+    loan-repayment: -180000
+    opening: 1863500
+history:
+  years: [2024, 2025, 2026]
+  income: [6200000, 6560000, 6766900]
+  surplus: [420000, 440000, 500000]
+  other-comprehensive: [12000, 18000, 23000]
+  net-assets: [1135500, 1593500, 2116500]
+  total-assets: [2400000, 2773500, 3086500]
+  cash-flow:
+    operating: [400000, 430000, 470000]
+    investing: [-180000, -200000, -240000]
+    financing: [-180000, -180000, -180000]
+  cash-end: [1863500, 1913500, 1963500]
+  living-cost: [4200000, 4350000, 4473900]
+  saving: [180000, 200000, 240000]
+  members: [4, 4, 4]
+segment:
+  allocated: []
+  cost:
+    current: {}
+securities-detail:
+  - name: "投資信託（つみたてNISA）"
+    cost: 1080000
+    valuation: 43000
+borrowings:
+  - name: "自動車ローン（○○銀行）"
+    opening: 1065000
+    closing: 885000
+    rate: null
+    due: "2029年○月"
+details:
+  cash:
+    - name: "○○銀行 普通預金（給与口座）"
+      amount: 1200000
+    - name: "△△銀行 普通預金"
+      amount: 463500
+    - name: "ネット銀行 定期預金（教育資金）"
+      amount: 300000
+  securities:
+    - name: "投資信託（つみたてNISA）"
+      amount: 1123000
+equipment:
+  - category: "器具備品"
+    name: "自動車（軽自動車）"
+    acquired: "2024年○月"
+    cost: 1500000
+    account: null
+    form: "所有"
+    note: "通勤・子の送迎に使用。ローンで取得し、取得時に費用処理"
+  - category: "器具備品"
+    name: "家電・家具一式"
+    acquired: "―"
+    cost: 600000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+  - category: "器具備品"
+    name: "パソコン等"
+    acquired: "2026年○月"
+    cost: 120000
+    account: null
+    form: "所有"
+    note: "取得時に費用処理"
+equipment-plans:
+  - name: "自動車の買い替え"
+    timing: "2031年"
+    budget: 1800000
+    funding: "自己資金と一部ローン"
+    note: "現在の車両の更新を想定"
+  - name: "教育資金の積立"
+    timing: "継続"
+    budget: 240000
+    funding: "自己資金（NISA）"
+    note: "子の進学に備える"
