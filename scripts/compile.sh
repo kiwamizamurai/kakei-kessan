@@ -1,24 +1,18 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/lib.sh"
 
-stage_and_compile() {
-  local name="$1" out_dir="$2" label_prefix="$3" status=0
-  local src="$EXAMPLES/$name"
+build_example_dir() {
+  local src="$1" out_dir="$2" label_prefix="$3" status=0
   [ -f "$src/profile.yaml" ] || die "$(rel "$src")/profile.yaml がありません"
   for kind in "${KINDS[@]}"; do
     [ -f "$src/$kind/data.yaml" ] || continue
-    local stage="$WORK/$label_prefix"
-    mkdir -p "$stage/$kind"
-    cp "$src/profile.yaml" "$stage/profile.yaml"
-    cp "$TEMPLATES/$kind"/*.typ "$stage/$kind/"
-    cp "$src/$kind/data.yaml" "$stage/$kind/data.yaml"
-    compile_dir "$stage/$kind" "$kind" "$out_dir" "$label_prefix-$kind" || status=1
+    compile_dir "$src/$kind" "$kind" "$out_dir" "$label_prefix-$kind" || status=1
   done
   return $status
 }
 
 build_sample() {
-  stage_and_compile "$DEFAULT_EXAMPLE" "$DISCLOSURES/sample" "sample"
+  build_example_dir "$EXAMPLES/$DEFAULT_EXAMPLE" "$DISCLOSURES/sample" "sample"
 }
 
 build_examples() {
@@ -27,7 +21,7 @@ build_examples() {
   for ex in "$EXAMPLES"/*/; do
     local name
     name="$(basename "$ex")"
-    stage_and_compile "$name" "$DISCLOSURES/examples/$name" "$name" || status=1
+    build_example_dir "${ex%/}" "$DISCLOSURES/examples/$name" "$name" || status=1
   done
   return $status
 }

@@ -2,7 +2,6 @@
 !/periods/.gitkeep
 /disclosures/*
 !/disclosures/.gitkeep
-/.work/
 
 /docs/node_modules/
 /docs/dist/

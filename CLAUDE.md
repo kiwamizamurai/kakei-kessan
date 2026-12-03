@@ -4,8 +4,8 @@
 
 ## 構成
 
-- `templates/`：書類のひな形（`monthly/` `quarterly/` `annual/` の `.typ` だけ）
-- `examples/`：世帯の見本（`freelance/` フリーランス・`employee/` 会社員。各 `profile.yaml` と種類ごとの `data.yaml`。書類は templates を使う）
+- `templates/`：書類の空のひな形（`monthly/` `quarterly/` `annual/` の `.typ` だけ。表・グラフはデータ駆動、文章は `〔…〕` のプレースホルダ）
+- `examples/`：世帯の見本（`freelance/` フリーランス・`employee/` 会社員。各 `profile.yaml`・種類ごとの `data.yaml`・専用の書類（`.typ`。文章は世帯ごとに書き下ろし））
 - `lib/`：共通部品（theme・format・period・ledger・report・chart・slides）
 - `periods/`：利用者の決算（git 管理外）
 - `disclosures/`：出力 PDF・PNG（git 管理外）
