@@ -2,7 +2,7 @@
 typst = "0.15.1"
 
 [tasks.new]
-description = "期間のフォルダを作る（例: mise run new 2026-12）。前回の同じ種類の期間をコピーし、なければ templates/ から"
+description = "期間のフォルダを作る（例: mise run new 2026-12）。前回の同じ種類の期間を複製。最初の期間は書類を templates/ からコピーし、profile と data は自分で用意する"
 run = "scripts/new.sh"
 
 [tasks.build]

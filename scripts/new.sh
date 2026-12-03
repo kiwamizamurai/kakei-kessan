@@ -9,32 +9,30 @@ kind="$(period_kind "$id")"
 dest="$PERIODS/$id"
 [ ! -e "$dest" ] || die "$(rel "$dest") はすでにあります"
 
-if [ ! -f "$PERIODS/profile.yaml" ]; then
-  mkdir -p "$PERIODS"
-  cp "$TEMPLATES/profile.yaml" "$PERIODS/profile.yaml"
-  echo "periods/profile.yaml を作成しました（世帯情報と勘定科目。最初に自分用に書き換えてください）"
-fi
-
 from=""
 for prev in $(list_periods); do
   if [ "$(period_kind "$prev")" = "$kind" ] && [[ "$prev" < "$id" ]]; then from="$prev"; fi
 done
 
+mkdir -p "$dest"
 if [ -n "$from" ]; then
   src="$PERIODS/$from"
-  label="前回の $from"
+  for f in data.yaml $(docs_for_kind "$kind" | sed "s/\([^ ]*\)/\1.typ/g"); do
+    [ -f "$src/$f" ] || die "$(rel "$src")/$f がありません"
+    cp "$src/$f" "$dest/$f"
+  done
+  echo "periods/$id を作成しました（コピー元: 前回の ${from}）"
+  echo "  periods/$id/data.yaml"
+  for d in $(docs_for_kind "$kind"); do echo "  periods/$id/$d.typ"; done
+  echo "data.yaml の数値と、書類の文章を書き換えたら: mise run build $id"
 else
-  src="$TEMPLATES/$kind"
-  label="templates/$kind"
+  for d in $(docs_for_kind "$kind"); do
+    [ -f "$TEMPLATES/$kind/$d.typ" ] || die "$(rel "$TEMPLATES/$kind/$d.typ") がありません"
+    cp "$TEMPLATES/$kind/$d.typ" "$dest/$d.typ"
+  done
+  echo "periods/$id を作成しました（この種類の最初の期間。書類を templates/$kind からコピー）"
+  for d in $(docs_for_kind "$kind"); do echo "  periods/$id/$d.typ"; done
+  [ -f "$PERIODS/profile.yaml" ] || echo "次に periods/profile.yaml を用意してください（手本: examples/$DEFAULT_EXAMPLE/profile.yaml）"
+  echo "次に periods/$id/data.yaml を用意してください（手本: examples/$DEFAULT_EXAMPLE/$kind/data.yaml）"
+  echo "用意できたら: mise run build $id"
 fi
-
-mkdir -p "$dest"
-for f in data.yaml $(docs_for_kind "$kind" | sed "s/\([^ ]*\)/\1.typ/g"); do
-  [ -f "$src/$f" ] || die "$(rel "$src")/$f がありません"
-  cp "$src/$f" "$dest/$f"
-done
-
-echo "periods/$id を作成しました（コピー元: ${label}）"
-echo "  periods/$id/data.yaml"
-for d in $(docs_for_kind "$kind"); do echo "  periods/$id/$d.typ"; done
-echo "data.yaml の数値と、書類の文章を書き換えたら: mise run build $id"

@@ -17,7 +17,7 @@ paths:
 
 | 層 | ファイル | 責務 | 変える人・頻度 |
 | --- | --- | --- | --- |
-| profile | `templates/profile.yaml`、`periods/profile.yaml` | 世帯情報（`household`）、勘定科目の木（`accounts`）、明細の取得元（`sources`） | 利用者が最初に 1 回 |
+| profile | `examples/<名前>/profile.yaml`、`periods/profile.yaml` | 世帯情報（`household`）、勘定科目の木（`accounts`）、明細の取得元（`sources`） | 利用者が最初に 1 回 |
 | data | `<期間>/data.yaml` | その期間の金額だけ（科目キーごと） | 毎期 |
 | 書類 | `<期間>/earnings-report.typ` など | 文章とレイアウト。表は科目の木から生成する | 毎期（文章） |
 | lib | `lib/*.typ` | 計算・書式・部品。書類からだけ使われる | ひな形の改善時 |

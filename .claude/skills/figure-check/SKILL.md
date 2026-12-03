@@ -9,7 +9,7 @@ description: 決算の data.yaml の整合（資産＝負債＋純資産、期�
 
 ## 対象
 
-- 引数に期間 ID があれば `periods/<期間ID>/`。`sample` なら `templates/`、`examples` なら `examples/*/`。
+- 引数に期間 ID があれば `periods/<期間ID>/`。`sample` なら既定の見本 `examples/freelance/`、`examples` なら `examples/*/`。
 - 指定がなければ、直近に編集した期間。
 - 前回との接続を見るため、`periods/` にある直前の同じ種類の期間も読む。
 

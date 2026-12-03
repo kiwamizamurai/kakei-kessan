@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-全期間で共有する世帯の定義です。最初の `mise run new` で `templates/profile.yaml` からコピーされます。会社員の例は `examples/employee/profile.yaml` にあります。
+全期間で共有する世帯の定義です。最初に自分で用意します（見本の `examples/freelance/profile.yaml` をコピーするのが早い）。会社員の例は `examples/employee/profile.yaml` にあります。
 
 ## household
 

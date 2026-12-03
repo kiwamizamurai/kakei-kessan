@@ -8,6 +8,7 @@ DISCLOSURES="$ROOT/disclosures"
 EXAMPLES="$ROOT/examples"
 WORK="$ROOT/.work"
 KINDS=(monthly quarterly annual)
+DEFAULT_EXAMPLE="freelance"
 
 period_kind() {
   case "$1" in

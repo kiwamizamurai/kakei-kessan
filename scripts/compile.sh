@@ -1,12 +1,24 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/lib.sh"
 
-build_sample() {
-  local status=0
+stage_and_compile() {
+  local name="$1" out_dir="$2" label_prefix="$3" status=0
+  local src="$EXAMPLES/$name"
+  [ -f "$src/profile.yaml" ] || die "$(rel "$src")/profile.yaml がありません"
   for kind in "${KINDS[@]}"; do
-    compile_dir "$TEMPLATES/$kind" "$kind" "$DISCLOSURES/sample" "sample-$kind" || status=1
+    [ -f "$src/$kind/data.yaml" ] || continue
+    local stage="$WORK/$label_prefix"
+    mkdir -p "$stage/$kind"
+    cp "$src/profile.yaml" "$stage/profile.yaml"
+    cp "$TEMPLATES/$kind"/*.typ "$stage/$kind/"
+    cp "$src/$kind/data.yaml" "$stage/$kind/data.yaml"
+    compile_dir "$stage/$kind" "$kind" "$out_dir" "$label_prefix-$kind" || status=1
   done
   return $status
+}
+
+build_sample() {
+  stage_and_compile "$DEFAULT_EXAMPLE" "$DISCLOSURES/sample" "sample"
 }
 
 build_examples() {
@@ -15,15 +27,7 @@ build_examples() {
   for ex in "$EXAMPLES"/*/; do
     local name
     name="$(basename "$ex")"
-    for kind in "${KINDS[@]}"; do
-      [ -f "$ex/$kind/data.yaml" ] || continue
-      local stage="$WORK/examples/$name"
-      mkdir -p "$stage/$kind"
-      cp "$ex/profile.yaml" "$stage/profile.yaml"
-      cp "$TEMPLATES/$kind"/*.typ "$stage/$kind/"
-      cp "$ex/$kind/data.yaml" "$stage/$kind/data.yaml"
-      compile_dir "$stage/$kind" "$kind" "$DISCLOSURES/examples/$name" "$name-$kind" || status=1
-    done
+    stage_and_compile "$name" "$DISCLOSURES/examples/$name" "$name" || status=1
   done
   return $status
 }
