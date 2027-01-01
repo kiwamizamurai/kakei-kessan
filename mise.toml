@@ -16,4 +16,4 @@ run = "skills/kakei-kessan/scripts/build.sh examples"
 
 [tasks.fonts]
 description = "必要なフォントが Typst から見えるか確認"
-run = 'typst fonts | grep -E "Noto (Sans|Serif) CJK JP" || echo "Noto CJK JP フォントが見つかりません（README の「必要なもの」を参照）"'
+run = 'typst fonts | grep -E "Noto (Sans|Serif) CJK JP" || echo "Noto CJK JP フォントが見つかりません（CONTRIBUTING.md を参照）"'

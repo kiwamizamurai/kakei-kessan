@@ -9,8 +9,7 @@ paths:
 
 ## 共通
 
-- コードにコメントを書かない（`//` も `/* */` も）。説明が必要ならドキュメントに書く。
-- 外部の Typst パッケージ（`@preview/...`）を使わない。部品は `lib/` に自前で書く。
+- 部品は `lib/` に自前で書く。
 - lib の import はルートからの絶対パス（`#import "/lib/report.typ": *`）。profile と data は相対パスで YAML を読む（`#let (household, accounts) = yaml("../profile.yaml")`、`#let (period, pl, …) = yaml("data.yaml")`）。期間フォルダにコピーしてもそのまま動くようにするため。
 - ページ設定は `#show: report.with(...)`（A4 書類）か `#show: slides`（スライド）で行う。書類に `#set page` を直接書かない。
 - 命名は kebab-case。略語（`gt`、`hdr` など）を作らない。

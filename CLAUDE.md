@@ -5,13 +5,12 @@
 ## 構成
 
 - `skills/kakei-kessan/`：配布するスキル。`SKILL.md`、`references/`、`scripts/`、`assets/`
-- `skills/kakei-kessan/assets/lib/`：共通部品（theme・format・period・ledger・report・chart・slides・skeleton・check）
+- `skills/kakei-kessan/assets/lib/`：共通部品（theme・format・period・ledger・report・returns・disclosure・chart・slides・starter・skeleton・check）
 - `skills/kakei-kessan/assets/templates/`：書類の空のひな形（文章は `〔…〕`）
 - `skills/kakei-kessan/assets/examples/`：世帯の見本（架空）。`assets/` が Typst のルート
-- `evals/`：スキルの評価用の依頼文と期待する結果
 - `docs/`：GitHub Pages のサイト（Astro + Starlight）
 
-設計は `.claude/rules/architecture.md`。
+設計と書き方は `.claude/rules/`（該当するファイルを触ると読み込まれる）。
 
 ## コマンド
 

@@ -22,6 +22,18 @@ paths:
 
 依存の向きは「書類 → profile・data・lib」の一方向だけ。lib は profile も data も import しない（引数で受け取る）。profile と data は YAML で、書類が `yaml()` で読む。YAML にコメントを書かない。
 
+## 簡易版と通常版
+
+月次と四半期の期間は、2 つの形がある。期間フォルダに `comments.yaml` があれば簡易版。
+
+| | 簡易版 | 通常版 |
+| --- | --- | --- |
+| 書類 | `starter.typ` を呼ぶ 2 行 | `templates/` の複製 |
+| 毎期直すもの | `data.yaml` と `comments.yaml` | `data.yaml` と書類の文章 |
+| 欠けた値 | 項目ごと出さない。残高の `null` は未確認 | 雛形の 0 を埋める |
+
+年度は通常版だけ。簡易版に項目を足すときは、`.typ` を書き換えずに data のキーで出し分ける。
+
 決算の進め方は `skills/kakei-kessan/references/` にある。以下のパスは `skills/kakei-kessan/assets/` または利用者の作業フォルダからの相対。
 
 ## lib の責務
@@ -39,6 +51,7 @@ paths:
 | `skeleton.typ` | 初回の `data.yaml` の雛形 |
 | `check.typ` | data の整合の検算 |
 | `slides.typ` | スライドの枠（`slides`）と部品（`slide-header` `kpi` `data-table` など） |
+| `starter.typ` | 簡易版の短信とスライド。データがある項目だけを出す |
 
 新しい処理は、責務が合うモジュールに置く。2 つ以上の書類で同じ処理が必要になったら、書類内に重複させず lib に移す。
 
