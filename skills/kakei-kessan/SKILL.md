@@ -4,7 +4,7 @@ description: 家計を上場企業の開示書類（決算短信・有価証券�
 license: MIT
 compatibility: typst 0.15 以上と Noto CJK フォントが必要（PNG での確認に pdftoppm）。bash が使える macOS と Linux 向け（Claude Cowork の隔離環境は bootstrap.sh で準備する）。サイトからの明細収集には Claude in Chrome が必要（なくても CSV や手入力で使える）。
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # 家計の決算

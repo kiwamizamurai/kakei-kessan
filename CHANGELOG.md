@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-02
+
 ### 追加
 
 - 年度の書類に、家計規約の見本。有価証券報告書の根拠条文は第5条を指す
@@ -41,7 +43,8 @@
 
 - 最初の版
 
-[Unreleased]: https://github.com/kiwamizamurai/kakei-kessan/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/kiwamizamurai/kakei-kessan/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/kiwamizamurai/kakei-kessan/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/kiwamizamurai/kakei-kessan/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/kiwamizamurai/kakei-kessan/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kiwamizamurai/kakei-kessan/releases/tag/v0.1.0
