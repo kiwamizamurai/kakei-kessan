@@ -9,7 +9,14 @@ sidebar:
 
 <video controls playsinline preload="metadata" poster="/kakei-kessan/demo/poster.jpg" src="/kakei-kessan/demo/kakei-kessan.mp4" style="width:100%;border-radius:8px;"></video>
 
-AI エージェント（Claude Code を想定）に、次の 1 行を渡すと始まります。
+ボタンを押すと、指示文が入った状態で Claude が開きます。内容を確かめて、送信してください。
+
+<p>
+  <a class="open-claude" href="claude://code/new?q=https%3A%2F%2Fgithub.com%2Fkiwamizamurai%2Fkakei-kessan%20%E3%81%AE%20kakei-kessan%20%E3%82%B9%E3%82%AD%E3%83%AB%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%97%E3%81%A6%E3%80%81%E5%AE%B6%E8%A8%88%E3%81%AE%E6%B1%BA%E7%AE%97%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6">Claude Desktop で始める</a>
+  <a class="open-claude" href="claude-cli://open?q=https%3A%2F%2Fgithub.com%2Fkiwamizamurai%2Fkakei-kessan%20%E3%81%AE%20kakei-kessan%20%E3%82%B9%E3%82%AD%E3%83%AB%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%97%E3%81%A6%E3%80%81%E5%AE%B6%E8%A8%88%E3%81%AE%E6%B1%BA%E7%AE%97%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6">ターミナルの Claude Code で始める</a>
+</p>
+
+ボタンが反応しないときは、Claude Desktop の Code か、ターミナルの Claude Code に次の 1 行を渡してください。
 
 ```text wrap
 https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをインストールして、家計の決算を始めて
