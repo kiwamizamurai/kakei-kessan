@@ -430,7 +430,7 @@
   }
   let out = (
     period: info + (year: year),
-    filing: plan.at("filing", default: (basis: "家計規約第○条", inspection-place: "自宅書斎")),
+    filing: plan.at("filing", default: (basis: "家計規約第5条", inspection-place: "自宅書斎")),
     pl: (current: pl-of(year), previous: pl-of(year - 1)),
     other-comprehensive: (current: oci-of-year(year), previous: oci-of-year(year - 1)),
     bs: (current: stock-of(year), previous: stock-of(year - 1)),

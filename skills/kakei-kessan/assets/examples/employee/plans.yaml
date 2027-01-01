@@ -62,7 +62,7 @@
   equipment-plans:
     - {name: "マンションの計画修繕", timing: "2029年", budget: 1500000, funding: "自己資金（修繕積立）", note: "外壁・設備の修繕に備える"}
     - {name: "自動車の購入検討", timing: "2028年", budget: 2000000, funding: "自己資金と一部ローン", note: "子の成長に伴う検討"}
-  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  filing: {basis: "家計規約第5条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
   long-term:
     surplus: [3735500, 3900000, 4100000]
     initial-surplus: [3350000, 3900000, 4100000]

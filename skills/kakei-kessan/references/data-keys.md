@@ -23,7 +23,7 @@
 
 ## records.yaml の `years."YYYY"`
 
-月の記録がない過去の年は `pl` `oci` `bs`（`assets` `equity` `cash`）`cf` `saving` `members` をまとめて書く。年度の決算で使う内訳もここに置く：`securities-detail`（`name` `cost` `valuation`）、`borrowings`（`name` `opening` `closing` `rate` `due`）、`details`（科目キーごとの `name` `amount`。合計は `bs` と一致させる）、`equipment`（`category` `name` `acquired` `cost` `account` `form` `note`）。
+月の記録がない過去の年は `pl` `oci` `bs`（`assets` `equity` `cash`）`cf` `saving` `members` をまとめて書く。指標用の role（`tax` `interest` `borrowing`）が付いた科目は、`pl` と `bs` にその科目キーの金額も書くと、過去の年の指標が埋まる。年度の決算で使う内訳もここに置く：`securities-detail`（`name` `cost` `valuation`）、`borrowings`（`name` `opening` `closing` `rate` `due`）、`details`（科目キーごとの `name` `amount`。合計は `bs` と一致させる）、`equipment`（`category` `name` `acquired` `cost` `account` `form` `note`）。
 
 ## plans.yaml の `"YYYY"`
 

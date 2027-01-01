@@ -36,3 +36,4 @@ PDF は main ブランチの最新のテンプレートから CI がビルドし
 | 質疑応答要旨 | [sample-quarterly_qa-summary.pdf](/kakei-kessan/samples/freelance-quarterly_qa-summary.pdf) |
 | 固定資産の取得に関するお知らせ | [sample-quarterly_acquisition-notice.pdf](/kakei-kessan/samples/freelance-quarterly_acquisition-notice.pdf) |
 | 有価証券報告書 | [sample-annual_securities-report.pdf](/kakei-kessan/samples/freelance-annual_securities-report.pdf) |
+| 家計規約 | [sample-annual_household-rules.pdf](/kakei-kessan/samples/freelance-annual_household-rules.pdf) |

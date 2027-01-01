@@ -36,3 +36,4 @@ sidebar:
 | 質疑応答要旨 | [single-quarterly_qa-summary.pdf](/kakei-kessan/samples/single-quarterly_qa-summary.pdf) |
 | 固定資産の取得に関するお知らせ | [single-quarterly_acquisition-notice.pdf](/kakei-kessan/samples/single-quarterly_acquisition-notice.pdf) |
 | 有価証券報告書 | [single-annual_securities-report.pdf](/kakei-kessan/samples/single-annual_securities-report.pdf) |
+| 家計規約 | [single-annual_household-rules.pdf](/kakei-kessan/samples/single-annual_household-rules.pdf) |

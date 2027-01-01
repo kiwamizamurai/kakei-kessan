@@ -55,7 +55,7 @@
     - {name: "自動車の買い替え", timing: "2031年", budget: 1800000, funding: "自己資金と一部ローン", note: "現在の車両の更新を想定"}
     - {name: "冷蔵庫と洗濯機の買い替え", timing: "2027年6月", budget: 330000, funding: "自己資金（賞与と手元資金）", note: "取得時に費用処理"}
     - {name: "教育資金の積立", timing: "継続", budget: 240000, funding: "自己資金（NISA）", note: "子の進学に備える"}
-  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  filing: {basis: "家計規約第5条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
   long-term:
     surplus: [500000, 600000, 720000]
     initial-surplus: [580000, 600000, 720000]

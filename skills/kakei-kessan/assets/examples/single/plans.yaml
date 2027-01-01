@@ -54,7 +54,7 @@
     - {name: "自動二輪車の取得", timing: "2027年7月", budget: 600000, funding: "自己資金", note: "手元資金及び夏季賞与を充当"}
     - {name: "ノートパソコンの更新", timing: "2028年中", budget: 200000, funding: "自己資金", note: "購入から4年を目安に更新"}
     - {name: "賃貸契約の更新", timing: "2028年4月", budget: 72000, funding: "自己資金", note: "更新料（家賃1か月分）"}
-  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  filing: {basis: "家計規約第5条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
   long-term:
     surplus: [1290000, 1350000, 1450000]
     initial-surplus: [1140000, 1350000, 1450000]

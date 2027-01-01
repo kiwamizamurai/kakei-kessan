@@ -64,7 +64,7 @@
     - {name: "賃貸契約の更新", timing: "2027年8月", budget: 85000, funding: "自己資金（生活口座）", note: "更新料（家賃1か月分）"}
     - {name: "冷蔵庫の買替", timing: "2027年中", budget: 120000, funding: "自己資金（生活口座）", note: "購入から7年。省エネ型へ"}
     - {name: "車両の買替の検討", timing: "2029年", budget: 2500000, funding: "積立の一部取崩しと下取り", note: "下取り見込み額は時価を参考に毎年見直す"}
-  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅書斎"}
+  filing: {basis: "家計規約第5条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅書斎"}
   long-term:
     surplus: [1176000, 1250000, 1350000]
     initial-surplus: [980000, 1250000, 1350000]

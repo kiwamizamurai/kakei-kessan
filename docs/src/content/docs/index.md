@@ -59,6 +59,7 @@ Claude Cowork で使う場合は、先にスキルをアップロードします
 | [決算短信](documents/earnings-report/) | 毎月・四半期 |
 | [決算説明資料](documents/presentation/) | 毎月・四半期 |
 | [有価証券報告書](documents/securities-report/) | 年度 |
+| [家計規約](documents/securities-report/#家計規約) | 年度 |
 | [月次情報](documents/monthly-report/) | 毎月 |
 | [業績予想の修正](documents/forecast-revision/) | 見通しを変えた四半期 |
 | [質疑応答要旨](documents/qa-summary/) | 四半期 |
