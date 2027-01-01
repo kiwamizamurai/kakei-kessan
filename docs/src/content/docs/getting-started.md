@@ -1,48 +1,59 @@
 ---
 title: はじめかた
-description: 自分用のリポジトリを作り、最初の決算を出すまで
+description: AI に 1 行頼んで、最初の決算を出すまで
 ---
 
-## 1. 非公開リポジトリを作る
+## 1 行で始める
 
-**GitHub の fork は公開されます。** 「Use this template」か clone で非公開リポジトリを作ってください。自分の決算（`periods/`）と出力（`disclosures/`）は `.gitignore` で除外しています。
+AI エージェント（Claude Code を想定）に、次の 1 行を渡します。
 
-## 2. 環境を用意する
-
-```sh
-brew install --cask font-noto-serif-cjk-jp font-noto-sans-cjk-jp   # macOS
-sudo apt-get install fonts-noto-cjk                                   # Ubuntu / Debian
-
-mise install
-mise run build sample   # 見本を disclosures/sample/ にビルド
+```text wrap
+https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをインストールして、家計の決算を始めて
 ```
 
-## 3. 最初の決算
+自分でインストールする場合は次のとおりです（`gh skill` は GitHub CLI のプレビュー機能です）。
 
-```sh
-mise run new 2026-11      # periods/2026-11/ に書類（.typ）ができる
+```sh wrap
+gh skill install kiwamizamurai/kakei-kessan kakei-kessan --agent claude-code --scope user
 ```
 
-最初の 1 回だけ、見本をもとに自分の `profile.yaml` と最初の `data.yaml` を用意します。
+インストール後にスキルが見つからないときは、Claude Code を開き直して「家計の決算を始めたい」と話しかけます。
 
-```sh
-cp examples/freelance/profile.yaml periods/profile.yaml            # 世帯情報と勘定科目
-cp examples/freelance/monthly/data.yaml periods/2026-11/data.yaml  # その月の金額
-```
+## ウィザードの流れ
 
-1. `periods/profile.yaml` に自分の科目を書く（[profile.yaml](../guide/profile/)）
-2. `periods/2026-11/data.yaml` に金額を書く（[data.yaml](../guide/data/)）
-3. 書類の文章を書き換える
-4. `mise run build 2026-11` で `disclosures/2026-11/` に PDF ができる
-
-翌月からは `mise run new 2026-12` が前月の `data.yaml` と書類を複製します（`periods/profile.yaml` は全期間で共有）。Claude Code を使うと、2 と 3 を任せられます（[AI で決算する](../guide/ai/)）。
-
-## コマンド
-
-| コマンド | 内容 |
+| 段階 | 聞かれること |
 | --- | --- |
-| `mise run new <期間ID>` | 期間フォルダを作る（`2026-11`、`2026-Q3`、`2026-FY`） |
-| `mise run build [期間ID…]` | PDF を出力。引数なしで全期間、`sample` で見本 |
-| `mise run watch <期間ID> <書類名>` | 保存のたびに再ビルド |
-| `mise run preview <期間ID>` | PNG を出力 |
-| `mise run check` | 警告もエラー扱いでビルド（CI と同じ） |
+| 1. 環境 | Typst と Noto CJK フォントが足りなければ、入れてよいか |
+| 2. 世帯型 | 個人事業主・共働き・単身・片働き・学生のどれに近いか、作業フォルダの場所 |
+| 3. 科目 | 収入の種類、支出の区分、資産と負債 |
+| 4. 金額 | 最初に締める月と、金額の集め方（サイトから・CSV・口頭） |
+| 5. PDF | 増減の理由やトピック |
+
+過去の月のデータがなくても始められます。
+
+## 最初にできる書類
+
+最初は**簡易版**です。決算短信 1 ページと、決算説明資料のスライドができます。聞かれるのは、その月の収支と月末の残高だけです。残高が分からない科目は「未確認」として注記されます。翌月からは、前月比と推移が自動で増えます。
+
+予算、前年同期、通期の見通し、キャッシュ・フロー、有価証券報告書まで載せる[通常版](../documents/earnings-report/)は、データがたまってから「通常版で作って」と頼みます。
+
+## 相談しながら仕上げる
+
+最初の PDF は下書きです。AI が今月の要点と仮に置いた扱いを伝え、「直すところや足したい情報はあるか」を聞きます。「これで完成」と答えるまで、作り直します。
+
+| 足せる情報 | 書類の変化 |
+| --- | --- |
+| 未確認の残高 | 注記が消え、純資産に入る |
+| 支出の理由、来月の予定 | 説明文と「今後の予定」が出る |
+| 前の月の明細 | 前月比と推移が出る |
+| 当月の予算、年間の見通し、月額の契約 | それぞれのページが出る |
+
+## データの置き場所
+
+決算は手元の作業フォルダ（既定は `~/kakei/`）に置かれます。家計の実際の数値が入るので、公開しないでください。
+
+## 必要なもの
+
+- Typst 0.15 以上、Noto CJK フォント、PNG の確認に poppler
+- macOS か Linux
+- サイトから明細を集める場合は Claude in Chrome（なくても CSV や口頭で使えます）

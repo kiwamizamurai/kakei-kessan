@@ -5,10 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "templates/**"
-      - "examples/**"
-      - "lib/**"
-      - "scripts/**"
+      - "skills/**"
       - "mise.toml"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -37,9 +34,9 @@ jobs:
 
       - name: Build sample PDFs
         run: |
-          STRICT=1 scripts/compile.sh sample examples
+          STRICT=1 skills/kakei-kessan/scripts/build.sh examples
           mkdir -p docs/public/samples
-          cp disclosures/sample/*.pdf disclosures/examples/*/*.pdf docs/public/samples/
+          cp disclosures/examples/*/*.pdf docs/public/samples/
 
       - uses: actions/setup-node@v7
         with:

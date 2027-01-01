@@ -1,9 +1,8 @@
 ---
 paths:
-  - "templates/**/*.typ"
-  - "periods/**/*.typ"
-  - "examples/**/*.typ"
-  - "lib/**/*.typ"
+  - "skills/kakei-kessan/assets/templates/**/*.typ"
+  - "skills/kakei-kessan/assets/examples/**/*.typ"
+  - "skills/kakei-kessan/assets/lib/**/*.typ"
 ---
 
 # Typst の書き方とレイアウト
@@ -16,7 +15,7 @@ paths:
 - ページ設定は `#show: report.with(...)`（A4 書類）か `#show: slides`（スライド）で行う。書類に `#set page` を直接書かない。
 - 命名は kebab-case。略語（`gt`、`hdr` など）を作らない。
 - フォントは `lib/theme.typ` の `SERIF`（短信・有報）と `SANS`（説明資料）。
-- 編集したら `mise run build <期間ID>` で、警告もエラーも出ないことを確かめる。
+- 編集したら `mise run check` で、警告もエラーも出ないことを確かめる。
 
 ## 短信・有報（`earnings-report.typ`、`securities-report.typ`）
 
@@ -31,4 +30,4 @@ paths:
 - レイアウトは `place(dx:, dy:)` の mm 指定による絶対配置。スライドは 338.66mm × 190.5mm（16:9）。本文域は概ね x 15–325mm、y 40–175mm。
 - ページ番号は自動。スライドを足したら目次だけ直す。
 - スライドタイトルは「論点：結論」の形。
-- 文字量を増やしたら `mise run preview <期間ID>` の PNG で、はみ出しや重なりを確認する。
+- 文字量を増やしたら `mise run preview` の PNG で、はみ出しや重なりを確認する。

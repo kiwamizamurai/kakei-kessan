@@ -1,26 +1,18 @@
 [tools]
 typst = "0.15.1"
 
-[tasks.new]
-description = "期間のフォルダを作る（例: mise run new 2026-12）。前回の同じ種類の期間を複製。最初の期間は書類を templates/ からコピーし、profile と data は自分で用意する"
-run = "scripts/new.sh"
-
 [tasks.build]
-description = "PDF を disclosures/<期間ID>/ に出力（例: mise run build 2026-12）。引数なしで periods/ の全期間、sample で見本、examples で例"
-run = "scripts/compile.sh"
-
-[tasks.watch]
-description = "保存のたびに再ビルド（例: mise run watch 2026-12 earnings-report）"
-run = "scripts/watch.sh"
+description = "見本の PDF を disclosures/examples/ に出力"
+run = "skills/kakei-kessan/scripts/build.sh examples"
 
 [tasks.preview]
-description = "ビルドして PNG を disclosures/<期間ID>/preview/ に出力（例: mise run preview 2026-12）"
-run = "scripts/preview.sh"
+description = "見本をビルドして PNG を出力（例: mise run preview monthly-report で書類を絞る）"
+run = "skills/kakei-kessan/scripts/preview.sh examples"
 
 [tasks.check]
-description = "見本・例・全期間を、警告もエラー扱いでビルド（CI と同じ）"
+description = "見本を、警告もエラー扱いでビルド（CI と同じ）"
 env = { STRICT = "1" }
-run = ["scripts/compile.sh sample", "scripts/compile.sh examples", "scripts/compile.sh"]
+run = "skills/kakei-kessan/scripts/build.sh examples"
 
 [tasks.fonts]
 description = "必要なフォントが Typst から見えるか確認"

@@ -9,9 +9,47 @@
   <a href="https://typst.app/"><img src="https://img.shields.io/badge/typst-0.15-239DAD" alt="Typst 0.15"></a>
 </p>
 
+<p align="center">
+  <a href="https://kiwamizamurai.github.io/kakei-kessan/"><img src="docs/src/assets/screenshots/demo.gif" alt="AI に頼むと、明細を読み取って家計の決算書類ができる 15 秒のデモ" width="720"></a>
+  <br>
+  <a href="https://kiwamizamurai.github.io/kakei-kessan/demo/kakei-kessan.mp4">使い方の紹介動画（94 秒）</a>
+</p>
+
 家計を上場企業の開示書類の様式で書く Typst テンプレート集です。決算短信、有価証券報告書、決算説明資料に加えて、月次情報や業績予想の修正などのお知らせの体裁をまねて、世帯の収支・資産・キャッシュ・フローを「決算」としてまとめます。
 
-自分用にコピーして、毎月・四半期・年度ごとに自宅で決算を締める使い方を想定しています。フリーランスでも会社員でも、自分の収入・支出の科目を一度定義すれば、あとは毎期の金額を入れるだけで、財務諸表・前年比・予算比・増減要因・グラフまで自動で組み上がります。
+家族のお金の話を、楽しく、会計の考え方にもとづいてできるのが狙いです。収支は損益計算書、財産は貸借対照表、旅行やプレゼントは株主還元の考え方で整理するので、使ううちに会計やファイナンスの言葉が身につきます。
+
+AI エージェントに話しかけて、毎月・四半期・年度ごとに自宅で決算を締める使い方を想定しています。フリーランスでも会社員でも、自分の収入・支出の科目を一度定義すれば、あとは毎期の金額を入れるだけで、財務諸表・前年比・予算比・増減要因・グラフまで自動で組み上がります。
+
+## はじめかた
+
+AI エージェント（Claude Code を想定）に、次の 1 行を渡します。
+
+```
+https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをインストールして、家計の決算を始めて
+```
+
+あとは質問に答えるだけのウィザードで、最初の PDF まで進みます。コマンドを打ったり、ファイルを編集したりする必要はありません。
+
+1. 環境の確認（Typst とフォント。足りなければ入れ方を案内します）
+2. 近い世帯型と作業フォルダを選ぶ
+3. 収入・支出・資産の科目を合わせる
+4. 最初の月の金額を入れる（サイトから収集、CSV、口頭のどれでも）
+5. 文章を書いて PDF を出す
+
+最初にできるのは簡易版（短信 1 ページと説明資料のスライド）です。翌月からは「11月の決算をやって」と頼むと、前月比と推移が増えます。下の出力の例にある通常版は、データがたまってから頼めます。
+
+自分でインストールする場合（`gh skill` は GitHub CLI のプレビュー機能です）：
+
+```sh
+gh skill install kiwamizamurai/kakei-kessan kakei-kessan --agent claude-code --scope user
+```
+
+決算のデータは手元の作業フォルダ（既定は `~/kakei/`）に置かれます。このリポジトリを clone する必要はありません。
+
+**ドキュメント：https://kiwamizamurai.github.io/kakei-kessan/**
+
+## 出力の例
 
 | 月次決算短信 | 月次決算説明資料 | 有価証券報告書 |
 | --- | --- | --- |
@@ -63,25 +101,7 @@
 | `data.yaml` | その期間の金額（科目ごと）だけ | 毎期 |
 | `earnings-report.typ` など | 書類の文章とレイアウト | 毎期（状況説明の文章） |
 
-書類は特定の科目を知らず、`profile.yaml` の科目の木をたどって表とグラフを組み立てます。合計・比率・増減率はすべて計算で出すので、表の中や書類どうしで数値が食い違いません。見本は 5 世帯（個人事業主 `examples/freelance/`、会社員の共働き `examples/employee/`、会社員の単身 `examples/single/`、会社員の片働き・子あり `examples/single-income/`、学生の一人暮らし `examples/student/`）で、各見本は世帯ごとに書き下ろした専用の書類（`.typ`）を持ちます。収入が支出を下回り純資産が負になる学生世帯のように、黒字でない家計も様式のまま表現できます。`templates/` には、表・グラフはそのままに文章を空欄（`〔…〕`）にした空のひな形を置いており、`mise run new` で新しい期間を始めると、ここから書類がコピーされます。
-
-## はじめかた
-
-決算書類には家計の実際の数値が入ります。**GitHub の fork は公開リポジトリになる**ので、「Use this template」か clone で非公開リポジトリを作って使ってください。
-
-```sh
-mise install
-mise run new 2026-11        # periods/2026-11/ に書類（.typ）ができる
-cp examples/freelance/profile.yaml periods/profile.yaml            # 最初の 1 回だけ。見本をもとに自分の科目を書く
-cp examples/freelance/monthly/data.yaml periods/2026-11/data.yaml  # 見本をもとにその月の金額を書く
-mise run build 2026-11      # disclosures/2026-11/ に PDF
-```
-
-翌月からは `mise run new 2026-12` が前月の `data.yaml` と書類を複製します（`periods/profile.yaml` は全期間で共有）。
-
-必要なもの（mise、Noto CJK フォント）、毎回の流れ、profile と data の書き方、コマンドの一覧は、ドキュメントサイトにまとめています。
-
-**ドキュメント：https://kiwamizamurai.github.io/kakei-kessan/**
+書類は特定の科目を知らず、`profile.yaml` の科目の木をたどって表とグラフを組み立てます。合計・比率・増減率はすべて計算で出すので、表の中や書類どうしで数値が食い違いません。見本は 5 世帯（個人事業主、会社員の共働き、会社員の単身、会社員の片働き・子あり、学生の一人暮らし。`skills/kakei-kessan/assets/examples/`）で、各見本は世帯ごとに書き下ろした専用の書類（`.typ`）を持ちます。収入が支出を下回り純資産が負になる学生世帯のように、黒字でない家計も様式のまま表現できます。新しい期間は、表・グラフはそのままに文章を空欄（`〔…〕`）にしたひな形から始まり、文章は AI が理由を聞きながら書きます。
 
 ## 企業版と家計版の対応表
 
@@ -174,15 +194,17 @@ mise run build 2026-11      # disclosures/2026-11/ に PDF
 | 第二部【提出会社の保証会社等の情報】 | 第二部【保証等の情報】（該当なし） |
 | 監査報告書 | ― |
 
-## Claude Code で使う
+## できること
 
-`CLAUDE.md` と `.claude/` に、Claude Code 用のルールとスキルを置いています。
+| 頼み方の例 | すること |
+| --- | --- |
+| 家計の決算を始めたい | 初期設定ウィザード |
+| 今月の明細を集めて | 銀行・カード・証券のサイトから読み取り（Claude in Chrome。ログインは自分で） |
+| 11月の決算をやって | 金額を聞き、増減の理由を聞いて文章を書き、PDF を出す |
+| 数字合ってるか見て | データと文章の検算 |
+| 大きな買い物を決めた | 固定資産の取得に関するお知らせ |
 
-1. `/collect-statements`：Claude in Chrome で銀行・カード・証券のサイトから明細と残高を集め、選択式の質問で確認しながら `data.yaml` を埋めます（ログインは自分で行います）
-2. `/kessan-close`：`data.yaml` の数値をもとに、増減の理由を聞きながら書類の文章を書き、PDF を出します
-3. `/figure-check`：data の整合と文章中の数値を検算します
-
-詳しくはドキュメントサイトの「AI で決算する」を見てください。
+スキル本体は [`skills/kakei-kessan/`](skills/kakei-kessan/) にあります。版は [Releases](https://github.com/kiwamizamurai/kakei-kessan/releases) で管理します。
 
 ## 参考文献
 

@@ -11,7 +11,7 @@ sidebar:
 | --- | --- | --- |
 | 約455万円 | 27.6％ | 60.2％ |
 
-数値はすべて架空です。ファイルは `examples/single/` にあります。
+数値はすべて架空です。ファイルは `skills/kakei-kessan/assets/examples/single/` にあります。
 
 ## 主なスライド
 

@@ -1,12 +1,10 @@
 ---
 paths:
-  - "templates/**/*.typ"
-  - "periods/**/*.typ"
-  - "examples/**/*.typ"
-  - "lib/**/*.typ"
-  - "templates/**/*.yaml"
-  - "periods/**/*.yaml"
-  - "examples/**/*.yaml"
+  - "skills/kakei-kessan/assets/templates/**/*.typ"
+  - "skills/kakei-kessan/assets/examples/**/*.typ"
+  - "skills/kakei-kessan/assets/lib/**/*.typ"
+  - "skills/kakei-kessan/assets/templates/**/*.yaml"
+  - "skills/kakei-kessan/assets/examples/**/*.yaml"
 ---
 
 # 設計：profile・data・書類・lib
@@ -24,12 +22,7 @@ paths:
 
 依存の向きは「書類 → profile・data・lib」の一方向だけ。lib は profile も data も import しない（引数で受け取る）。profile と data は YAML で、書類が `yaml()` で読む。YAML にコメントを書かない。
 
-## 決算の流れ
-
-1. **集める**：`/collect-statements` が Claude in Chrome で銀行・カード・証券のサイトから明細と残高を読み、利用者に AskUserQuestion で確認しながら `data.yaml` の金額を埋める。手で書いてもよい。
-2. **書く**：`/kessan-close` が `data.yaml` の数値をもとに、書類の状況説明の文章を書く。増減の理由など data から分からないことは AskUserQuestion で利用者に聞く。
-3. **確かめる**：`/figure-check` が data の整合と文章中の数値を検算する。
-4. **出す**：`mise run build <期間ID>` で PDF を作る。
+決算の進め方は `skills/kakei-kessan/references/` にある。以下のパスは `skills/kakei-kessan/assets/` または利用者の作業フォルダからの相対。
 
 ## lib の責務
 
@@ -43,6 +36,8 @@ paths:
 | `report.typ` | A4 書類の枠（`report`）と表部品（`grid-table` `statement` `account-lines` `cash-flow-rows` `segment-table` など） |
 | `disclosure.typ` | 月次情報・固定費・感応度・逆ツリー・予想の修正・固定資産の取得の表と図 |
 | `chart.typ` | グラフ |
+| `skeleton.typ` | 初回の `data.yaml` の雛形 |
+| `check.typ` | data の整合の検算 |
 | `slides.typ` | スライドの枠（`slides`）と部品（`slide-header` `kpi` `data-table` など） |
 
 新しい処理は、責務が合うモジュールに置く。2 つ以上の書類で同じ処理が必要になったら、書類内に重複させず lib に移す。

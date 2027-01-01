@@ -18,4 +18,4 @@ sidebar:
 | 回数と単価 | 金額を回数と 1 回当たりの単価に分けた前年同月比 | `counts` |
 | トピックス | 当月の動きの理由 | 文章 |
 
-データがないときは、その旨を表示します。書き方は [data.yaml](/kakei-kessan/guide/data/) を見てください。
+データがないときは、その旨を表示します。書き方は [data.yaml のキー一覧](/kakei-kessan/reference/data-keys/) を見てください。

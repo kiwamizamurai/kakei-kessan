@@ -5,7 +5,32 @@ sidebar:
   label: 概要
 ---
 
-家計を、決算短信・決算説明資料・有価証券報告書や、月次情報などのお知らせの様式で締めるための Typst テンプレート集です。自分用にコピーして、毎月・四半期・年度ごとに自宅で使います。
+家計を、決算短信・決算説明資料・有価証券報告書や、月次情報などのお知らせの様式で締めるための Typst テンプレート集と、それを使う AI エージェント向けのスキルです。毎月・四半期・年度ごとに、AI に頼んで使います。
+
+<video controls playsinline preload="metadata" poster="/kakei-kessan/demo/poster.jpg" src="/kakei-kessan/demo/kakei-kessan.mp4" style="width:100%;border-radius:8px;"></video>
+
+AI エージェント（Claude Code を想定）に、次の 1 行を渡すと始まります。
+
+```text wrap
+https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをインストールして、家計の決算を始めて
+```
+
+## できること
+
+家族のお金の話を、楽しく、会計の考え方にもとづいてできます。収支は損益計算書、財産は貸借対照表、旅行やプレゼントは株主還元の考え方で整理するので、使ううちに会計やファイナンスの言葉が身につきます。
+
+| こんな時 | 頼み方 | できるもの |
+| --- | --- | --- |
+| 毎月の締め | 11月の決算をやって | 決算短信と説明資料 |
+| 月の動きを追う | 月次情報を作って | [月次情報](documents/monthly-report/)（通常版） |
+| 四半期の区切り | 第3四半期の決算をやって | 四半期の決算短信と説明資料 |
+| 年の見通しが変わった | 見通しが変わったから、お知らせを出して | [業績予想の修正](documents/forecast-revision/)（通常版） |
+| 大きな買い物を決めた | バイクを買うことにした | [固定資産の取得](documents/acquisition-notice/)（通常版） |
+| 家族会議のあと | 出た質問と答えをまとめて | [質疑応答要旨](documents/qa-summary/)（通常版） |
+| 一年の締め | 今年の有価証券報告書を作って | [有価証券報告書](documents/securities-report/) |
+| 数字が不安 | 合ってるか見て | 検算 |
+
+銀行・カード・証券のサイトは、ログインを自分で済ませれば AI が読み取ります（Claude in Chrome）。AI はパスワードを入力しません。CSV や口頭で渡すこともできます。
 
 ## しくみ
 
