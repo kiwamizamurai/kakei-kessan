@@ -11,7 +11,7 @@ sidebar:
 | --- | --- | --- |
 | 約677万円 | 7.4％ | 68.6％ |
 
-数値はすべて架空です。ファイルは `examples/single-income/` にあります。
+数値はすべて架空です。ファイルは `skills/kakei-kessan/assets/examples/single-income/` にあります。
 
 ## 主なスライド
 

@@ -18,10 +18,57 @@ jobs:
 
       - uses: jdx/mise-action@v5
 
-      - name: Compile (warnings are errors)
+      - name: Compile samples (warnings are errors)
         run: mise run check
+
+      - name: First periods from an empty workspace
+        env:
+          STRICT: "1"
+        run: |
+          scripts="$PWD/skills/kakei-kessan/scripts"
+          fill() {
+            jq '(.pl.current | to_entries | .[0].key) as $income | (.bs.current | to_entries | .[0].key) as $asset | .pl.current[$income] = 300000 | .bs.current[$asset] = 1000000' \
+              "$KAKEI_HOME/periods/$1/data.yaml" >"$RUNNER_TEMP/data.json"
+            mv "$RUNNER_TEMP/data.json" "$KAKEI_HOME/periods/$1/data.yaml"
+          }
+          for household in $(ls skills/kakei-kessan/assets/examples); do
+            export KAKEI_HOME="$RUNNER_TEMP/$household"
+            "$scripts/init.sh" "$KAKEI_HOME" "$household"
+            for id in 2026-11 2026-12 2026-Q4; do
+              "$scripts/new.sh" "$id"
+              fill "$id"
+              "$scripts/check.sh" "$id"
+              "$scripts/build.sh" "$id"
+            done
+            "$scripts/new.sh" 2026-FY
+            "$scripts/build.sh" 2026-FY
+            export KAKEI_HOME="$RUNNER_TEMP/$household-full"
+            "$scripts/init.sh" "$KAKEI_HOME" "$household"
+            for id in 2026-11 2026-Q4; do
+              "$scripts/new.sh" --full "$id"
+              "$scripts/build.sh" "$id"
+            done
+            export KAKEI_HOME="$RUNNER_TEMP/$household-switch"
+            "$scripts/init.sh" "$KAKEI_HOME" "$household"
+            for id in 2026-11 2026-Q4; do
+              "$scripts/new.sh" "$id"
+              fill "$id"
+              "$scripts/new.sh" --full "$id"
+              "$scripts/build.sh" "$id"
+            done
+          done
 
       - uses: actions/upload-artifact@v7
         with:
           name: pdf
-          path: disclosures/sample/*.pdf
+          path: disclosures/examples/freelance/*.pdf
+
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate the skill
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh skill publish --dry-run

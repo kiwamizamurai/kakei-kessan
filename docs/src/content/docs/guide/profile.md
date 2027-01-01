@@ -1,11 +1,11 @@
 ---
-title: profile.yaml
-description: 世帯情報・勘定科目・明細の取得元
+title: 勘定科目
+description: 世帯情報と勘定科目を定義する profile.yaml
 sidebar:
-  order: 1
+  order: 3
 ---
 
-全期間で共有する世帯の定義です。最初に自分で用意します（見本の `examples/freelance/profile.yaml` をコピーするのが早い）。自分の家計に近い見本を手本にしてください。`examples/` には個人事業主（`freelance`）・会社員の共働き（`employee`）・会社員の単身（`single`）・会社員の片働き（`single-income`）・学生の一人暮らし（`student`）の 5 世帯があります。
+`profile.yaml` は全期間で共有する世帯の定義です。初期設定で AI が質問しながら作ります。あとから「科目を足して」と頼んで変えられます。
 
 ## household
 
@@ -83,7 +83,7 @@ accounts:
 
 ## sources
 
-明細の取得元です。`/collect-statements` が使います。
+明細の取得元です。明細を集めるときに使います。
 
 ```yaml
 sources:

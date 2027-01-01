@@ -23,7 +23,7 @@ export default defineConfig({
         { label: '使い方', items: [{ autogenerate: { directory: 'guide' } }] },
         { label: '書類', items: [{ autogenerate: { directory: 'documents' } }] },
         { label: '見本の世帯', items: [{ slug: 'reference/samples' }, { autogenerate: { directory: 'samples' } }] },
-        { label: 'リファレンス', items: [{ slug: 'reference/mapping' }, { slug: 'reference/sources' }] },
+        { label: 'リファレンス', items: [{ slug: 'reference/data-keys' }, { slug: 'reference/mapping' }, { slug: 'reference/sources' }] },
       ],
     }),
   ],

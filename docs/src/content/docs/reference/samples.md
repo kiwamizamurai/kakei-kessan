@@ -5,7 +5,7 @@ sidebar:
   order: 0
 ---
 
-`examples/` には、収入の形も家族構成も異なる 5 つの見本世帯があります。いずれも架空の世帯で、勘定科目の木（`profile.yaml`）、各期間の金額（`data.yaml`）、状況説明の文章（`.typ`）を世帯ごとに書き下ろしています。自分の家計に近い世帯を手本に、`profile.yaml` をコピーして使えます。
+`skills/kakei-kessan/assets/examples/` には、収入の形も家族構成も異なる 5 つの見本世帯があります。いずれも架空の世帯で、勘定科目の木（`profile.yaml`）、各期間の金額（`data.yaml`）、状況説明の文章（`.typ`）を世帯ごとに書き下ろしています。自分の家計に近い世帯を手本に、`profile.yaml` をコピーして使えます。
 
 PDF は main ブランチの最新のテンプレートから CI がビルドしたものです。**数値はすべて架空**です。
 
@@ -23,16 +23,16 @@ PDF は main ブランチの最新のテンプレートから CI がビルドし
 
 ## 空のひな形
 
-`templates/` の空のひな形をそのままビルドしたものです。表・グラフはデータ駆動のまま、文章は空欄（`〔…〕`）になっています。`mise run new` で新しい期間を始めると、ここから書類がコピーされます。
+`skills/kakei-kessan/assets/templates/` の空のひな形をそのままビルドしたものです。表・グラフはデータ駆動のまま、文章は空欄（`〔…〕`）になっています。新しい期間を始めると、ここから書類がコピーされます。
 
 | 書類 | PDF |
 | --- | --- |
-| 月次決算短信 | [sample-monthly_earnings-report.pdf](/kakei-kessan/samples/sample-monthly_earnings-report.pdf) |
-| 月次決算説明資料 | [sample-monthly_presentation.pdf](/kakei-kessan/samples/sample-monthly_presentation.pdf) |
-| 月次情報 | [sample-monthly_monthly-report.pdf](/kakei-kessan/samples/sample-monthly_monthly-report.pdf) |
-| 四半期決算短信 | [sample-quarterly_earnings-report.pdf](/kakei-kessan/samples/sample-quarterly_earnings-report.pdf) |
-| 四半期決算説明資料 | [sample-quarterly_presentation.pdf](/kakei-kessan/samples/sample-quarterly_presentation.pdf) |
-| 通期業績予想の修正に関するお知らせ | [sample-quarterly_forecast-revision.pdf](/kakei-kessan/samples/sample-quarterly_forecast-revision.pdf) |
-| 質疑応答要旨 | [sample-quarterly_qa-summary.pdf](/kakei-kessan/samples/sample-quarterly_qa-summary.pdf) |
-| 固定資産の取得に関するお知らせ | [sample-quarterly_acquisition-notice.pdf](/kakei-kessan/samples/sample-quarterly_acquisition-notice.pdf) |
-| 有価証券報告書 | [sample-annual_securities-report.pdf](/kakei-kessan/samples/sample-annual_securities-report.pdf) |
+| 月次決算短信 | [sample-monthly_earnings-report.pdf](/kakei-kessan/samples/freelance-monthly_earnings-report.pdf) |
+| 月次決算説明資料 | [sample-monthly_presentation.pdf](/kakei-kessan/samples/freelance-monthly_presentation.pdf) |
+| 月次情報 | [sample-monthly_monthly-report.pdf](/kakei-kessan/samples/freelance-monthly_monthly-report.pdf) |
+| 四半期決算短信 | [sample-quarterly_earnings-report.pdf](/kakei-kessan/samples/freelance-quarterly_earnings-report.pdf) |
+| 四半期決算説明資料 | [sample-quarterly_presentation.pdf](/kakei-kessan/samples/freelance-quarterly_presentation.pdf) |
+| 通期業績予想の修正に関するお知らせ | [sample-quarterly_forecast-revision.pdf](/kakei-kessan/samples/freelance-quarterly_forecast-revision.pdf) |
+| 質疑応答要旨 | [sample-quarterly_qa-summary.pdf](/kakei-kessan/samples/freelance-quarterly_qa-summary.pdf) |
+| 固定資産の取得に関するお知らせ | [sample-quarterly_acquisition-notice.pdf](/kakei-kessan/samples/freelance-quarterly_acquisition-notice.pdf) |
+| 有価証券報告書 | [sample-annual_securities-report.pdf](/kakei-kessan/samples/freelance-annual_securities-report.pdf) |
