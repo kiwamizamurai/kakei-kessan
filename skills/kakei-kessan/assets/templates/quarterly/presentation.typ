@@ -83,7 +83,7 @@
   ("〔宿題3〕", "〔目標〕", "〔結果〕", "〔判定〕"),
 ), font: 12pt)
 #pagebreak()
-#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "貯蓄率の逆ツリー", "財政状態", "キャッシュ・フロー", "キャッシュ・アロケーション"))
+#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "貯蓄率の逆ツリー", "財政状態", "キャッシュ・フロー", "キャッシュ・アロケーション", "主な財務指標"))
 #pagebreak()
 #header("損益サマリー（累計）", subtitle: "単位：円、収入比は収入を100とした割合")
 #let pl-row(label, f) = (label, yen(f(ly)), pct(share(f(ly), income(ly))), yen(f(plan)), pct(share(f(plan), income(plan))), yen(f(ytd)), pct(share(f(ytd), income(ytd))), signed-pct(growth(f(ytd), f(ly))), signed-pct(growth(f(ytd), f(plan))))
@@ -161,6 +161,9 @@
   ..if return-node != none and returned(ytd) != none { ((return-node.label + "は" + man(returned(ytd)) + "万円", "還元性向" + pct(payout(ytd)) + "。〔主な使い道を記載します。〕"),) },
   ("手元資金", "〔現金及び預金等の増減と、その理由を記載します。〕"),
 ), size: 12pt)
+#pagebreak()
+#header("主な財務指標", subtitle: "第" + str(q) + "四半期累計。残高は期末時点")
+#indicator-slide(accounts, data)
 #if "allocation-plan" in data [
   #pagebreak()
   #header("資金配分の計画と進捗", subtitle: "単位：円、実績は第" + str(q) + "四半期累計")

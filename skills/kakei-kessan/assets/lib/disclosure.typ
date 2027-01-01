@@ -155,6 +155,48 @@
 
 #let indicator-note(history) = [※#if history.tax.any(v => v != none) [EBITDA は剰余に税金・社会保険料と支払利息を足し戻した額であります。減価償却費を計上しないため EBIT と同額であります。]フリー・キャッシュ・フローは生活活動と投資活動のキャッシュ・フローの合計であります。#if history.debt.any(v => v != none) [ネット有利子負債は借入金から現金及び預金等を差し引いた額で、ゼロ以下の期と、分母がゼロ以下の期の倍率は「―」であります。]]
 
+#let indicator-slide(accounts, data) = {
+  let role-sum(nodes, role, values) = {
+    let found = walk(nodes).map(e => e.node).filter(n => n.at("role", default: none) == role)
+    if found.len() == 0 { return none }
+    found.map(n => amount(values, n)).filter(v => v != none).sum(default: 0)
+  }
+  let cash = by-role(accounts, "cash")
+  let figures(pl, bs, cf) = {
+    let value(x) = if x == none { 0 } else { x }
+    let surplus = value(income-of(accounts, pl)) - value(expense-of(accounts, pl))
+    let ebitda = surplus + value(role-sum(accounts.expense, "tax", pl)) + value(role-sum(accounts.expense, "interest", pl))
+    let flows = cash-flow-groups(accounts, cf, surplus).map(value)
+    let debt = role-sum(accounts.liabilities, "borrowing", bs)
+    let net-assets = value(assets-of(accounts, bs)) - value(liabilities-of(accounts, bs))
+    (
+      ebitda: ebitda,
+      margin: share(ebitda, value(income-of(accounts, pl))),
+      free: if flows.len() > 1 { flows.at(0) + flows.at(1) },
+      return-on-assets: share(surplus, value(assets-of(accounts, bs))),
+      debt: debt,
+      net-debt: if debt != none { debt - value(amount(bs, cash)) },
+      ratio: if debt != none and net-assets > 0 { debt / net-assets },
+    )
+  }
+  let last = figures(data.pl.ytd-last-year, data.bs.last-year-quarter-end, data.cf.ytd-last-year)
+  let now = figures(data.pl.ytd, data.bs.current, data.cf.ytd)
+  let money(label, key) = if now.at(key) != none { ((label, yen(last.at(key)), yen(now.at(key)), signed(now.at(key) - last.at(key))),) } else { () }
+  let percent(label, key) = ((label, pct(last.at(key)), pct(now.at(key)), if now.at(key) == none or last.at(key) == none { NA } else { num((now.at(key) - last.at(key)) * 100, digits: 1, sign: true) + "pt" }),)
+  let times = if now.debt == none { () } else { (("D/E レシオ（倍）", num(last.ratio, digits: 2), num(now.ratio, digits: 2), if now.ratio == none or last.ratio == none { NA } else { num(now.ratio - last.ratio, digits: 2, sign: true) }),) }
+  data-table(15.24mm, 48mm, (110mm, 66mm, 66mm, 66mm), (
+    ("指標（単位：円）", "前年同期", "当期", "増減"),
+    ..money("EBITDA（税引・利払前剰余）", "ebitda"),
+    ..percent("EBITDA マージン", "margin"),
+    ..money("フリー・キャッシュ・フロー", "free"),
+    ..percent("総資産剰余率 ROA（累計）", "return-on-assets"),
+    ..money("有利子負債", "debt"),
+    ..money("ネット有利子負債", "net-debt"),
+    ..times,
+  ), font: 13pt)
+  plain-lines(15.24mm, 160mm, 308mm, ("EBITDA は剰余に税金・社会保険料と支払利息を足し戻した額。減価償却費を計上しないため EBIT と同額。ネット有利子負債は借入金から現金及び預金等を引いた額。",), size: 10pt)
+}
+
 #let fixed-cost-kind(item) = {
   if item.year-start == 0 and item.current > 0 { "新規" } else if item.current == 0 and item.year-start > 0 { "解約" } else if item.current > item.year-start { "値上げ" } else if item.current < item.year-start { "値下げ" } else { "据置" }
 }

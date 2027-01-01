@@ -7,7 +7,8 @@ months:
       housing: 102700
       food: 65600
       utilities: 45300
-      other-living: 94500
+      other-living: 94200
+      interest: 300
       return-ordinary: 63300
       return-memorial: 7700
       return-special: 24000
@@ -25,7 +26,8 @@ months:
       housing: 88500
       food: 56400
       utilities: 38700
-      other-living: 91300
+      other-living: 91000
+      interest: 300
       return-ordinary: 38600
       return-memorial: 2300
       return-special: 9100
@@ -45,7 +47,8 @@ months:
       housing: 91000
       food: 58000
       utilities: 39800
-      other-living: 93900
+      other-living: 93600
+      interest: 300
       return-ordinary: 23200
       return-memorial: 1400
       return-special: 5400
@@ -64,7 +67,8 @@ months:
       housing: 87500
       food: 55800
       utilities: 38300
-      other-living: 90200
+      other-living: 89900
+      interest: 300
       return-ordinary: 23200
       return-memorial: 1300
       return-special: 5500
@@ -83,7 +87,8 @@ months:
       housing: 89500
       food: 57100
       utilities: 39100
-      other-living: 92300
+      other-living: 92000
+      interest: 300
       return-ordinary: 21800
       return-memorial: 2500
       return-special: 5000
@@ -102,7 +107,8 @@ months:
       housing: 88000
       food: 56100
       utilities: 38500
-      other-living: 90700
+      other-living: 90400
+      interest: 300
       return-ordinary: 43500
       return-memorial: 5000
       return-special: 10000
@@ -121,7 +127,8 @@ months:
       housing: 89900
       food: 57300
       utilities: 39400
-      other-living: 92700
+      other-living: 92400
+      interest: 300
       return-ordinary: 21700
       return-memorial: 2500
       return-special: 5000
@@ -140,7 +147,8 @@ months:
       housing: 87400
       food: 55700
       utilities: 38200
-      other-living: 90200
+      other-living: 89900
+      interest: 300
       return-ordinary: 20300
       return-memorial: 2300
       return-special: 4600
@@ -159,7 +167,8 @@ months:
       housing: 87600
       food: 55800
       utilities: 38300
-      other-living: 90300
+      other-living: 90000
+      interest: 300
       return-ordinary: 40600
       return-memorial: 4600
       return-special: 9300
@@ -178,7 +187,8 @@ months:
       housing: 90600
       food: 57800
       utilities: 39700
-      other-living: 93400
+      other-living: 93100
+      interest: 300
       return-ordinary: 27100
       return-memorial: 3100
       return-special: 6100
@@ -210,7 +220,8 @@ months:
       housing: 95800
       food: 61400
       utilities: 43400
-      other-living: 56000
+      other-living: 55700
+      interest: 300
       return-ordinary: 40000
       return-memorial: 2900
       return-special: 5700
@@ -228,7 +239,8 @@ months:
       housing: 92900
       food: 59600
       utilities: 42000
-      other-living: 54300
+      other-living: 54000
+      interest: 300
       return-ordinary: 30000
       return-memorial: 2100
       return-special: 4300
@@ -247,7 +259,8 @@ months:
       housing: 76300
       food: 49000
       utilities: 34600
-      other-living: 44700
+      other-living: 44400
+      interest: 300
       return-ordinary: 40000
       return-memorial: 15000
       return-special: 70000
@@ -286,7 +299,8 @@ months:
       housing: 83700
       food: 55800
       utilities: 39300
-      other-living: 83200
+      other-living: 82900
+      interest: 300
       return-ordinary: 35000
       return-special: 30000
       outsourcing: 36900
@@ -305,7 +319,8 @@ months:
       housing: 93100
       food: 62100
       utilities: 43700
-      other-living: 92500
+      other-living: 92200
+      interest: 300
       return-ordinary: 34000
       outsourcing: 41000
       tools: 32800
@@ -323,7 +338,8 @@ months:
       housing: 86000
       food: 57300
       utilities: 40300
-      other-living: 85500
+      other-living: 85200
+      interest: 300
       return-ordinary: 36000
       return-memorial: 8000
       outsourcing: 37800
@@ -342,7 +358,8 @@ months:
       housing: 96000
       food: 64000
       utilities: 45000
-      other-living: 95400
+      other-living: 95100
+      interest: 300
       return-ordinary: 35000
       outsourcing: 42200
       tools: 33800
@@ -360,7 +377,8 @@ months:
       housing: 88400
       food: 58900
       utilities: 41500
-      other-living: 87900
+      other-living: 87600
+      interest: 300
       return-ordinary: 37000
       return-memorial: 10000
       return-special: 30000
@@ -380,7 +398,8 @@ months:
       housing: 96000
       food: 64000
       utilities: 45000
-      other-living: 95400
+      other-living: 95100
+      interest: 300
       return-ordinary: 35000
       outsourcing: 42300
       tools: 33800
@@ -398,7 +417,8 @@ months:
       housing: 82600
       food: 55100
       utilities: 38800
-      other-living: 82100
+      other-living: 81800
+      interest: 300
       return-ordinary: 36000
       outsourcing: 18900
       tools: 15100
@@ -416,7 +436,8 @@ months:
       housing: 81100
       food: 54100
       utilities: 38000
-      other-living: 80600
+      other-living: 80300
+      interest: 300
       return-ordinary: 36000
       return-memorial: 12000
       return-special: 30000
@@ -436,7 +457,8 @@ months:
       housing: 103100
       food: 68700
       utilities: 48400
-      other-living: 102400
+      other-living: 102100
+      interest: 300
       return-ordinary: 36000
       return-memorial: 5000
       outsourcing: 23500
@@ -477,7 +499,8 @@ months:
       housing: 90000
       food: 53000
       utilities: 43000
-      other-living: 53000
+      other-living: 52700
+      interest: 300
       return-ordinary: 38000
       return-memorial: 8000
       outsourcing: 25000
@@ -518,7 +541,8 @@ months:
       housing: 90000
       food: 49000
       utilities: 41000
-      other-living: 50000
+      other-living: 49700
+      interest: 300
       return-ordinary: 36000
       outsourcing: 20000
       tools: 25000
@@ -568,7 +592,8 @@ months:
       housing: 90000
       food: 78000
       utilities: 46000
-      other-living: -72000
+      other-living: -72300
+      interest: 300
       return-ordinary: 46000
       return-memorial: 17000
       return-special: 70000
@@ -599,6 +624,8 @@ months:
 years:
   "2022":
     pl:
+      tax: 664000
+      interest: 3600
       income: 5300000
       expense: 4920000
       living: 2970000
@@ -606,12 +633,14 @@ years:
       return-memorial: 40000
       return-special: 110000
     oci: {valuation: -240000}
-    bs: {assets: 4450000, equity: 4120000, cash: 950000}
+    bs: {assets: 4450000, equity: 4120000, cash: 950000, loan: 230000}
     cf: {operating: 500000, investing: -840000, financing: 30000}
     saving: 840000
     members: 1
   "2023":
     pl:
+      tax: 701000
+      interest: 3600
       income: 5600000
       expense: 5150000
       living: 3050000
@@ -619,12 +648,14 @@ years:
       return-memorial: 40000
       return-special: 125000
     oci: {valuation: -270000}
-    bs: {assets: 4650000, equity: 4300000, cash: 1050000}
+    bs: {assets: 4650000, equity: 4300000, cash: 1050000, loan: 210000}
     cf: {operating: 490000, investing: -900000, financing: 60000}
     saving: 900000
     members: 1
   "2024":
     pl:
+      tax: 739000
+      interest: 3600
       income: 5900000
       expense: 5320000
       living: 3110000
@@ -632,7 +663,7 @@ years:
       return-memorial: 45000
       return-special: 135000
     oci: {valuation: -280000}
-    bs: {assets: 4980000, equity: 4600000, cash: 1180000}
+    bs: {assets: 4980000, equity: 4600000, cash: 1180000, loan: 190000}
     cf: {operating: 450000, investing: -960000, financing: 60000}
     saving: 960000
     members: 1

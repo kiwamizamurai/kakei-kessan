@@ -493,7 +493,7 @@ years:
       return-memorial: 9000
       return-special: 24000
     oci: {valuation: 5000}
-    bs: {assets: 380000, equity: 25000, cash: 328000}
+    bs: {assets: 380000, equity: 25000, cash: 328000, student-loan: 355000}
     cf: {operating: 10000, investing: -15000, financing: 150000}
     saving: 12000
     members: 1

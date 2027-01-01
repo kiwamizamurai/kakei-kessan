@@ -7,7 +7,8 @@ months:
       rent: 54400
       food: 22300
       utilities: 14500
-      other-living: 18800
+      other-living: 18000
+      interest: 800
       return-ordinary: 20400
       return-memorial: 1500
       return-special: 4400
@@ -21,7 +22,8 @@ months:
       rent: 54300
       food: 22200
       utilities: 14400
-      other-living: 18800
+      other-living: 18000
+      interest: 800
       return-ordinary: 20300
       return-memorial: 1500
       return-special: 4400
@@ -35,7 +37,8 @@ months:
       rent: 120200
       food: 49200
       utilities: 31900
-      other-living: 41600
+      other-living: 40800
+      interest: 800
       return-ordinary: 45000
       return-memorial: 3300
       return-special: 9700
@@ -50,7 +53,8 @@ months:
       rent: 70500
       food: 28900
       utilities: 18700
-      other-living: 24400
+      other-living: 23600
+      interest: 800
       return-ordinary: 29000
       return-memorial: 1300
       return-special: 1700
@@ -67,7 +71,8 @@ months:
       rent: 69300
       food: 28300
       utilities: 18400
-      other-living: 23900
+      other-living: 23100
+      interest: 800
       return-ordinary: 28100
       return-memorial: 1300
       return-special: 1600
@@ -83,7 +88,8 @@ months:
       rent: 72500
       food: 29600
       utilities: 19200
-      other-living: 25000
+      other-living: 24200
+      interest: 800
       return-ordinary: 29900
       return-memorial: 1400
       return-special: 1700
@@ -100,7 +106,8 @@ months:
       rent: 69900
       food: 28600
       utilities: 18500
-      other-living: 24200
+      other-living: 23400
+      interest: 800
       return-ordinary: 23600
       return-memorial: 1100
       return-special: 5300
@@ -117,7 +124,8 @@ months:
       rent: 70500
       food: 28900
       utilities: 18800
-      other-living: 24400
+      other-living: 23600
+      interest: 800
       return-ordinary: 37700
       return-memorial: 1700
       return-special: 8600
@@ -134,7 +142,8 @@ months:
       rent: 82400
       food: 33700
       utilities: 21900
-      other-living: 28500
+      other-living: 27700
+      interest: 800
       return-ordinary: 26700
       return-memorial: 1200
       return-special: 6100
@@ -150,7 +159,8 @@ months:
       rent: 71400
       food: 29200
       utilities: 18900
-      other-living: 24700
+      other-living: 23900
+      interest: 800
       return-ordinary: 24100
       return-memorial: 1100
       return-special: 6800
@@ -166,7 +176,8 @@ months:
       rent: 71400
       food: 29100
       utilities: 19000
-      other-living: 24700
+      other-living: 23900
+      interest: 800
       return-ordinary: 40800
       return-memorial: 1800
       return-special: 11400
@@ -182,7 +193,8 @@ months:
       rent: 70100
       food: 28700
       utilities: 18600
-      other-living: 24200
+      other-living: 23400
+      interest: 800
       return-ordinary: 24100
       return-memorial: 1100
       return-special: 6800
@@ -207,7 +219,8 @@ months:
       rent: 81400
       food: 33300
       utilities: 21600
-      other-living: 28100
+      other-living: 27300
+      interest: 800
       return-ordinary: 32800
       return-memorial: 3200
       insurance: 9100
@@ -221,7 +234,8 @@ months:
       rent: 76700
       food: 31400
       utilities: 20300
-      other-living: 26500
+      other-living: 25700
+      interest: 800
       return-ordinary: 29200
       return-memorial: 2800
       insurance: 8600
@@ -238,7 +252,8 @@ months:
       rent: 47400
       food: 19300
       utilities: 12600
-      other-living: 16400
+      other-living: 15600
+      interest: 800
       return-ordinary: 28000
       return-memorial: 8000
       return-special: 26000
@@ -264,7 +279,8 @@ months:
       rent: 72700
       food: 31600
       utilities: 20700
-      other-living: 27400
+      other-living: 26600
+      interest: 800
       return-ordinary: 30000
       insurance: 7900
       tax: 78200
@@ -279,7 +295,8 @@ months:
       rent: 70600
       food: 30600
       utilities: 20000
-      other-living: 26600
+      other-living: 25800
+      interest: 800
       return-ordinary: 29000
       return-memorial: 6000
       insurance: 7700
@@ -295,7 +312,8 @@ months:
       rent: 72000
       food: 31200
       utilities: 20400
-      other-living: 27100
+      other-living: 26300
+      interest: 800
       return-ordinary: 31000
       insurance: 7900
       tax: 77400
@@ -310,7 +328,8 @@ months:
       rent: 72400
       food: 31400
       utilities: 20600
-      other-living: 27300
+      other-living: 26500
+      interest: 800
       return-ordinary: 30000
       insurance: 7900
       tax: 77900
@@ -325,7 +344,8 @@ months:
       rent: 65700
       food: 28500
       utilities: 18600
-      other-living: 24700
+      other-living: 23900
+      interest: 800
       return-ordinary: 32000
       return-memorial: 7000
       return-special: 12000
@@ -343,7 +363,8 @@ months:
       rent: 86400
       food: 37400
       utilities: 24600
-      other-living: 32500
+      other-living: 31700
+      interest: 800
       return-ordinary: 30000
       insurance: 9400
       tax: 92900
@@ -358,7 +379,8 @@ months:
       rent: 73200
       food: 31700
       utilities: 20800
-      other-living: 27600
+      other-living: 26800
+      interest: 800
       return-ordinary: 31000
       insurance: 8400
       tax: 72700
@@ -373,7 +395,8 @@ months:
       rent: 63900
       food: 27700
       utilities: 18100
-      other-living: 24000
+      other-living: 23200
+      interest: 800
       return-ordinary: 32000
       return-special: 28000
       insurance: 7400
@@ -389,7 +412,8 @@ months:
       rent: 71100
       food: 30900
       utilities: 20200
-      other-living: 26800
+      other-living: 26000
+      interest: 800
       return-ordinary: 30000
       return-memorial: 4000
       insurance: 8200
@@ -418,7 +442,8 @@ months:
       rent: 72000
       food: 34000
       utilities: 19000
-      other-living: 30000
+      other-living: 29200
+      interest: 800
       return-ordinary: 31000
       return-memorial: 5000
       insurance: 8000
@@ -448,7 +473,8 @@ months:
       rent: 72000
       food: 31000
       utilities: 21000
-      other-living: 30000
+      other-living: 29200
+      interest: 800
       return-ordinary: 32000
       insurance: 8000
       tax: 70000
@@ -486,7 +512,8 @@ months:
       rent: 72000
       food: 26000
       utilities: 28000
-      other-living: 8000
+      other-living: 7200
+      interest: 800
       return-ordinary: 34000
       return-memorial: 6000
       return-special: 40000
@@ -506,6 +533,8 @@ months:
 years:
   "2024":
     pl:
+      tax: 790000
+      interest: 9600
       income: 4150000
       expense: 3350000
       living: 1670000
@@ -513,7 +542,7 @@ years:
       return-memorial: 20000
       return-special: 80000
     oci: {valuation: 30000}
-    bs: {assets: 1632000, equity: -263000, cash: 600000}
+    bs: {assets: 1632000, equity: -263000, cash: 600000, student-loan: 1845000}
     cf: {operating: 100000, investing: -300000, financing: -200000}
     saving: 300000
     members: 1

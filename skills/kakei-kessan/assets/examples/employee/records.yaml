@@ -6,7 +6,8 @@ months:
       bonus: 397600
       side-job: 5300
       dividend: 2200
-      housing: 47600
+      housing: 27600
+      interest: 20000
       food: 65700
       utilities: 31700
       childcare: 40600
@@ -23,7 +24,8 @@ months:
       bonus: 397500
       side-job: 5300
       dividend: 2200
-      housing: 47500
+      housing: 27500
+      interest: 20000
       food: 65700
       utilities: 31700
       childcare: 40500
@@ -40,7 +42,8 @@ months:
       bonus: 304900
       side-job: 39400
       dividend: 3600
-      housing: 55900
+      housing: 35900
+      interest: 20000
       food: 77300
       utilities: 37300
       childcare: 47700
@@ -58,7 +61,8 @@ months:
       salary-2: 234500
       side-job: 10000
       dividend: 2300
-      housing: 39000
+      housing: 19000
+      interest: 20000
       food: 54000
       utilities: 26000
       childcare: 33300
@@ -78,7 +82,8 @@ months:
       salary-2: 234500
       side-job: 10000
       dividend: 2300
-      housing: 41800
+      housing: 21800
+      interest: 20000
       food: 57700
       utilities: 27900
       childcare: 35600
@@ -97,7 +102,8 @@ months:
       salary-2: 236000
       side-job: 10000
       dividend: 2400
-      housing: 42600
+      housing: 22600
+      interest: 20000
       food: 58800
       utilities: 28400
       childcare: 36200
@@ -117,7 +123,8 @@ months:
       bonus: 229700
       side-job: 12500
       dividend: 1900
-      housing: 44500
+      housing: 24500
+      interest: 20000
       food: 61500
       utilities: 29700
       childcare: 37900
@@ -137,7 +144,8 @@ months:
       bonus: 229300
       side-job: 12500
       dividend: 1900
-      housing: 36600
+      housing: 16600
+      interest: 20000
       food: 50700
       utilities: 24400
       childcare: 31200
@@ -157,7 +165,8 @@ months:
       bonus: 641000
       side-job: 35000
       dividend: 5200
-      housing: 65500
+      housing: 45500
+      interest: 20000
       food: 90600
       utilities: 43600
       childcare: 55800
@@ -176,7 +185,8 @@ months:
       salary-2: 234200
       side-job: 19900
       dividend: 2700
-      housing: 45200
+      housing: 25200
+      interest: 20000
       food: 62500
       utilities: 30200
       childcare: 38500
@@ -195,7 +205,8 @@ months:
       salary-2: 235000
       side-job: 20000
       dividend: 2700
-      housing: 44500
+      housing: 24500
+      interest: 20000
       food: 61500
       utilities: 29600
       childcare: 37900
@@ -214,7 +225,8 @@ months:
       salary-2: 235800
       side-job: 20100
       dividend: 2600
-      housing: 45300
+      housing: 25300
+      interest: 20000
       food: 62700
       utilities: 30200
       childcare: 38600
@@ -247,7 +259,8 @@ months:
     pl:
       salary-1: 349200
       salary-2: 195800
-      housing: 41000
+      housing: 21000
+      interest: 20000
       food: 56600
       utilities: 27300
       childcare: 34900
@@ -263,7 +276,8 @@ months:
     pl:
       salary-1: 390800
       salary-2: 219200
-      housing: 47800
+      housing: 27800
+      interest: 20000
       food: 66000
       utilities: 31800
       childcare: 40700
@@ -281,7 +295,8 @@ months:
       salary-2: 290000
       bonus: 600000
       side-job: 70000
-      housing: 59100
+      housing: 39100
+      interest: 20000
       food: 81800
       utilities: 39500
       childcare: 50300
@@ -318,7 +333,8 @@ months:
       salary-2: 240000
       side-job: 20000
       dividend: 500
-      housing: 39400
+      housing: 19400
+      interest: 20000
       food: 58400
       utilities: 27900
       childcare: 35000
@@ -338,7 +354,8 @@ months:
       salary-2: 240000
       side-job: 15000
       dividend: 500
-      housing: 42000
+      housing: 22000
+      interest: 20000
       food: 62300
       utilities: 29700
       childcare: 37400
@@ -356,7 +373,8 @@ months:
       salary-2: 240000
       side-job: 25000
       dividend: 8000
-      housing: 42800
+      housing: 22800
+      interest: 20000
       food: 63400
       utilities: 30200
       childcare: 38100
@@ -375,7 +393,8 @@ months:
       salary-2: 240000
       side-job: 20000
       dividend: 500
-      housing: 44300
+      housing: 24300
+      interest: 20000
       food: 65600
       utilities: 31300
       childcare: 39400
@@ -393,7 +412,8 @@ months:
       salary-2: 240000
       side-job: 20000
       dividend: 500
-      housing: 34900
+      housing: 14900
+      interest: 20000
       food: 51600
       utilities: 24600
       childcare: 30900
@@ -414,7 +434,8 @@ months:
       bonus: 1200000
       side-job: 25000
       dividend: 8000
-      housing: 66700
+      housing: 46700
+      interest: 20000
       food: 98900
       utilities: 47100
       childcare: 59300
@@ -433,7 +454,8 @@ months:
       salary-2: 240000
       side-job: 20000
       dividend: 500
-      housing: 47100
+      housing: 27100
+      interest: 20000
       food: 69700
       utilities: 33200
       childcare: 41800
@@ -451,7 +473,8 @@ months:
       salary-2: 240000
       side-job: 25000
       dividend: 500
-      housing: 43500
+      housing: 23500
+      interest: 20000
       food: 64400
       utilities: 30700
       childcare: 38700
@@ -470,7 +493,8 @@ months:
       salary-2: 240000
       side-job: 30000
       dividend: 8000
-      housing: 44300
+      housing: 24300
+      interest: 20000
       food: 65700
       utilities: 31300
       childcare: 39400
@@ -510,7 +534,8 @@ months:
       bonus: 0
       side-job: 20000
       dividend: 1500
-      housing: 45000
+      housing: 25000
+      interest: 20000
       food: 75000
       utilities: 30000
       childcare: 40000
@@ -545,7 +570,8 @@ months:
       bonus: 0
       side-job: 30000
       dividend: 2000
-      housing: 45000
+      housing: 25000
+      interest: 20000
       food: 70000
       utilities: 32000
       childcare: 40000
@@ -592,7 +618,8 @@ months:
       bonus: 758000
       side-job: 20000
       dividend: 2000
-      housing: 45000
+      housing: 25000
+      interest: 20000
       food: 71000
       utilities: 36000
       childcare: 40000
@@ -623,6 +650,8 @@ months:
 years:
   "2024":
     pl:
+      tax: 2163000
+      interest: 240000
       income: 8800000
       expense: 5700000
       living: 2560000
@@ -630,7 +659,7 @@ years:
       return-memorial: 50000
       return-special: 130000
     oci: {valuation: 90000}
-    bs: {assets: 35500000, equity: 7384500, cash: 507500}
+    bs: {assets: 35500000, equity: 7384500, cash: 507500, mortgage: 26955000}
     cf: {operating: -100000, investing: -1100000, financing: -1020000}
     saving: 1000000
     members: 4
