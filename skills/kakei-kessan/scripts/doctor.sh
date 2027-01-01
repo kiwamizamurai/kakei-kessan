@@ -24,8 +24,7 @@ fi
 if command -v pdftoppm >/dev/null; then ok "pdftoppm"; else ng "pdftoppm がありません（PNG での確認に必要）。Fix: brew install poppler"; fi
 
 if [ -f "$ROOT/kakei.yaml" ]; then
-  have="$(sed -n 's/^version: "\(.*\)"$/\1/p' "$ROOT/kakei.yaml")"
-  if [ "$have" = "$(skill_version)" ]; then ok "作業フォルダ ${ROOT}（${have}）"; else ng "作業フォルダは ${have}、スキルは $(skill_version) です。Fix: upgrade.sh"; fi
+  ok "作業フォルダ ${ROOT}"
 else
   echo "--   作業フォルダはまだありません（init.sh <フォルダ> <世帯型>）"
 fi

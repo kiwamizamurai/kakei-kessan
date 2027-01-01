@@ -1,7 +1,10 @@
 #import "/lib/report.typ": *
 #import "/lib/returns.typ": *
+#import "/lib/disclosure.typ": one-off-note
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = data
 
 #let y = period.year
 #let m = period.month
@@ -39,6 +42,7 @@
   (ym(y - 1, m), income(ly), NA, expense(ly), NA, surplus(ly), NA),
 )
 #text(size: 9.5pt)[（注）当月予算：収入#yen(income(budget))円、支出#yen(expense(budget))円、剰余#yen(surplus(budget))円（剰余の予算比#pct(share(surplus(cur), surplus(budget)))）。包括収支（当月）　#yen(comprehensive(cur, other-comprehensive.current))円]
+#one-off-note(data.at("one-offs", default: ()), surplus(cur))
 #grid-table((34mm, 38mm, 38mm, 38mm),
   ("", "当月", "前月", "前年同月"),
   ("貯蓄率（剰余÷収入）", pct(savings-rate(cur)), pct(savings-rate(prev)), pct(savings-rate(ly))),
@@ -123,7 +127,7 @@
 　（2）月次損益計算書及び月次包括収支計算書 …………… 4\
 　（3）月次キャッシュ・フロー計算書 ……………………… 5\
 　（4）月次財務諸表に関する注記事項 ……………………… 5\
-　（セグメント情報等） ……………………………………… 5
+　（セグメント情報等） ……………………………………… 6
 
 #v(6mm)
 #text(size: 12.5pt, weight: "bold")[1．経営成績等の概況]
@@ -252,6 +256,7 @@
 該当事項はありません。
 
 #v(3mm)
+#pagebreak()
 #text(size: 11.5pt, weight: "bold")[（セグメント情報等）]
 
 #text(weight: "bold")[【セグメント情報】]

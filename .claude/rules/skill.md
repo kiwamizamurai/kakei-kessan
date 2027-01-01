@@ -23,10 +23,6 @@ paths:
 - 失敗の文には、直し方を `Fix:` で添える。
 - ネットワークを使うのは `bootstrap.sh` だけ。取得物は版を固定し、sha256 で照合する。
 
-## 版
-
-`metadata.version` を上げたら、`references/upgrade.md` の表に行を足す。
-
 ## 確かめ方
 
 - 空の作業フォルダで `init.sh` → `new.sh` → `check.sh` → `preview.sh` を通す。`new.sh --full` での切り替えも通す。

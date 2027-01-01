@@ -1,10 +1,12 @@
 #import "/lib/report.typ": *
 #import "/lib/returns.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let profile = yaml("../profile.yaml")
 #let (household, accounts) = profile
 #let return-policy = profile.at("return-policy", default: none)
 #let has-policy = return-policy != none and "payout-floor" in return-policy and "liquidity-floor" in return-policy
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = data
 
 #let y = period.year
 #let q = period.quarter
@@ -17,7 +19,7 @@
 
 #let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
 #let has-returns = return-node != none and "children" in return-node
-#let returns = yaml("data.yaml").at("returns", default: (:))
+#let returns = data.at("returns", default: (:))
 #let return-quarters = returns.at("quarters", default: (:))
 #let this-quarters = fill-returns(return-node, return-quarters.at("this-year", default: none))
 #let last-quarters = fill-returns(return-node, return-quarters.at("last-year", default: none))
@@ -94,7 +96,7 @@
   }
   #text(size: 9.5pt)[（注）累計の還元性向　#pct(payout(ytd))（前年同期 #pct(payout(ytd-ly))）。直近に公表されている還元方針からの修正の有無　：　無]
 
-  #let benefits = yaml("data.yaml").at("benefits", default: ())
+  #let benefits = data.at("benefits", default: ())
   #if benefits.len() > 0 [
     #v(2mm)
     #text(weight: "bold")[（参考）#benefit-name(return-node)（ふるさと納税の返礼品）の予定]

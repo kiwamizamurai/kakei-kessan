@@ -1,15 +1,16 @@
 #import "/lib/slides.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let profile = yaml("../profile.yaml")
 #let (household, accounts) = profile
 #let return-policy = profile.at("return-policy", default: none)
 #let has-policy = return-policy != none and "payout-floor" in return-policy and "liquidity-floor" in return-policy
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = data
 
-#let disclosure-data = yaml("data.yaml")
-#let assumptions = disclosure-data.at("assumptions", default: ())
-#let sensitivity = disclosure-data.at("sensitivity", default: ())
+#let assumptions = data.at("assumptions", default: ())
+#let sensitivity = data.at("sensitivity", default: ())
 #show: slides
 
 #let y = period.year
@@ -21,8 +22,8 @@
 
 #let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, role, of-role, cash-flow-groups, return-node, returned, payout) = book(accounts)
 #let has-returns = return-node != none and "children" in return-node
-#let returns = yaml("data.yaml").at("returns", default: (:))
-#let long-term = yaml("data.yaml").at("long-term", default: none)
+#let returns = data.at("returns", default: (:))
+#let long-term = data.at("long-term", default: none)
 #let long-returns = if long-term == none { none } else { fill-returns(return-node, long-term.at("return-by", default: none)) }
 #let long-faded = if long-term == none { () } else { range(long-term.years.len()).filter(i => long-term.years.at(i) >= period.year) }
 
@@ -160,6 +161,11 @@
   ..if return-node != none and returned(ytd) != none { ((return-node.label + "は" + man(returned(ytd)) + "万円", "還元性向" + pct(payout(ytd)) + "。〔主な使い道を記載します。〕"),) },
   ("手元資金", "〔現金及び預金等の増減と、その理由を記載します。〕"),
 ), size: 12pt)
+#if "allocation-plan" in data [
+  #pagebreak()
+  #header("資金配分の計画と進捗", subtitle: "単位：円、実績は第" + str(q) + "四半期累計")
+  #data-table(15.24mm, 50.8mm, (60mm, 36mm, 36mm, 36mm, 24mm, 114mm), (("項目", "当初計画", "最新計画", "実績", "進捗率", "見直しの背景"), ..allocation-plan-rows(data.allocation-plan)), font: 12pt, text-columns: (0, 5))
+]
 #pagebreak()
 #section-divider("02", "収入の状況", ("収入源別サマリー", "収入の内訳", "投資残高と配当・利子等"))
 #pagebreak()
@@ -321,7 +327,7 @@
   ), size: 11.5pt)
   #pagebreak()
 ]
-#let benefits = yaml("data.yaml").at("benefits", default: ())
+#let benefits = data.at("benefits", default: ())
 #if benefits.len() > 0 and return-node != none [
   #header(benefit-name(return-node) + "：ふるさと納税の返礼品", subtitle: "寄附額は支出に含む。返礼品は収入と還元性向に含めない")
   #benefit-panel(benefits)

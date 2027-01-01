@@ -1,7 +1,8 @@
 #import "/lib/report.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts) = yaml("../profile.yaml")
-#let data = yaml("data.yaml")
 #let (period, forecast, last-fiscal-year) = data
 #let previous = data.at("previous-forecast", default: none)
 #let y = period.year
@@ -29,6 +30,8 @@
   収入面では、世帯主・配偶者の4月の昇給と副業収入の増加により、前回発表予想を上回る見込みであります。
 
   支出面では、食費と光熱・通信費が価格上昇の影響を受けましたが、その他生活費の見直しに加え、税金・社会保険料が期初の見積りを下回ること、年末の支出を絞ることから、全体では前回発表予想を下回る見込みであります。
+
+  #assumption-table(data.at("assumptions", default: ()))
 
   #h2[3．家族還元予想]
 

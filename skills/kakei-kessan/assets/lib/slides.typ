@@ -32,12 +32,12 @@
   place(dx: x + 5.6mm, dy: y + 31.5mm, text(size: 11pt, fill: MUTED)[#sub])
 }
 
-#let data-table(x, y, cols, data, font: 11.5pt, highlight: none) = {
+#let data-table(x, y, cols, data, font: 11.5pt, highlight: none, text-columns: (0,)) = {
   let cells = ()
   for (i, row) in data.enumerate() {
     for (j, v) in row.enumerate() {
       let styled = if i == 0 { text(fill: MUTED)[#v] } else { text(fill: INK)[#v] }
-      cells.push(align((if j == 0 { left } else { right }) + horizon, text(size: font)[#styled]))
+      cells.push(align((if j in text-columns { left } else { right }) + horizon, text(size: font)[#styled]))
     }
   }
   place(dx: x, dy: y, table(

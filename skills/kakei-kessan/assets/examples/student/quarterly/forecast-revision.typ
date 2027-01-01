@@ -1,7 +1,8 @@
 #import "/lib/report.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts) = yaml("../profile.yaml")
-#let data = yaml("data.yaml")
 #let (period, forecast, last-fiscal-year) = data
 #let previous = data.at("previous-forecast", default: none)
 #let y = period.year
@@ -32,6 +33,8 @@
   支出面では、食料・エネルギー価格の上昇で食費及び光熱・通信費が増えたことに加え、就職活動の準備に伴いその他生活費が増加したため、前回発表予想を#yen(forecast.expense - previous.expense)円上回る見込みであります。
 
   この結果、通期の赤字は#yen(previous.expense - previous.income)円から#yen(forecast.expense - forecast.income)円へ拡大する見込みであります。
+
+  #assumption-table(data.at("assumptions", default: ()))
 
   #h2[3．自己還元予想]
 

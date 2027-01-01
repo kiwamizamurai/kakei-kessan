@@ -1,0 +1,67 @@
+"2024":
+  saving: {monthly: 20000, plan: 240000, balance: 1000000}
+  initial-surplus: 750000
+"2025":
+  saving: {monthly: 25000, plan: 300000}
+  allocated: []
+  initial-surplus: 1100000
+"2026":
+  budget:
+    monthly:
+      income: 301000
+      rent: 72000
+      food: 32000
+      utilities: 20000
+      other-living: 31000
+      family-return: 34000
+      insurance: 8000
+      tax: 70000
+    months:
+      "12": {income: 780000, expense: 290000}
+  plan-ytd:
+    "3": {income: 3150000, expense: 2450000}
+  forecast:
+    - {as-of: "2026-01", income: 4450000, expense: 3310000, announced: "2026年2月○日"}
+    - as-of: "2026-09"
+      income: 4560000
+      expense: 3270000
+      remaining: {salary: 900000, bonus: 480000, dividend: 4000, expense: 829000}
+  saving: {monthly: 30000, plan: 360000}
+  return-plan: 480000
+  allocated: []
+  assumptions:
+    - {label: "物価", value: "前年比+5％"}
+    - {label: "給与", value: "月額300,000円を継続"}
+    - {label: "冬季賞与", value: "480,000円"}
+    - {label: "投資の期末評価", value: "9月末から横ばい"}
+  sensitivity:
+    - {label: "家賃が上がる", account: "rent", rate: 0.03}
+    - {label: "食費が上がる", account: "food", rate: 0.05}
+    - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+    - {label: "給与が減る", account: "salary", rate: -0.05}
+    - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+  acquisition:
+    name: "自動二輪車（250cc）"
+    cost: 600000
+    scheduled: "2027年7月（予定）"
+    useful-years: 6
+    running-change: 96000
+    funding:
+      - {label: "手元資金", amount: 350000, from-cash: true}
+      - {label: "2027年の夏季賞与", amount: 250000}
+  equipment-plans:
+    - {name: "自動二輪車の取得", timing: "2027年7月", budget: 600000, funding: "自己資金", note: "手元資金及び夏季賞与を充当"}
+    - {name: "ノートパソコンの更新", timing: "2028年中", budget: 200000, funding: "自己資金", note: "購入から4年を目安に更新"}
+    - {name: "賃貸契約の更新", timing: "2028年4月", budget: 72000, funding: "自己資金", note: "更新料（家賃1か月分）"}
+  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  long-term:
+    surplus: [1290000, 1350000, 1450000]
+    initial-surplus: [1140000, 1350000, 1450000]
+    return-by:
+      return-ordinary: [372000, 384000, 396000]
+      return-memorial: [28000, 30000, 30000]
+      return-special: [80000, 90000, 100000]
+  counts:
+    - {label: "外食・こづかい", unit: "回"}
+"2027":
+  saving: {monthly: 35000, plan: 420000}

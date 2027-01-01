@@ -1,7 +1,8 @@
 #import "/lib/report.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts) = yaml("../profile.yaml")
-#let data = yaml("data.yaml")
 #let (period, forecast, last-fiscal-year) = data
 #let previous = data.at("previous-forecast", default: none)
 #let y = period.year
@@ -29,6 +30,8 @@
   収入面では、世帯主の給与と夏の賞与が期初の想定をわずかに上回り、前回発表予想を小幅に上回る見込みであります。
 
   支出面では、学習塾の月謝改定と講習費により教育費が増えたことに加え、食費と光熱・通信費が価格上昇の影響を受けております。第4四半期には冬期講習と年末の帰省も控えており、支出は前回発表予想を上回る見込みであります。この結果、剰余の予想を引き下げます。
+
+  #assumption-table(data.at("assumptions", default: ()))
 
   #h2[3．家族還元予想]
 

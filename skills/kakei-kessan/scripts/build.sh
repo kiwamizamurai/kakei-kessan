@@ -5,7 +5,7 @@ build_example_dir() {
   local src="$1" out_dir="$2" label_prefix="$3" status=0
   [ -f "$src/profile.yaml" ] || die "$(rel "$src")/profile.yaml がありません"
   for kind in "${KINDS[@]}"; do
-    [ -f "$src/$kind/data.yaml" ] || continue
+    [ -f "$src/$kind/period.yaml" ] || continue
     compile_dir "$src/$kind" "$kind" "$out_dir" "$label_prefix-$kind" "$ASSETS" || status=1
   done
   return $status

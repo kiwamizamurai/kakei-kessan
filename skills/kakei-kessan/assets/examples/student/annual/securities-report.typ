@@ -1,8 +1,11 @@
 #import "/lib/report.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/chart.typ": column-chart, allocation-chart
+#import "/lib/disclosure.typ": extra-indicator-rows
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, filing, pl, other-comprehensive, bs, cf, history, segment, securities-detail, borrowings, details, equipment, equipment-plans) = yaml("data.yaml")
+#let (period, filing, pl, other-comprehensive, bs, cf, history, segment, securities-detail, borrowings, details, equipment, equipment-plans) = data
 
 #let y = period.year
 
@@ -59,6 +62,7 @@
   ("総資産額", ..hy.total-assets),
   ("純資産比率（％）", ..hcol(i => rate(share(hy.net-assets.at(i), hy.total-assets.at(i))))),
   ("貯蓄率（％）", ..hcol(i => rate(share(hy.surplus.at(i), hy.income.at(i))))),
+  ..extra-indicator-rows(hy),
   ("生活費", ..hy.living-cost),
   ("自己還元額", ..return-totals(return-node, hy.return-by)),
   ("還元性向（％）", ..return-ratios(return-node, hy.return-by, hy.surplus).map(rate)),

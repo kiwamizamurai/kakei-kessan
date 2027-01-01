@@ -15,7 +15,7 @@ cd docs && npm install && npm run dev   # サイト
 
 ## Pull Request の前に
 
-- `mise run check` が警告なしで通ること（CI と同じ確認です）。
+- `mise run check` が警告なしで通ること（CI では確かめないので手元で実行します）。
 - 共通部品やひな形を変えた場合は、変更前後の PDF を見比べ、意図しない差分がないことを確かめてください。`mise run preview` の PNG を PR に貼ってもらえると助かります。
 - 科目に依存する変更は、会社員の例（`mise run build`）でも崩れないことを確かめてください。
 - 設計の方針は [`.claude/rules/architecture.md`](.claude/rules/architecture.md) にあります。書類に科目名や科目キーを直書きせず、科目の木か役割（`role`）で参照してください。
@@ -34,7 +34,7 @@ cd docs && npm install && npm run dev   # サイト
 
 ## リリース
 
-`skills/kakei-kessan/SKILL.md` の `metadata.version` を上げて main に取り込んだら、Cowork 用の ZIP を添付して Release を作ります。ZIP がないと、サイトのダウンロードリンクが切れます。
+`skills/kakei-kessan/SKILL.md` の `metadata.version` を上げるときは、[CHANGELOG.md](CHANGELOG.md) の `Unreleased` の内容を新しい版の節に移します。main に取り込んだら、Cowork 用の ZIP を添付して Release を作ります。ZIP がないと、サイトのダウンロードリンクが切れます。
 
 ```sh
 (cd skills && zip -qr /tmp/kakei-kessan.zip kakei-kessan -x '*.DS_Store')

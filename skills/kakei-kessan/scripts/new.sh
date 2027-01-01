@@ -19,92 +19,104 @@ if [ -e "$dest" ]; then
   convert=1
 fi
 
+require_typst
+for f in profile.yaml records.yaml plans.yaml; do
+  [ -f "$PERIODS/$f" ] || die "periods/$f がありません。Fix: init.sh で作業フォルダを作る"
+done
+
 from=""
 for prev in $(list_periods); do
   if [ "$(period_kind "$prev")" = "$kind" ] && [[ "$prev" < "$id" ]]; then from="$prev"; fi
 done
 
-require_typst
-[ -f "$PERIODS/profile.yaml" ] || die "periods/profile.yaml がありません。Fix: init.sh で作業フォルダを作る"
+year="${id%%-*}"
+part="${id#*-}"
 
-write_skeleton() {
-  local year="${id%%-*}" part="${id#*-}"
-  case "$kind" in
-    monthly) part="$((10#$part))" ;;
-    quarterly) part="${part#Q}" ;;
-    annual) part=0 ;;
-  esac
-  typst eval --root "$ROOT" --pretty "{ import \"/lib/skeleton.typ\": skeleton; skeleton(\"$kind\", $year, $part) }" >"$1"
+add_month() {
+  grep -q "^  \"$id\":" "$PERIODS/records.yaml" && return 0
+  local block
+  block="$(typst eval --root "$ROOT" "{ import \"/lib/model.typ\": month-block; month-block(yaml(\"/periods/profile.yaml\").accounts, \"$id\") }")"
+  block="$(printf '%b' "$block" | sed 's/^"//; s/"$//; s/\\"/"/g')"
+  BLOCK="$block" awk '
+    /^years:/ && !done { print ENVIRON["BLOCK"]; done = 1 }
+    { print }
+    END { if (!done) print ENVIRON["BLOCK"] }
+  ' "$PERIODS/records.yaml" >"$PERIODS/records.yaml.tmp"
+  mv "$PERIODS/records.yaml.tmp" "$PERIODS/records.yaml"
+  echo "periods/records.yaml に $id の枠を足しました"
 }
+
+write_period() {
+  mkdir -p "$dest"
+  local next_year="$year" next_month
+  case "$kind" in
+    monthly) next_month=$((10#$part + 1)) ;;
+    quarterly) next_month=$((${part#Q} * 3 + 1)) ;;
+    annual)
+      printf 'id: "%s"\nsubmitted: "%s年2月○日"\n' "$id" "$((year + 1))" >"$dest/period.yaml"
+      return
+      ;;
+  esac
+  if [ "$next_month" -gt 12 ]; then
+    next_month=1
+    next_year=$((year + 1))
+  fi
+  printf 'id: "%s"\npublished: "%s年%s月○日"\nannual-report-due: "%s年2月○日"\n' "$id" "$next_year" "$next_month" "$((year + 1))" >"$dest/period.yaml"
+}
+
+copy_docs() {
+  local source="$1" d
+  for d in $(docs_for_kind "$kind"); do
+    if [ -n "$source" ] && [ -f "$source/$d.typ" ]; then
+      cp "$source/$d.typ" "$dest/$d.typ"
+    else
+      cp "$TEMPLATES/$kind/$d.typ" "$dest/$d.typ"
+    fi
+  done
+}
+
+if [ "$kind" = monthly ]; then add_month; fi
+
+if [ "$convert" = 1 ]; then
+  mkdir -p "$dest/starter"
+  for f in comments.yaml earnings-report.typ presentation.typ; do
+    if [ -f "$dest/$f" ]; then mv "$dest/$f" "$dest/starter/$f"; fi
+  done
+  copy_docs ""
+  echo "periods/$id を通常版にしました（元の文章は periods/$id/starter/）"
+  echo "  書類の〔…〕を埋め、必要な見通しを periods/plans.yaml に入れて build.sh ${id}。使わない書類の .typ は消す"
+  exit 0
+fi
 
 starter=0
 if [ "$full" = 0 ] && [ "$kind" != annual ]; then
   if [ -z "$from" ] || [ -f "$PERIODS/$from/comments.yaml" ]; then starter=1; fi
 fi
 
+write_period
+
 if [ "$starter" = 1 ]; then
-  year="${id%%-*}"
-  part="${id#*-}"
-  if [ "$kind" = monthly ]; then part="$((10#$part))"; else part="${part#Q}"; fi
-  previous="${from:+/periods/$from}"
-  mkdir -p "$dest"
-  typst eval --root "$ROOT" --pretty "{ import \"/lib/skeleton.typ\": starter; starter(\"$kind\", $year, $part, \"$previous\") }" >"$dest/data.yaml"
   printf 'summary: ""\nincome: ""\nexpense: ""\nbalance: ""\nnext: ""\n' >"$dest/comments.yaml"
+  model='model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml") + (starter: true))'
   for pair in earnings-report:starter-report presentation:starter-slides; do
-    printf '#import "/lib/starter.typ": %s\n#%s(yaml("../profile.yaml"), yaml("data.yaml"), yaml("comments.yaml"))\n' "${pair#*:}" "${pair#*:}" >"$dest/${pair%:*}.typ"
+    printf '#import "/lib/model.typ": model\n#import "/lib/starter.typ": %s\n#%s(yaml("../profile.yaml"), %s, yaml("comments.yaml"))\n' "${pair#*:}" "${pair#*:}" "$model" >"$dest/${pair%:*}.typ"
   done
-  echo "periods/$id を作成しました（簡易版${from:+。前回 ${from} の値を前期として引き継ぎ}）"
-  echo "  periods/$id/data.yaml に pl.current と bs.current を、comments.yaml に文章を入れて build.sh $id"
+  echo "periods/$id を作成しました（簡易版）"
+  if [ "$kind" = monthly ]; then
+    echo "  periods/records.yaml の $id に pl と bs を、periods/$id/comments.yaml に文章を入れて build.sh $id"
+  else
+    echo "  periods/$id/comments.yaml に文章を入れて build.sh ${id}（金額は records.yaml の月の記録から集計）"
+  fi
   exit 0
 fi
 
-source_data=""
-if [ "$convert" = 1 ]; then
-  mkdir -p "$dest/starter"
-  for f in data.yaml comments.yaml earnings-report.typ presentation.typ; do
-    if [ -f "$dest/$f" ]; then mv "$dest/$f" "$dest/starter/$f"; fi
-  done
-  source_data="/periods/$id/starter/data.yaml"
-elif [ "$full" = 1 ] && [ -n "$from" ] && [ -f "$PERIODS/$from/comments.yaml" ]; then
-  source_data="/periods/$from/data.yaml"
-fi
-
-if [ -n "$source_data" ]; then
-  mkdir -p "$dest"
-  for d in $(docs_for_kind "$kind"); do cp "$TEMPLATES/$kind/$d.typ" "$dest/$d.typ"; done
-  year="${id%%-*}"
-  part="${id#*-}"
-  if [ "$kind" = monthly ]; then part="$((10#$part))"; else part="${part#Q}"; fi
-  typst eval --root "$ROOT" --pretty "{ import \"/lib/skeleton.typ\": promote; promote(\"$kind\", $year, $part, \"$source_data\") }" >"$dest/data.yaml"
-  echo "periods/$id を通常版にしました（簡易版の金額を引き継ぎ$([ "$convert" = 1 ] && echo "。元のファイルは periods/$id/starter/")）"
-  echo "  data.yaml の残りのキー（data-keys.md）と、書類の〔…〕を埋めて build.sh ${id}。使わない書類の .typ は消す"
-  exit 0
-fi
-
-mkdir -p "$dest"
-if [ -n "$from" ]; then
-  src="$PERIODS/$from"
-  [ -f "$src/data.yaml" ] || die "$(rel "$src")/data.yaml がありません"
-  cp "$src/data.yaml" "$dest/data.yaml"
-  for d in $(docs_for_kind "$kind"); do
-    if [ -f "$src/$d.typ" ]; then
-      cp "$src/$d.typ" "$dest/$d.typ"
-    else
-      cp "$TEMPLATES/$kind/$d.typ" "$dest/$d.typ"
-    fi
-  done
-  echo "periods/$id を作成しました（コピー元: 前回の ${from}）"
-  echo "  periods/$id/data.yaml"
-  for d in $(docs_for_kind "$kind"); do echo "  periods/$id/$d.typ"; done
-  echo "data.yaml の数値と、書類の文章を書き換えたら: build.sh $id"
+previous=""
+if [ -n "$from" ] && [ ! -f "$PERIODS/$from/comments.yaml" ]; then previous="$PERIODS/$from"; fi
+copy_docs "$previous"
+if [ -n "$previous" ]; then
+  echo "periods/$id を作成しました（前回 ${from} の書類を複製）"
 else
-  for d in $(docs_for_kind "$kind"); do
-    [ -f "$TEMPLATES/$kind/$d.typ" ] || die "$(rel "$TEMPLATES/$kind/$d.typ") がありません"
-    cp "$TEMPLATES/$kind/$d.typ" "$dest/$d.typ"
-  done
-  echo "periods/$id を作成しました（この種類の最初の期間。書類を templates/$kind からコピー）"
-  for d in $(docs_for_kind "$kind"); do echo "  periods/$id/$d.typ"; done
-  write_skeleton "$dest/data.yaml"
-  echo "  periods/$id/data.yaml（profile の科目から作った雛形。値はすべて 0）"
-  echo "用意できたら: build.sh $id"
+  echo "periods/$id を作成しました（通常版のひな形）"
 fi
+for d in $(docs_for_kind "$kind"); do echo "  periods/$id/$d.typ"; done
+echo "書類の文章を書き換え、金額が records.yaml にそろっていることを check.sh $id で確かめて build.sh $id"

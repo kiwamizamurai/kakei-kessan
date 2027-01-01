@@ -1,8 +1,11 @@
 #import "/lib/report.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/chart.typ": return-chart, allocation-chart
+#import "/lib/disclosure.typ": extra-indicator-rows
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, filing, pl, other-comprehensive, bs, cf, history, segment, securities-detail, borrowings, details, equipment, equipment-plans) = yaml("data.yaml")
+#let (period, filing, pl, other-comprehensive, bs, cf, history, segment, securities-detail, borrowings, details, equipment, equipment-plans) = data
 
 #let y = period.year
 
@@ -59,6 +62,7 @@
   ("総資産額", ..hy.total-assets),
   ("純資産比率（％）", ..hcol(i => rate(share(hy.net-assets.at(i), hy.total-assets.at(i))))),
   ("貯蓄率（％）", ..hcol(i => rate(share(hy.surplus.at(i), hy.income.at(i))))),
+  ..extra-indicator-rows(hy),
   ("生活費", ..hy.living-cost),
   ("家族還元額", ..return-totals(return-node, hy.return-by)),
   ("還元性向（％）", ..return-ratios(return-node, hy.return-by, hy.surplus).map(rate)),
@@ -253,7 +257,7 @@
 
 #block(breakable: false, align(center, text(font: SANS, return-chart(170mm, 75mm, hy.years.map(year => str(year) + "年"), return-series(return-node, hy.return-by), return-ratios(return-node, hy.return-by, hy.surplus)))))
 
-#let benefits = yaml("data.yaml").at("benefits", default: ())
+#let benefits = data.at("benefits", default: ())
 #if benefits.len() > 0 [
   #block(breakable: false)[
   （#benefit-name(return-node)）　当家計はふるさと納税を利用しており、当事業年度の寄附に対する返礼品は次のとおりであります。寄附額は支出に含めております。返礼品は現金ではないため、収入、還元額及び還元性向には含めておりません。

@@ -1,0 +1,512 @@
+months:
+  "2024-10":
+    pl:
+      allowance: 70000
+      part-time: 49600
+      rent: 55000
+      food: 30800
+      utilities: 12700
+      books: 7200
+      other-living: 16400
+      return-ordinary: 7900
+      return-memorial: 1000
+      return-special: 2100
+      insurance: 1900
+  "2024-11":
+    pl:
+      allowance: 69900
+      part-time: 49500
+      rent: 55000
+      food: 30800
+      utilities: 12700
+      books: 7200
+      other-living: 16400
+      return-ordinary: 7900
+      return-memorial: 1000
+      return-special: 2100
+      insurance: 1900
+  "2024-12":
+    pl:
+      allowance: 70100
+      part-time: 50900
+      rent: 55000
+      food: 30800
+      utilities: 12700
+      books: 7200
+      other-living: 16400
+      return-ordinary: 7900
+      return-memorial: 1000
+      return-special: 2100
+      insurance: 1900
+    counts:
+      "外食・こづかい": {amount: 7000, count: 4}
+  "2025-01":
+    pl:
+      allowance: 69400
+      part-time: 48000
+      rent: 52900
+      food: 29200
+      utilities: 12100
+      books: 7200
+      other-living: 16000
+      return-ordinary: 10700
+      return-special: 4300
+      insurance: 1600
+    cf: {opening: 328000}
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 9000, count: 5}
+  "2025-02":
+    pl:
+      allowance: 70000
+      part-time: 48300
+      rent: 53400
+      food: 29400
+      utilities: 12200
+      books: 7200
+      other-living: 16100
+      return-ordinary: 8600
+      return-special: 3400
+      insurance: 1700
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 8000, count: 4}
+  "2025-03":
+    pl:
+      allowance: 70600
+      part-time: 48700
+      rent: 54200
+      food: 29900
+      utilities: 12400
+      books: 7400
+      other-living: 16400
+      return-ordinary: 5700
+      return-special: 2300
+      insurance: 1700
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 8000, count: 4}
+  "2025-04":
+    pl:
+      allowance: 67300
+      part-time: 51300
+      rent: 53800
+      food: 29700
+      utilities: 12300
+      books: 7300
+      other-living: 16300
+      return-ordinary: 5900
+      return-memorial: 2100
+      insurance: 1600
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 8000, count: 4}
+  "2025-05":
+    pl:
+      allowance: 70800
+      part-time: 53900
+      rent: 53400
+      food: 29400
+      utilities: 12100
+      books: 7200
+      other-living: 16200
+      return-ordinary: 9700
+      return-memorial: 3300
+      insurance: 1700
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 8000, count: 4}
+  "2025-06":
+    pl:
+      allowance: 71900
+      part-time: 54800
+      rent: 54200
+      food: 29900
+      utilities: 12400
+      books: 7400
+      other-living: 16400
+      return-ordinary: 7400
+      return-memorial: 2600
+      insurance: 1700
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2025-07":
+    pl:
+      allowance: 68500
+      part-time: 50500
+      rent: 55000
+      food: 30300
+      utilities: 12600
+      books: 7500
+      other-living: 16600
+      return-ordinary: 6800
+      return-special: 2200
+      insurance: 2000
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 9000, count: 4}
+  "2025-08":
+    pl:
+      allowance: 71900
+      part-time: 53100
+      rent: 54600
+      food: 30100
+      utilities: 12400
+      books: 7400
+      other-living: 16500
+      return-ordinary: 10500
+      return-special: 3500
+      insurance: 2000
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 9000, count: 4}
+  "2025-09":
+    pl:
+      allowance: 69600
+      part-time: 51400
+      rent: 54500
+      food: 30100
+      utilities: 12500
+      books: 7400
+      other-living: 16500
+      return-ordinary: 9700
+      return-special: 3300
+      insurance: 2000
+    bs:
+      cash: 310000
+      securities: 100000
+      card: 24000
+      student-loan: 580000
+      capital: 100000
+      retained: -300000
+      valuation: 6000
+    cf: {payable-change: -12000, securities-purchase: -20000, scholarship-proceeds: 120000}
+    oci: {valuation: 4000}
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 9000, count: 4}
+  "2025-10":
+    pl:
+      allowance: 70000
+      part-time: 50000
+      rent: 52700
+      food: 30600
+      utilities: 12700
+      books: 6200
+      other-living: 14900
+      return-ordinary: 12700
+      return-memorial: 2700
+      return-special: 2600
+      insurance: 1900
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 10000, count: 5}
+  "2025-11":
+    pl:
+      allowance: 70000
+      part-time: 50000
+      rent: 54400
+      food: 31600
+      utilities: 13100
+      books: 6400
+      other-living: 15500
+      return-ordinary: 6300
+      return-memorial: 1300
+      return-special: 1400
+      insurance: 2000
+    oci: {valuation: 1000}
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 9000, count: 4}
+  "2025-12":
+    pl:
+      allowance: 70000
+      part-time: 50000
+      rent: 54900
+      food: 31800
+      utilities: 13200
+      books: 6400
+      other-living: 15600
+      return-ordinary: 7000
+      return-special: 4000
+      insurance: 2100
+    bs:
+      cash: 321000
+      securities: 121000
+      card: 25000
+      student-loan: 535000
+      capital: 100000
+      retained: -222000
+      valuation: 4000
+    cf: {payable-change: 9000, securities-purchase: -4000, scholarship-proceeds: 50000}
+    oci: {valuation: 2000}
+    saving: 2000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+    basics: {members: 1, bank-accounts: 2}
+  "2026-01":
+    pl:
+      allowance: 72000
+      part-time: 52000
+      rent: 54800
+      food: 30000
+      utilities: 12700
+      books: 7600
+      other-living: 20900
+      return-ordinary: 7000
+      return-special: 6000
+      insurance: 2000
+    bs: {equity: -134000}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2026-02":
+    pl:
+      allowance: 72000
+      part-time: 54000
+      rent: 56100
+      food: 30700
+      utilities: 13000
+      books: 7800
+      other-living: 21400
+      return-ordinary: 7000
+      insurance: 2000
+    bs: {equity: -145500}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2026-03":
+    pl:
+      allowance: 72000
+      part-time: 56000
+      rent: 56100
+      food: 30700
+      utilities: 13000
+      books: 7800
+      other-living: 21400
+      return-ordinary: 7000
+      insurance: 2000
+    bs: {equity: -155000}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2026-04":
+    pl:
+      allowance: 72000
+      part-time: 50000
+      rent: 56500
+      food: 31000
+      utilities: 13100
+      books: 7900
+      other-living: 21500
+      return-ordinary: 8000
+      insurance: 2000
+    bs: {equity: -172000}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 8000, count: 4}
+  "2026-05":
+    pl:
+      allowance: 72000
+      part-time: 58000
+      rent: 56100
+      food: 30700
+      utilities: 13000
+      books: 7800
+      other-living: 21400
+      return-ordinary: 7000
+      return-memorial: 3000
+      insurance: 2000
+    bs: {equity: -182500}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2026-06":
+    pl:
+      allowance: 72000
+      part-time: 62000
+      rent: 57800
+      food: 31700
+      utilities: 13500
+      books: 8000
+      other-living: 22000
+      return-ordinary: 6000
+      return-memorial: 2000
+      insurance: 2000
+    bs: {equity: -190500}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 6000, count: 3}
+  "2026-07":
+    pl:
+      allowance: 72000
+      part-time: 53000
+      rent: 57400
+      food: 31400
+      utilities: 13300
+      books: 8000
+      other-living: 21800
+      return-ordinary: 7000
+      insurance: 2100
+    bs: {equity: -206000}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2026-08":
+    pl:
+      allowance: 72000
+      part-time: 55000
+      rent: 54800
+      food: 30000
+      utilities: 12700
+      books: 7600
+      other-living: 20900
+      return-ordinary: 7000
+      return-special: 5000
+      insurance: 2000
+    bs: {equity: -218500}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2026-09":
+    pl:
+      allowance: 72000
+      part-time: 54000
+      rent: 54400
+      food: 29800
+      utilities: 12700
+      books: 7500
+      other-living: 20700
+      return-ordinary: 8000
+      return-special: 6000
+      insurance: 1900
+    bs:
+      cash: 301000
+      securities: 154000
+      card: 18000
+      student-loan: 670000
+      capital: 100000
+      retained: -343000
+      valuation: 10000
+    cf: {payable-change: -7000, securities-purchase: -27000, scholarship-proceeds: 135000}
+    oci: {valuation: 6000}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 8000, count: 4}
+  "2026-10":
+    pl:
+      allowance: 72000
+      part-time: 52000
+      rent: 56000
+      food: 33000
+      utilities: 12000
+      books: 9000
+      other-living: 19000
+      return-ordinary: 7000
+      return-memorial: 5000
+      insurance: 2000
+    bs:
+      cash: 296000
+      securities: 158000
+      card: 20000
+      student-loan: 685000
+      capital: 100000
+      retained: -362000
+      valuation: 11000
+    cf:
+      payable-change: 2000
+      securities-purchase: -3000
+      scholarship-proceeds: 15000
+      opening: 301000
+    oci: {valuation: 1000}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+  "2026-11":
+    pl:
+      allowance: 72000
+      part-time: 56000
+      rent: 56000
+      food: 32000
+      utilities: 13000
+      books: 6000
+      other-living: 22000
+      return-ordinary: 7000
+      insurance: 2000
+    bs:
+      cash: 296000
+      securities: 162000
+      card: 18000
+      student-loan: 700000
+      capital: 100000
+      retained: -372000
+      valuation: 12000
+    cf: {payable-change: -2000, securities-purchase: -3000, scholarship-proceeds: 15000}
+    oci: {valuation: 1000}
+    saving: 3000
+    counts:
+      "外食・こづかい": {amount: 7000, count: 3}
+    basics: {members: 1, bank-accounts: 2}
+    fixed-costs:
+      - {name: "家賃", year-start: 56000, current: 56000}
+      - {name: "インターネット回線", year-start: 4400, current: 4400}
+      - {name: "携帯電話（学生プラン）", year-start: 3200, current: 2200}
+      - {name: "学生向け医療保険", year-start: 2000, current: 2000}
+      - {name: "電気・ガスの基本料金", year-start: 900, current: 1000}
+      - {name: "動画配信（学割）", year-start: 600, current: 600}
+      - {name: "音楽配信（学割）", year-start: 580, current: 580}
+      - {name: "クラウドストレージ", year-start: 130, current: 130}
+      - {name: "フィットネスアプリ", year-start: 980, current: 0}
+      - {name: "語学学習アプリ", year-start: 0, current: 880}
+  "2026-12":
+    pl:
+      allowance: 72000
+      part-time: 73000
+      rent: 56000
+      food: 31000
+      utilities: 13000
+      books: 5000
+      other-living: 24000
+      return-ordinary: 8000
+      return-memorial: 6000
+      return-special: 13000
+      insurance: 2000
+    bs:
+      cash: 297000
+      securities: 166000
+      card: 20000
+      student-loan: 715000
+      capital: 100000
+      retained: -385000
+      valuation: 13000
+    cf: {payable-change: 2000, securities-purchase: -3000, scholarship-proceeds: 15000}
+    oci: {valuation: 1000}
+    saving: 3000
+years:
+  "2024":
+    pl:
+      income: 1380000
+      expense: 1520000
+      living: 1375000
+      return-ordinary: 92000
+      return-memorial: 9000
+      return-special: 24000
+    oci: {valuation: 5000}
+    bs: {assets: 380000, equity: 25000, cash: 328000}
+    cf: {operating: 10000, investing: -15000, financing: 150000}
+    saving: 12000
+    members: 1
+  "2026":
+    securities-detail:
+      - {name: "投資信託（NISA）", cost: 153000, valuation: 13000}
+    borrowings:
+      - {name: "奨学金（貸与・日本学生支援機構）", opening: 535000, closing: 715000, rate: null, due: "2037年○月"}
+    details:
+      cash:
+        - {name: "○○銀行 普通預金（仕送り・アルバイト口座）", amount: 297000}
+      securities:
+        - {name: "投資信託（NISA）", amount: 166000}
+    equipment:
+      - {category: "器具備品", name: "パソコン", acquired: "2025年○月", cost: 130000, account: null, form: "所有", note: "学業に使用。取得時に費用処理"}
+      - {category: "器具備品", name: "家具・家電一式", acquired: "―", cost: 150000, account: null, form: "所有", note: "取得時に費用処理"}

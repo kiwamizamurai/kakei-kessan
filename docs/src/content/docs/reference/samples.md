@@ -5,7 +5,7 @@ sidebar:
   order: 0
 ---
 
-`skills/kakei-kessan/assets/examples/` には、収入の形も家族構成も異なる 5 つの見本世帯があります。いずれも架空の世帯で、勘定科目の木（`profile.yaml`）、各期間の金額（`data.yaml`）、状況説明の文章（`.typ`）を世帯ごとに書き下ろしています。自分の家計に近い世帯を手本に、`profile.yaml` をコピーして使えます。
+`skills/kakei-kessan/assets/examples/` には、収入の形も家族構成も異なる 5 つの見本世帯があります。いずれも架空の世帯で、勘定科目の木（`profile.yaml`）、月ごとの金額（`records.yaml`）、年の予算と計画（`plans.yaml`）、状況説明の文章（`.typ`）を世帯ごとに書き下ろしています。自分の家計に近い世帯を手本に、`profile.yaml` をコピーして使えます。
 
 PDF は main ブランチの最新のテンプレートから CI がビルドしたものです。**数値はすべて架空**です。
 

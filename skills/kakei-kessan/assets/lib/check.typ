@@ -1,90 +1,68 @@
 #import "/lib/ledger.typ": *
 #import "/lib/format.typ": yen
+#import "/lib/period.typ": shift-month, quarter-months
+#import "/lib/model.typ": month-id
 
-#let check(dir) = {
-  let (accounts,) = yaml(dir + "/../profile.yaml")
-  let data = yaml(dir + "/data.yaml")
-  let pl = data.at("pl", default: (:))
-  let bs = data.at("bs", default: (:))
-  let cf = data.at("cf", default: (:))
-  let oci = data.at("other-comprehensive", default: (:))
+#let _span(id) = {
+  let (year-text, part) = id.split("-")
+  let year = int(year-text)
+  let (first, last) = if part == "FY" { (1, 12) } else if part.starts-with("Q") { quarter-months(int(part.slice(1))) } else {
+    let m = int(part.trim("0", at: start))
+    (m, m)
+  }
+  range(first, last + 1).map(m => (year, m))
+}
+
+#let check(id) = {
+  let (accounts,) = yaml("/periods/profile.yaml")
+  let records = yaml("/periods/records.yaml")
+  let months = if records == none { none } else { records.at("months", default: none) }
+  let months = if months == none { (:) } else { months }
+  let span = _span(id)
   let cash = by-role(accounts, "cash")
-  let period = data.period
-  if "history" not in data and "previous" not in pl or type(data.at("history", default: (:))) == array {
-    let total(nodes, values) = { let t = sum-of(values, nodes); if t == none { 0 } else { t } }
-    let now = pl.current
-    let stock = bs.current
+  let total(nodes, values) = { let t = sum-of(values, nodes); if t == none { 0 } else { t } }
+  let results = ()
+  let missing = span.filter(((y, m)) => month-id(y, m) not in months).map(((y, m)) => month-id(y, m))
+  if missing.len() > 0 {
+    results.push((if missing.len() == span.len() { "NG   " } else { "--   " }) + "記録がない月：" + missing.join("、") + "。Fix: periods/records.yaml に足す")
+  }
+  for (year, month) in span {
+    let key = month-id(year, month)
+    if key not in months { continue }
+    let record = months.at(key)
+    let now = record.at("pl", default: (:))
+    let stock = record.at("bs", default: (:))
     let income = total(accounts.income, now)
     let expense = total(accounts.expense, now)
     let net = total(accounts.assets, stock) - total(accounts.liabilities, stock)
-    let lines = (
-      (if income == 0 and expense == 0 { "NG   収入も支出も 0 です。Fix: data.yaml の pl.current を入れる" } else { "OK   収入 " + yen(income) + "　支出 " + yen(expense) + "　剰余 " + yen(income - expense) }),
-      (if total(accounts.assets, stock) == 0 { "NG   資産が 0 です。Fix: data.yaml の bs.current を入れる" } else { "OK   純資産（資産−負債） " + yen(net) }),
-    )
+    results.push(if income == 0 and expense == 0 { "NG   " + key + " の収入も支出も 0 です。Fix: records.yaml の pl を入れる" } else { "OK   " + key + " 収入 " + yen(income) + "　支出 " + yen(expense) + "　剰余 " + yen(income - expense) })
+    if total(accounts.assets, stock) == 0 {
+      results.push("NG   " + key + " の資産が 0 です。Fix: records.yaml の bs を入れる")
+      continue
+    }
+    let equity = equity-of(accounts, stock)
+    if equity != none {
+      results.push(if net == equity { "OK   " + key + " 資産 = 負債 + 純資産　" + yen(net) } else { "NG   " + key + " 資産 − 負債 " + yen(net) + " ≠ 純資産 " + yen(equity) })
+    } else {
+      results.push("OK   " + key + " 純資産（資産−負債） " + yen(net))
+    }
     let unknown = leaves(accounts.assets + accounts.liabilities).filter(n => n.key in stock and stock.at(n.key) == none).map(n => n.label)
-    if unknown.len() > 0 { lines.push("--   残高が未確認：" + unknown.join("、") + "（利用者に聞く。なければ 0、分からなければ null のまま。書類に注記される）") }
-    if "previous" in bs {
-      let before = total(accounts.assets, bs.previous) - total(accounts.liabilities, bs.previous)
-      let gap = net - before - income + expense
-      lines.push(if gap == 0 { "OK   純資産の増減 = 剰余　" + yen(net - before) } else { "--   純資産の増減 " + yen(net - before) + " と剰余 " + yen(income - expense) + " の差 " + yen(gap) + "（値動きか記録漏れ）" })
-    }
-    return lines.join("\n")
-  }
-  let results = ()
-  let compare(name, left, right) = if left == none or right == none {
-    ("--   " + name + "（値がないため未確認）",)
-  } else if left == right {
-    ("OK   " + name + "　" + yen(left),)
-  } else {
-    ("NG   " + name + "　" + yen(left) + " ≠ " + yen(right) + "（差 " + yen(left - right) + "）",)
-  }
-
-  for (column, values) in bs {
-    let l = liabilities-of(accounts, values)
-    let e = equity-of(accounts, values)
-    if l != none and e != none {
-      results += compare("bs." + column + " 資産 = 負債 + 純資産", assets-of(accounts, values), l + e)
-    }
-  }
-
-  let kind = if "month" in period { "monthly" } else if "quarter" in period { "quarterly" } else { "annual" }
-  let flows = (
-    monthly: (("current", "current", "current"), ("previous", "previous", "previous")),
-    quarterly: (("ytd", "ytd", "current"), ("ytd-last-year", "ytd-last-year", "last-year-quarter-end")),
-    annual: (("current", "current", "current"), ("previous", "previous", "previous")),
-  ).at(kind)
-  for (flow, profit, balance) in flows {
-    if flow in cf and profit in pl and "opening" in cf.at(flow) {
-      let s = surplus-of(accounts, pl.at(profit))
-      let closing = if s == none { none } else { cf.at(flow).opening + net-cash-change(accounts, cf.at(flow), s) }
-      results += compare("cf." + flow + " 期首の現金 + CF = 期末の現金", closing, amount(bs.at(balance, default: none), cash))
-    }
-  }
-
-  let changes = (
-    monthly: (("current", "current", "previous"),),
-    quarterly: (("ytd", "current", "fiscal-year-start"),),
-    annual: (("current", "current", "previous"),),
-  ).at(kind)
-  for (column, closing, opening) in changes {
-    let s = surplus-of(accounts, pl.at(column, default: none))
-    let a = equity-of(accounts, bs.at(closing, default: none))
-    let b = equity-of(accounts, bs.at(opening, default: none))
-    let o = oci-of(accounts, oci.at(column, default: none))
-    let base = bs.at(opening, default: none)
-    let unknown = base != none and base.values().all(v => v == 0)
-    if unknown {
-      results += ("--   純資産の増減 = 剰余 + その他の包括収支（" + column + "）（期首が 0 のため未確認）",)
-    } else if s != none and a != none and b != none {
-      results += compare("純資産の増減 = 剰余 + その他の包括収支（" + column + "）", a - b, s + if o == none { 0 } else { o })
-    }
-  }
-
-  let history = data.at("history", default: (:))
-  let current = pl.at("current", default: none)
-  if kind == "monthly" and current != none {
-    for (key, value) in (income: income-of(accounts, current), surplus: surplus-of(accounts, current), net-assets: equity-of(accounts, bs.at("current", default: none))) {
-      if key in history { results += compare("history." + key + " の末尾 = 当月", history.at(key).last(), value) }
+    if unknown.len() > 0 { results.push("--   残高が未確認：" + unknown.join("、") + "（利用者に聞く。なければ 0、分からなければ null のまま。書類に注記される）") }
+    let before = shift-month(year, month, -1)
+    let prior = months.at(month-id(before.year, before.month), default: (:)).at("bs", default: none)
+    if prior == none or total(accounts.assets, prior) == 0 { continue }
+    let opening-net = total(accounts.assets, prior) - total(accounts.liabilities, prior)
+    let oci = oci-of(accounts, record.at("oci", default: (:)))
+    let gap = net - opening-net - income + expense - oci
+    results.push(if gap == 0 { "OK   " + key + " 純資産の増減 = 剰余 + その他の包括収支　" + yen(net - opening-net) } else { "--   " + key + " 純資産の増減 " + yen(net - opening-net) + " と剰余・その他の包括収支の差 " + yen(gap) + "（値動きか記録漏れ）" })
+    let flows = record.at("cf", default: none)
+    let opening = amount(prior, cash)
+    let closing = amount(stock, cash)
+    if flows != none and opening != none and closing != none {
+      let rest = flows
+      let _ = rest.remove("opening", default: none)
+      let expected = opening + net-cash-change(accounts, rest, income - expense)
+      results.push(if expected == closing { "OK   " + key + " 期首の現金 + CF = 期末の現金　" + yen(closing) } else { "NG   " + key + " 期首の現金 + CF " + yen(expected) + " ≠ 期末の現金 " + yen(closing) + "（差 " + yen(expected - closing) + "）" })
     }
   }
   results.join("\n")

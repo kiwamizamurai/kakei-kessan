@@ -1,0 +1,77 @@
+"2023": {initial-surplus: 420000}
+"2024":
+  saving: {monthly: 80000, plan: 960000, balance: 1690000}
+  initial-surplus: 520000
+"2025":
+  saving: {monthly: 80000, plan: 960000}
+  allocated: ["business-expense"]
+  initial-surplus: 600000
+"2026":
+  budget:
+    monthly:
+      income: 550000
+      housing: 90000
+      food: 50000
+      utilities: 42000
+      other-living: 53000
+      family-return: 40000
+      business-expense: 60000
+      tax: 45000
+    months:
+      "12": {income: 550000, expense: 380000}
+  plan-ytd:
+    "3": {income: 4800000, expense: 4350000}
+  forecast:
+    - {as-of: "2026-01", income: 6400000, expense: 5420000, announced: "2026年2月○日"}
+    - as-of: "2026-09"
+      income: 6593000
+      expense: 5417000
+      reasons:
+        - {label: "継続契約の単価改定", amount: 150000, note: "A社は4月、B社は7月から"}
+        - {label: "スポット開発の分割検収", amount: 46000, note: "基幹システム改修の一部を第3四半期に計上"}
+      remaining: {recurring: 1015000, spot: 649000, dividend: 9200, expense: 1136900, one-off: 150000}
+  saving: {monthly: 100000, plan: 1200000}
+  allocation:
+    - {label: "積立", original: 1200000, latest: 1200000, accounts: ["securities-purchase"], note: "計画どおり毎月10万円"}
+    - {label: "家族還元", original: 620000, latest: 660000, accounts: ["family-return"], note: "帰省の日程を追加"}
+    - {label: "借入金の返済", original: 20000, latest: 20000, accounts: ["repayment"], note: "約定どおり"}
+  return-plan: 660000
+  allocated: ["business-expense"]
+  assumptions:
+    - {label: "食材・エネルギー価格", value: "前年比+5％"}
+    - {label: "為替（ドル建てSaaS）", value: "1ドル155円"}
+    - {label: "継続契約", value: "現行3件を継続"}
+    - {label: "投資の期末評価", value: "9月末から横ばい"}
+  sensitivity:
+    - {label: "食費が上がる", account: "food", rate: 0.05}
+    - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+    - {label: "継続契約の収入が減る", account: "recurring", rate: -0.2}
+    - {label: "スポット開発の受注が減る", account: "spot", rate: -0.3}
+    - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+  acquisition:
+    name: "乗用車の買い替え"
+    cost: 1800000
+    scheduled: "2027年10月（予定）"
+    useful-years: 8
+    running-change: -36000
+    funding:
+      - {label: "現車の下取り", amount: 900000}
+      - {label: "手元資金", amount: 400000, from-cash: true}
+      - {label: "借入れ（自動車ローン）", amount: 500000}
+  equipment-plans:
+    - {name: "事業用PCの更新", timing: "2027年3月", budget: 150000, funding: "自己資金（事業口座）", note: "現行機の性能不足への対応"}
+    - {name: "賃貸契約の更新", timing: "2027年8月", budget: 85000, funding: "自己資金（生活口座）", note: "更新料（家賃1か月分）"}
+    - {name: "冷蔵庫の買替", timing: "2027年中", budget: 120000, funding: "自己資金（生活口座）", note: "購入から7年。省エネ型へ"}
+    - {name: "車両の買替の検討", timing: "2029年", budget: 2500000, funding: "積立の一部取崩しと下取り", note: "下取り見込み額は時価を参考に毎年見直す"}
+  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅書斎"}
+  long-term:
+    surplus: [1176000, 1250000, 1350000]
+    initial-surplus: [980000, 1250000, 1350000]
+    return-by:
+      return-ordinary: [440000, 460000, 480000]
+      return-memorial: [60000, 60000, 60000]
+      return-special: [160000, 180000, 210000]
+  counts:
+    - {label: "外食・こづかい", unit: "回"}
+"2027":
+  saving: {monthly: 110000, plan: 1320000}

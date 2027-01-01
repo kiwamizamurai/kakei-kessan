@@ -1,7 +1,8 @@
 #import "/lib/report.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts) = yaml("../profile.yaml")
-#let data = yaml("data.yaml")
 #let (period, forecast, last-fiscal-year) = data
 #let previous = data.at("previous-forecast", default: none)
 #let y = period.year
@@ -27,6 +28,8 @@
   #h2[2．修正の理由]
 
   〔収入と支出の見通しが変わった理由を記載します。〕
+
+  #assumption-table(data.at("assumptions", default: ()))
 
   #h2[3．家族還元予想]
 

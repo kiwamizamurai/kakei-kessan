@@ -1,74 +1,51 @@
 ---
-title: data.yaml のキー一覧
-description: 月次・四半期・年度と任意の開示で使う、data.yaml の全キー
+title: データのキー一覧
+description: records.yaml と plans.yaml の全キー
 ---
 
-書き方の基本は [金額のデータ](/kakei-kessan/guide/data/) を見てください。
+作業フォルダの数値は 2 つのファイルにまとまっている。月ごとの実績は `periods/records.yaml`、年ごとの予算や計画は `periods/plans.yaml`。前月・累計・前年・推移は書類が計算するので書かない。手本は `skills/kakei-kessan/assets/examples/<世帯型>/` の同名ファイル。金額は円の整数、マイナスは負の数。YAML にコメントを書かない。
 
-profile に `family-return` の役割がある場合は、`pl` の各列に還元の金額を科目キーで入れ、下の表の `returns` `long-term` `history.return-by` を足します。役割がなければ不要です。
+`<期間ID>/period.yaml` は AI が期間を始めるときに作る（`id` と発行日）。年の途中から始めて月平均の分母を変えたいときだけ `months` を足す。
 
-`<科目>` は末端の科目キーと金額の辞書です。見本は `skills/kakei-kessan/assets/examples/freelance/<種類>/data.yaml` にあります。
-
-### 月次
+## records.yaml の `months."YYYY-MM"`
 
 | キー | 中身 |
 | --- | --- |
-| `period` | `year` `month` `published` `annual-report-due` |
-| `pl` | `current` `previous` `budget` `ytd` `ytd-last-year`（`<科目>`）、`next-budget` `last-year`（`income` `expense`） |
-| `other-comprehensive` | `current` `previous` `ytd` `ytd-last-year` |
-| `bs` | `current` `previous`（`<科目>`）、`fiscal-year-start`（`assets` `equity`） |
-| `cf` | `current` `previous`（`<科目>` と `opening`） |
-| `saving` | `this-year` `last-year`（`monthly` `current` `ytd` `plan`） |
-| `returns`（任意） | `plan`（年間の還元予定額）、`last-year-total` |
-| `forecast` `last-fiscal-year` | `income` `expense` |
-| `basics` | `members` `bank-accounts`（`current` `fiscal-year-start`） |
-| `segment` | `allocated`（配分する支出科目）、`cost`（列ごとの直接費） |
-| `history` | 12 か月の `labels` `rows` `income` `surplus` `net-assets` `income-by`、任意で `return-by`（還元の科目キーごとに 12 か月分） |
+| `pl` | 末端の収入・支出の科目キーと金額。合計は書かない |
+| `bs` | 月末残高（末端の資産・負債の科目キー）。`null` は未確認、持っていなければ 0。純資産の科目は省くと資産−負債になる |
+| `cf`（任意） | 生活活動以外のキャッシュ・フローの末端科目。最初の月は `opening`（期首の現金） |
+| `oci`（任意） | 評価差額の科目ごとの増減 |
+| `saving`（任意） | 当月の積立額 |
+| `segment-cost`（任意） | 収入の区分ごとの直接費 |
+| `one-offs`（任意） | 一過性と期ずれの `label` `amount`。収入は正、支出は負（例：賞与 300000、年払いの保険料 -60000）。除いた剰余が併記される |
+| `status`（任意） | `preliminary` を書くと月次情報に速報の印が付く |
+| `counts`（任意） | `plans.yaml` の `counts` の名前ごとに `amount` `count` |
+| `fixed-costs`（任意） | 契約ごとの `name` `year-start` `current`（月額。解約は `current` を 0） |
+| `basics`（任意） | `members` `bank-accounts`。変わった月だけでよい |
+| `benefits`（任意） | ふるさと納税の返礼品の `name` `donation` `value` `arrival` |
 
-### 四半期
+## records.yaml の `years."YYYY"`
 
-| キー | 中身 |
-| --- | --- |
-| `period` | `year` `quarter` `published` `annual-report-due` |
-| `pl` | `ytd` `ytd-last-year` `quarter` `quarter-last-year`（`<科目>`）、`plan-ytd` |
-| `other-comprehensive` | `ytd` `ytd-last-year` |
-| `bs` | `current` `fiscal-year-start` `last-year-quarter-end` |
-| `cf` | `ytd` `ytd-last-year` |
-| `saving` | `two-years-ago` `last-year` `this-year` `next-year` |
-| `returns`（任意） | `plan`、`quarters.this-year` `quarters.last-year`（還元の科目キーごとの四半期の金額） |
-| `long-term`（任意） | `years` `surplus` `initial-surplus` `return-by`。当年以降は予想・計画 |
-| `forecast` | `income` `expense` `remaining` |
-| `last-fiscal-year` `basics` `segment` | 月次と同じ（`segment.cost` は `ytd` `ytd-last-year`） |
-| `history` | 7 四半期の `quarters` `income-by` `expense` |
-| `monthly` | 月ごとの `income` `surplus` `net-assets` |
+月の記録がない過去の年は `pl` `oci` `bs`（`assets` `equity` `cash`）`cf` `saving` `members` をまとめて書く。年度の決算で使う内訳もここに置く：`securities-detail`（`name` `cost` `valuation`）、`borrowings`（`name` `opening` `closing` `rate` `due`）、`details`（科目キーごとの `name` `amount`。合計は `bs` と一致させる）、`equipment`（`category` `name` `acquired` `cost` `account` `form` `note`）。
 
-### 年度
+## plans.yaml の `"YYYY"`
+
+すべて任意。ないものは、対応する欄やスライドが出ないか「該当事項はありません」になる。
 
 | キー | 中身 |
 | --- | --- |
-| `period` | `year` `submitted` |
-| `filing` | `basis` `inspection-place` |
-| `pl` `other-comprehensive` `bs` `cf` | `current` `previous` |
-| `history` | 5 期分の `years` `income` `surplus` `other-comprehensive` `net-assets` `total-assets` `cash-flow` `cash-end` `living-cost` `saving` `members`、任意で `return-by`（還元の科目キーごとに 5 期分） |
-| `segment` | `allocated`、`cost.current` |
-| `securities-detail` | `name` `cost` `valuation` |
-| `borrowings` | `name` `opening` `closing` `rate` `due` |
-| `details` | 科目キーごとの口座・カード別の `name` `amount`（合計は `bs` と一致させる） |
-| `equipment` | `category` `name` `acquired` `cost` `account` `form` `note` |
+| `budget` | `monthly`（科目ごと）と、月で違う場合の `months."12"` |
+| `plan-ytd` | `"1"`〜`"4"` の四半期累計の計画 `income` `expense` |
+| `forecast` | 見通しの一覧。`as-of`（`YYYY-MM`）`income` `expense` `announced`。改定は書き換えずに足す。修正理由は `reasons`（`label` `amount` `note`）、残りの見込みは `remaining`（収入の科目キー、`expense` `one-off`） |
+| `saving` | `monthly` `plan`、任意で `balance` |
+| `allocation` | 資金配分の計画の一覧。`label` `original` `latest` `accounts`（実績を集計する科目キー）`note` |
+| `return-plan` | 家族還元の年間予定額 |
+| `allocated` | 収入の区分に配分する支出の科目キー |
+| `counts` | 回数と単価を追う支出の `label` `unit` |
+| `assumptions` | `label` `value`、前回から変えた項目は `previous` |
+| `sensitivity` | `label` `account`（科目キー）`rate`（変化率） |
+| `acquisition` | `name` `cost` `scheduled` `useful-years` `running-change` `funding`（`label` `amount` `from-cash`） |
 | `equipment-plans` | `name` `timing` `budget` `funding` `note` |
-
-### 任意の開示
-
-次のキーは任意です。ないときは、対応するスライドが出ないか、書類が「該当事項はありません」などの文面になります。
-
-| 置く data | キー | 中身 |
-| --- | --- | --- |
-| 月次 | `history.expense-by` | 支出の区分ごとの 12 か月の金額。各月の合計は `income − surplus` |
-| 月次 | `history.last-year` | 前年の同じ 12 か月の `income` と `expense-by` |
-| 月次 | `counts` | `label` `unit` と、`amount` `count` `amount-last-year` `count-last-year`（各 12 か月） |
-| 月次 | `fixed-costs` | 契約ごとの `name` `year-start` `current`（月額） |
-| 四半期 | `previous-forecast` | 前回発表の `income` `expense` と発表日 `announced` |
-| 四半期 | `assumptions` | `label` `value` の一覧 |
-| 四半期 | `sensitivity` | `label` `account`（科目キー）`rate`（変化率） |
-| 四半期 | `acquisition` | `name` `cost` `scheduled` `useful-years` `running-change`（年間の維持費の増減）と `funding`（`label` `amount` `from-cash`） |
-| 四半期・年度 | `benefits` | ふるさと納税の返礼品ごとの `name` `donation`（寄附額）`value`（返礼品の目安額）`arrival`（届く時期） |
+| `filing` | `basis` `inspection-place` |
+| `long-term` | 当年以降の `surplus` `initial-surplus` `return-by`（還元の科目キーごと） |
+| `initial-surplus` | その年の当初の剰余の見通し |

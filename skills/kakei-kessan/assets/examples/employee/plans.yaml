@@ -1,0 +1,75 @@
+"2024":
+  saving: {monthly: 100000, plan: 1200000, balance: 5000000}
+  initial-surplus: 3000000
+"2025":
+  saving: {monthly: 100000, plan: 1200000}
+  allocated: []
+  initial-surplus: 3300000
+"2026":
+  budget:
+    monthly:
+      income: 640000
+      housing: 45000
+      food: 70000
+      utilities: 32000
+      childcare: 40000
+      other-living: 56000
+      family-return: 34000
+      insurance: 25000
+      tax: 158000
+    months:
+      "12": {income: 1400000, expense: 600000}
+  plan-ytd:
+    "3": {income: 6975000, expense: 4500000}
+  forecast:
+    - {as-of: "2026-01", income: 9600000, expense: 6250000, announced: "2026年2月○日"}
+    - as-of: "2026-09"
+      income: 9700500
+      expense: 5965000
+      remaining:
+        salary-1: 1140000
+        salary-2: 720000
+        bonus: 760000
+        side-job: 70000
+        dividend: 3500
+        expense: 1521000
+  saving: {monthly: 123000, plan: 1476000}
+  return-plan: 600000
+  allocated: []
+  assumptions:
+    - {label: "食材・エネルギー価格", value: "前年比+5％"}
+    - {label: "給与", value: "4月昇給後の月額を継続"}
+    - {label: "冬の賞与（12月）", value: "760,000円"}
+    - {label: "住宅ローン金利", value: "固定金利で据置"}
+    - {label: "投資の期末評価", value: "9月末から横ばい"}
+  sensitivity:
+    - {label: "食費が上がる", account: "food", rate: 0.05}
+    - {label: "保育・教育費が増える", account: "childcare", rate: 0.1}
+    - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+    - {label: "配偶者の給与が減る", account: "salary-2", rate: -0.2}
+    - {label: "賞与が減る", account: "bonus", rate: -0.2}
+    - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+  acquisition:
+    name: "自宅の内窓（二重窓）設置"
+    cost: 750000
+    scheduled: "2027年5月（予定）"
+    useful-years: 15
+    running-change: -30000
+    funding:
+      - {label: "省エネ改修の補助金（見込み）", amount: 200000}
+      - {label: "手元資金", amount: 550000, from-cash: true}
+  equipment-plans:
+    - {name: "マンションの計画修繕", timing: "2029年", budget: 1500000, funding: "自己資金（修繕積立）", note: "外壁・設備の修繕に備える"}
+    - {name: "自動車の購入検討", timing: "2028年", budget: 2000000, funding: "自己資金と一部ローン", note: "子の成長に伴う検討"}
+  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  long-term:
+    surplus: [3735500, 3900000, 4100000]
+    initial-surplus: [3350000, 3900000, 4100000]
+    return-by:
+      return-ordinary: [385000, 395000, 405000]
+      return-memorial: [60000, 65000, 70000]
+      return-special: [155000, 180000, 195000]
+  counts:
+    - {label: "外食・こづかい", unit: "回"}
+"2027":
+  saving: {monthly: 140000, plan: 1680000}
