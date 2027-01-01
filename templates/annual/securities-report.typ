@@ -259,6 +259,15 @@
     block(breakable: false, align(center, text(font: SANS, return-chart(170mm, 75mm, hy.years.map(year => str(year) + "年"), return-series(return-node, return-history), return-ratios(return-node, return-history, hy.surplus)))))
   }
 
+  #let benefits = yaml("data.yaml").at("benefits", default: ())
+  #if benefits.len() > 0 [
+    #block(breakable: false)[
+    （#benefit-name(return-node)）　当家計はふるさと納税を利用しており、当事業年度の寄附に対する返礼品は次のとおりであります。寄附額は支出に含めております。返礼品は現金ではないため、収入、還元額及び還元性向には含めておりません。
+    #align(right, text(size: 9.5pt)[（単位：円）])
+    #benefit-table(benefits)
+    ]
+  ]
+
   （内部留保）　還元後の剰余は内部留保とし、その一部を月次の積立により運用しております。
 ] else [
   #h2[2【積立政策】]
@@ -290,6 +299,7 @@
 なお、当家計は単一の意思決定者による運営であり、相互牽制が働きにくい構造であることを認識し、記録の保存と定期的な振り返りにより補完しております。
 
 #v(4mm)
+#pagebreak(weak: true)
 #h1[第5【経理の状況】]
 
 #h2[1【財務諸表等】]

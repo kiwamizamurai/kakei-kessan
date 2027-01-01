@@ -137,3 +137,6 @@ equipment-plans:
     budget: 72000
     funding: "自己資金"
     note: "更新料（家賃1か月分）"
+benefits:
+  - {name: "米（5kg）", donation: 10000, value: 3000, arrival: "2027年1月"}
+  - {name: "冷凍の魚の切り身", donation: 15000, value: 4500, arrival: "2027年2月"}

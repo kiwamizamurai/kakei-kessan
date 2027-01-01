@@ -185,3 +185,7 @@ equipment-plans:
     budget: 2500000
     funding: "積立の一部取崩しと下取り"
     note: "下取り見込み額は時価を参考に毎年見直す"
+benefits:
+  - {name: "米（10kg）", donation: 15000, value: 4500, arrival: "2027年1月"}
+  - {name: "季節の果物の詰め合わせ", donation: 20000, value: 6000, arrival: "2027年2月"}
+  - {name: "日用品（トイレットペーパー）", donation: 15000, value: 4500, arrival: "2027年1月"}

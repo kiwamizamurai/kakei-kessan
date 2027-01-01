@@ -140,3 +140,6 @@ equipment-plans:
     budget: 240000
     funding: "自己資金（NISA）"
     note: "子の進学に備える"
+benefits:
+  - {name: "米（15kg）", donation: 20000, value: 6000, arrival: "2027年1月"}
+  - {name: "冷凍の鶏肉", donation: 10000, value: 3000, arrival: "2027年2月"}
