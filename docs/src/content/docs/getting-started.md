@@ -3,9 +3,22 @@ title: はじめかた
 description: AI に 1 行頼んで、最初の決算を出すまで
 ---
 
+## ボタンで始める
+
+指示文が入った状態で Claude が開きます。内容を確かめて、送信してください（自動では実行されません）。
+
+<p>
+  <a class="open-claude" href="claude://code/new?q=https%3A%2F%2Fgithub.com%2Fkiwamizamurai%2Fkakei-kessan%20%E3%81%AE%20kakei-kessan%20%E3%82%B9%E3%82%AD%E3%83%AB%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%97%E3%81%A6%E3%80%81%E5%AE%B6%E8%A8%88%E3%81%AE%E6%B1%BA%E7%AE%97%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6">Claude Desktop で始める</a>
+  <a class="open-claude" href="claude-cli://open?q=https%3A%2F%2Fgithub.com%2Fkiwamizamurai%2Fkakei-kessan%20%E3%81%AE%20kakei-kessan%20%E3%82%B9%E3%82%AD%E3%83%AB%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%97%E3%81%A6%E3%80%81%E5%AE%B6%E8%A8%88%E3%81%AE%E6%B1%BA%E7%AE%97%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6">ターミナルの Claude Code で始める</a>
+</p>
+
+- **Claude Desktop**：Code の画面が開きます。作業するフォルダを聞かれたら選んでください。
+- **ターミナル**：一度も Claude Code とやり取りしていないと、リンクは反応しません。
+- ボタンが反応しないときは、下の 1 行をコピーして渡してください。
+
 ## 1 行で始める
 
-AI エージェント（Claude Code を想定）に、次の 1 行を渡します。
+AI エージェント（Claude Desktop の Code か、ターミナルの Claude Code を想定）に、次の 1 行を渡します。
 
 ```text wrap
 https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをインストールして、家計の決算を始めて

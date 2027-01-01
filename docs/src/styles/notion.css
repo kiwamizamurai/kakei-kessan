@@ -227,3 +227,14 @@ site-search button[data-open-modal] {
     min-width: 4em;
   }
 }
+
+.sl-markdown-content a.open-claude:not(.card):not([class*="action"]) {
+  display: inline-block;
+  margin: 0 0.6rem 0.6rem 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  background: var(--sl-color-text);
+  color: var(--sl-color-bg);
+  font-weight: 700;
+  text-decoration: none;
+}
