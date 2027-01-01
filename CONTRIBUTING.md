@@ -21,7 +21,7 @@ cd docs && npm install && npm run dev   # サイト
 - 設計の方針は [`.claude/rules/architecture.md`](.claude/rules/architecture.md) にあります。書類に科目名や科目キーを直書きせず、科目の木か役割（`role`）で参照してください。
 - 表記（`△`、全角 `％`、`―` など）は [表記の表](skills/kakei-kessan/references/writing.md) に合わせてください。
 - コードにはコメントを書かないでください。説明が必要なら README、サイト、`.claude/rules/` に書きます。
-- 外部の Typst パッケージは使わない方針です。
+- 外部の Typst パッケージは、自前の部品より明らかに良くなる場合に使います。
 
 ## 守ってほしいこと
 
