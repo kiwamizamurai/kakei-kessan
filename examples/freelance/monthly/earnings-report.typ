@@ -1,13 +1,14 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = yaml("data.yaml")
+#import "/lib/returns.typ": *
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = yaml("data.yaml")
 
 #let y = period.year
 #let m = period.month
 #let pm = shift-month(y, m, -1)
 #let ym(year, month) = str(year) + "年 " + str(month) + "月"
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -23,6 +24,7 @@
 *世　帯　名*　#household.name（#household.kind）#h(18mm)*コード番号*　#household.code\
 *代　表　者*　（役職名）#household.representative-title　（氏名）#household.representative-name#h(8mm)*問合せ先責任者*　#household.contact　TEL #household.tel\
 *年次報告書提出予定日*　#period.annual-report-due#h(18mm)*積立実行日*　#household.saving-day\
+*特別配当支払開始予定日*　2026年12月28日（帰省）#h(8mm)*還元方針*　還元性向#pct(return-policy.payout-floor, digits: 0)以上\
 決算補足説明資料作成の有無　：　有\
 決算説明会開催の有無　　　：　有　（#(household.meeting)向け）
 #align(right, text(size: 9.5pt)[（単位：円）])
@@ -60,7 +62,12 @@
 #text(size: 9.5pt)[（参考）現金及び預金等　#ym(y, m)末　#yen(of-role(bs.current, "cash"))円　　#ym(pm.year, pm.month)末　#yen(of-role(bs.previous, "cash"))円]
 
 #v(2mm)
-#text(size: 11.5pt, weight: "bold")[2．積立の状況]
+#text(size: 11.5pt, weight: "bold")[2．家族還元の状況]
+#return-table(accounts, (cur, prev, ytd), (str(m) + "月", str(pm.month) + "月", str(y) + "年 累計"))
+#text(size: 9.5pt)[（注）年間の家族還元（予想）#yen(returns.plan)円（前年 #yen(returns.last-year-total)円）。直近に公表されている還元方針からの修正の有無　：　無]
+
+#v(2mm)
+#text(weight: "bold")[（参考）内部留保（積立）の状況]
 #grid-table((30mm, 28mm, 28mm, 28mm, 28mm),
   ("", "月額", "当月実行額", "年累計", "年間（予想）"),
   (str(y) + "年", saving.this-year.monthly, saving.this-year.current, saving.this-year.ytd, saving.this-year.plan),
@@ -71,6 +78,7 @@
 #let fc-surplus = forecast.income - forecast.expense
 #let lfy-surplus = last-fiscal-year.income - last-fiscal-year.expense
 #v(2mm)
+#block(breakable: false)[
 #text(size: 11.5pt, weight: "bold")[3．#(y)年の年間見通し（#(y)年1月1日〜#(y)年12月31日）]
 #align(right, text(size: 9.5pt)[（％表示は、対前年増減率。年累計の進捗率：収入#pct(share(income(ytd), forecast.income))、剰余#pct(share(surplus(ytd), fc-surplus))）])
 #grid-table((16mm, 22mm, 12mm, 22mm, 12mm, 22mm, 12mm, 22mm, 14mm),
@@ -78,6 +86,7 @@
   ("通期", forecast.income, rate(growth(forecast.income, last-fiscal-year.income)), forecast.expense, rate(growth(forecast.expense, last-fiscal-year.expense)), fc-surplus, rate(growth(fc-surplus, lfy-surplus)), pct(share(fc-surplus, forecast.income)), ""),
 )
 #text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　無]
+]
 
 #v(2mm)
 #text(weight: "bold")[※　注記事項]
@@ -105,10 +114,10 @@
 
 #text(size: 12pt, weight: "bold")[添付資料の目次]
 
-1．経営成績等の概況 ……………………………………… 2\
-　（1）当月の経営成績の概況 ……………………………… 2\
+1．経営成績等の概況 ……………………………………… 3\
+　（1）当月の経営成績の概況 ……………………………… 3\
 　（2）当月の財政状態の概況 ……………………………… 3\
-　（3）年間見通しなどの将来予測情報に関する説明 ……… 3\
+　（3）年間見通しなどの将来予測情報に関する説明 ……… 4\
 2．月次財務諸表及び主な注記 ……………………………… 4\
 　（1）月次貸借対照表 ……………………………………… 4\
 　（2）月次損益計算書及び月次包括収支計算書 …………… 4\
@@ -141,7 +150,7 @@
 
 当区分の収入は3,200円と、前年同月及び予算とほぼ同水準となりました。
 
-支出の内訳につきましては、生活費は266,000円（予算比96.7％）となり、娯楽・交際費と食費が予算内に収まりました。税金・社会保険料は45,900円（同102.0％）、事業経費は55,000円（同91.7％）となり、機材購入の一部が翌月へ時期ずれしております。
+支出の内訳につきましては、生活費は230,000円（予算比97.9％）となり、食費を含む各費目が予算内に収まりました。家族還元は36,000円（同90.0％）であります。税金・社会保険料は45,900円（同102.0％）、事業経費は55,000円（同91.7％）となり、機材購入の一部が翌月へ時期ずれしております。
 
 #text(size: 11.5pt, weight: "bold")[（2）当月の財政状態の概況]
 
@@ -168,7 +177,7 @@
 
 #text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明]
 
-2026年の年間見通しにつきましては、期初に公表した内容から修正は行っておりません。年累計剰余の通期予想に対する進捗率は85.6％であり、残る12月につきましては、年払い保険料60,000円、ふるさと納税50,000円、帰省費用40,000円等の年末一時支出を織り込んだ月次予算（収入550,000円、支出380,000円、剰余170,000円）を計画しております。当該予算どおりに着地した場合、通期の収入は6,593,200円、剰余は1,176,300円と、ほぼ通期予想どおりとなる見込みであります。
+2026年の年間見通しにつきましては、第3四半期決算で修正した内容から変更しておりません。年累計剰余の通期予想に対する進捗率は85.6％であり、残る12月につきましては、年払い保険料60,000円、ふるさと納税50,000円、帰省費用40,000円等の年末一時支出を織り込んだ月次予算（収入550,000円、支出380,000円、剰余170,000円）を計画しております。当該予算どおりに着地した場合、通期の収入は6,593,200円、剰余は1,176,300円と、ほぼ通期予想どおりとなる見込みであります。
 
 #v(4mm)
 #text(size: 12.5pt, weight: "bold")[2．月次財務諸表及び主な注記]

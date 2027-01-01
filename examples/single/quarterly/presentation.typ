@@ -1,6 +1,8 @@
 #import "/lib/slides.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = yaml("data.yaml")
+#import "/lib/returns.typ": *
+#import "/lib/disclosure.typ": *
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns, long-term) = yaml("data.yaml")
 
 #show: slides
 
@@ -10,7 +12,7 @@
 #let SEC = "FY" + str(y) + " 第" + str(q) + "四半期 決算説明会"
 #let header(title, subtitle: none) = slide-header(SEC, title, subtitle: subtitle, owner: household.name)
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, role, of-role, cash-flow-groups) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, role, of-role, cash-flow-groups, return-node, returned, payout) = book(accounts)
 
 #let ytd = pl.ytd
 #let ly = pl.ytd-last-year
@@ -45,12 +47,12 @@
 #header("目次")
 #plain-lines(22.86mm, 43.18mm, 292.1mm, (
   "1.　ハイライト",
-  "2.　決算概要（損益・増減分析・財政状態・キャッシュ・フロー）",
+  "2.　決算概要（損益・増減分析・貯蓄率の分解・財政状態・キャッシュ・フロー・資金配分）",
   "3.　収入の状況",
   "4.　支出の状況",
   "5.　四半期推移と全体計画の進捗",
-  "6.　今後の見通し・重点施策・リスク",
-  "7.　積立の推移と3ヶ年計画・KPI",
+  "6.　予想の前提と感応度・重点施策・リスク",
+  "7.　自己還元・内部留保と3ヶ年計画・KPI",
   "8.　参考資料",
 ), size: 16pt, gap: 3.2mm)
 #pagebreak()
@@ -64,7 +66,15 @@
   ("奨学金の返済と積立を両立", "奨学金を毎月15,000円返済しつつ、投資有価証券（NISA）へ毎月30,000円を積み立てている。"),
 ), size: 13.5pt)
 #pagebreak()
-#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "財政状態", "キャッシュ・フロー"))
+#header("前回の宿題への回答：3件とも達成")
+#data-table(15.24mm, 45.72mm, (91.4mm, 60.9mm, 101.6mm, 54.1mm), (
+  ("第2四半期で掲げた宿題", "目標", "第3四半期の結果", "判定"),
+  ("累計剰余で計画を上回る", yen(surplus(plan)) + "円超", yen(surplus(ytd)) + "円", "達成"),
+  ("積立を継続する", "四半期90,000円", yen(saving.this-year.quarters.last()) + "円", "達成"),
+  ("流動性を維持する", "生活費の6ヶ月分以上", num(of-role(cur-bs, "cash") / (amount(ytd, role("living-cost")) / qm1), digits: 1) + "ヶ月分", "達成"),
+), font: 12pt)
+#pagebreak()
+#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "貯蓄率の逆ツリー", "財政状態", "キャッシュ・フロー", "キャッシュ・アロケーション"))
 #pagebreak()
 #header("損益サマリー（累計）", subtitle: "単位：円、収入比は収入を100とした割合")
 #let pl-row(label, f) = (label, yen(f(ly)), pct(share(f(ly), income(ly))), yen(f(plan)), pct(share(f(plan), income(plan))), yen(f(ytd)), pct(share(f(ytd), income(ytd))), signed-pct(growth(f(ytd), f(ly))), signed-pct(growth(f(ytd), f(plan))))
@@ -72,24 +82,31 @@
   ("科目", "前年同期 実績", "収入比", "当期 計画", "収入比", "当期 実績", "収入比", "前年比", "計画比"),
   pl-row("収入", income),
   pl-row("支出", expense),
+  pl-row("　うち" + return-node.label, returned),
   pl-row("剰余", surplus),
-), font: 11.5pt)
-#bullets(17.78mm, 101.6mm, 304.8mm, (
+), font: 11.5pt, highlight: 5)
+#bullets(17.78mm, 106.68mm, 304.8mm, (
   ("収入比で見た支出は77.0％", "前年同期とほぼ同水準。賞与を含む累計では剰余率が高く出る構造である。"),
-  ("計画をやや上回る", "累計剰余は計画700,000円に対し728,000円。生活費の抑制が寄与した。"),
+  ("計画をやや上回る", "累計剰余は計画700,000円に対し728,000円。支出が計画の範囲内に収まったことが寄与した。"),
 ), size: 13pt)
 #pagebreak()
 #header("剰余の増減分析（前年同期比）")
-#place(dx: 17.78mm, dy: 44.45mm, bridge-chart(193.04mm, 86.11mm, (
-  ("前年同期\n累計剰余", surplus(ly), "start"),
-  ("収入の増加", diff(income(ytd), income(ly)), "delta"),
-  ("支出の増加", -diff(expense(ytd), expense(ly)), "delta"),
-  ("当期\n累計剰余", surplus(ytd), "end"),
-)))
+#place(dx: 17.78mm, dy: 44.45mm, bridge-chart(193.04mm, 100mm, bridge-items(accounts, ly, ytd, "前年同期\n累計剰余", "当期\n累計剰余", limit: 4), cat-size: 8pt))
 #bullets(218.44mm, 46.99mm, 106.68mm, (
   ("収入の増減 " + signed(diff(income(ytd), income(ly))) + "円", "給与+90,000円、賞与+10,000円、受取配当・利子等+1,000円。"),
-  ("支出の増減 " + signed(diff(expense(ytd), expense(ly))) + "円", "生活費+54,000円、税金・社会保険料+30,000円、保険料+3,000円。"),
+  ("支出の増減 " + signed(diff(expense(ytd), expense(ly))) + "円", "生活費+48,000円（その他+20,000円、食費+16,000円、光熱・通信+12,000円）、税金・社会保険料+30,000円、自己還元+6,000円、保険料+3,000円。グラフは影響の大きい科目順。"),
 ), size: 12pt, title: "増減の内訳")
+#pagebreak()
+#header("貯蓄率の逆ツリー：収入比で効いている支出を末端まで分解", subtitle: "第" + str(q) + "四半期累計。ptは前年同期との差")
+#ratio-tree(accounts, ytd, ly, actions: (
+  rent: "固定。更新時に相場を確認する",
+  food: "自炊を基本に月単位で上限を管理",
+  utilities: "通信の料金プランを年1回見直す",
+  other-living: "日用品・衣料のまとめ買いを控える",
+  family-return: "年間予想の範囲で続ける",
+  insurance: "保障内容を年1回点検する",
+  tax: "ふるさと納税を年内に実行する",
+))
 #pagebreak()
 #header("財政状態：純資産は" + man(equity(cur-bs)) + "万円", subtitle: "単位：円")
 #let bs-cols = (bs.last-year-quarter-end, fys, cur-bs)
@@ -135,6 +152,15 @@
   ("キャッシュ・フローのポイント", "生活活動CF 738,000円の範囲内で、投資（積立）270,000円と奨学金返済135,000円を実行。手元資金を取り崩さずに積立と返済を両立している。"),
 ), size: 12pt)
 #pagebreak()
+#header("キャッシュ・アロケーション：手元資金の積み増しが積立を上回る", subtitle: "第3四半期累計")
+#let alloc = allocation(cf-cur, returned(ytd), names: ("家族還元": return-node.label))
+#place(dx: 15.24mm, dy: 47mm, allocation-chart(200mm, 118mm, alloc.sources, alloc.uses))
+#bullets(226mm, 50.8mm, 99mm, (
+  (return-node.label + "は" + man(returned(ytd)) + "万円", "還元性向" + pct(payout(ytd)) + "。外食・こづかいの普通配当が中心。"),
+  ("手元資金が積み上がる", "増加は" + man(cf-cur.sum()) + "万円で、積立" + man(-cf-cur.at(1)) + "万円を上回る。流動性は目標を超えており、配分の見直しが次の課題。"),
+  ("返済も約定どおり", "奨学金を" + man(-cf-cur.at(2)) + "万円返済した。"),
+), size: 12pt)
+#pagebreak()
 #section-divider("02", "収入の状況", ("収入源別サマリー", "収入の内訳", "投資残高と配当・利子等"))
 #pagebreak()
 #header("収入源別サマリー", subtitle: "単位：円")
@@ -146,7 +172,7 @@
 ), font: 11.5pt)
 #place(dx: 17.78mm, dy: 110.49mm, column-chart(193.04mm, 66.04mm, q-labels,
   leaves(accounts.income).enumerate().map(((i, n)) => (name: n.label, color: SERIES.at(calc.rem(i, SERIES.len())), values: history.income-by.at(n.key))),
-  stacked: true, totals: true, y-label: "収入（万円）"))
+  stacked: true, totals: true, y-label: "収入（万円）", faded: range(q-labels.len() - 1)))
 #side-note(218.44mm, 114.3mm, 106.68mm, "見方", ("・賞与月（第2四半期）に収入が大きく増える", "・給与比率" + pct(share(amount(ytd, role("stable-income")), income(ytd)), digits: 0) + "が安定性の土台"))
 #pagebreak()
 #header("収入の内訳", subtitle: "単位：円")
@@ -185,12 +211,17 @@
 #section-divider("03", "支出の状況", ("支出内訳サマリー", "生活費の明細", "税金・社会保険料とその他の明細"))
 #pagebreak()
 #header("支出内訳サマリー", subtitle: "単位：円")
-#let expense-notes = (:)
+#let expense-notes = (
+  living: "家賃・食費・光熱費など（次ページ）",
+  family-return: "外食・こづかい・贈り物・旅行",
+  insurance: "医療保険・就業不能保険",
+  tax: "給与天引き分が中心",
+)
 #data-table(15.24mm, 49.53mm, (58.4mm, 35.6mm, 35.6mm, 25.4mm, 25.4mm, 127.8mm), (
   ("カテゴリ", "前年同期", "当期", "前年比", "収入比", "コメント"),
   ..accounts.expense.map(n => (n.label, yen(amount(ly, n)), yen(amount(ytd, n)), signed-pct(growth(amount(ytd, n), amount(ly, n))), pct(share(amount(ytd, n), income(ytd))), expense-notes.at(n.key, default: ""))),
   ("支出合計", yen(expense(ly)), yen(expense(ytd)), signed-pct(growth(expense(ytd), expense(ly))), pct(share(expense(ytd), income(ytd))), ""),
-), font: 11.5pt)
+), font: 11.5pt, highlight: 2)
 #place(dx: 17.78mm, dy: 110.49mm, hbar-chart(193.04mm, 66.04mm, accounts.expense.map(short-label), (
   (name: "前年同期", color: CHART-PREV, values: accounts.expense.map(n => amount(ly, n))),
   (name: "当期", color: ACCENT, values: accounts.expense.map(n => amount(ytd, n))),
@@ -199,19 +230,24 @@
 #pagebreak()
 #header("生活費の明細", subtitle: "単位：円")
 #let living = role("living-cost")
-#let living-notes = (:)
+#let living-notes = (
+  rent: "家賃72,000円×9ヶ月。固定費",
+  food: "自炊・食材のみ。外食は自己還元に計上",
+  utilities: "電気・ガス・水道・携帯・光回線・配信サービス",
+  other-living: "日用品・衣料・医療・交通",
+)
 #let growth-row(label, n, note) = (label, yen(amount(ly, n)), yen(amount(ytd, n)), signed-pct(growth(amount(ytd, n), amount(ly, n))), note)
 #data-table(15.24mm, 49.53mm, (43.2mm, 33.0mm, 33.0mm, 24.1mm, 174.8mm), (
   ("費目", "前年同期", "当期", "前年比", "明細・コメント"),
   ..living.children.map(c => growth-row(c.label, c, living-notes.at(c.key, default: ""))),
   growth-row(living.label + " 合計", living, "月平均" + yen(amount(ytd, living) / qm1) + "円"),
-), font: 10.5pt)
+), font: 10.5pt, highlight: 2)
 #bullets(17.78mm, 142.24mm, 304.8mm, (
   ("生活費のポイント", "家賃が最大の費目。食費・その他生活費は物価の影響を受けつつ、月単位で上限を意識して管理している。"),
 ), size: 12.5pt)
 #pagebreak()
 #header("税金・社会保険料とその他の明細", subtitle: "単位：円")
-#let other-expense = accounts.expense.slice(1)
+#let other-expense = accounts.expense.slice(1).filter(n => n.key != return-node.key)
 #data-table(15.24mm, 49.53mm, (88.9mm, 62.2mm), (
   ("費目", "当期累計"),
   ..other-expense.map(n => (n.label, yen(amount(ytd, n)))),
@@ -220,19 +256,19 @@
   ("その他支出のポイント", "税金・社会保険料は給与天引き分が中心で、収入に連動する。保険料は医療・就業不能に備えた最小限の付保にとどめている。"),
 ), size: 12.5pt)
 #pagebreak()
-#section-divider("04", "計画と見通し", ("四半期推移", "全体計画サマリと進捗", "今後の見通し", "重点施策", "リスクと対応"))
+#section-divider("04", "計画と見通し", ("四半期推移", "全体計画サマリと進捗", "予想の前提と感応度", "今後の見通し", "重点施策", "リスクと対応"))
 #pagebreak()
 #header("四半期推移")
 #place(dx: 17.78mm, dy: 45.72mm, combo-chart(193.04mm, 86.11mm, q-labels,
   (name: "剰余（左軸）", color: ACCENT, values: q-surplus),
   (name: "収入（右軸）", color: INK, values: q-income),
-  y-label: "剰余（万円）", y2-label: "収入（万円）", line-zero: false))
+  y-label: "剰余（万円）", y2-label: "収入（万円）", line-zero: false, faded: range(q-labels.len() - 1)))
 #bullets(218.44mm, 48.26mm, 106.68mm, (
   ("剰余（棒）", "賞与のある第2四半期に剰余が大きい。通常の四半期は11万円前後で推移している。"),
   ("収入（折れ線）", "給与は横ばい。賞与月のある四半期だけ収入が跳ね上がる。"),
 ), size: 12.5pt, title: "読み方")
 #pagebreak()
-#header("全体計画サマリと進捗", subtitle: "単位：円")
+#header("全体計画サマリと進捗：通期予想を上方修正", subtitle: "単位：円")
 #let progress-rows = (
   ("収入", income(ytd), forecast.income, last-fiscal-year.income),
   ("支出", expense(ytd), forecast.expense, last-fiscal-year.expense),
@@ -247,8 +283,16 @@
 }
 #plain-lines(17.78mm, 151.13mm, 304.8mm, (
   "・第" + str(q + 1) + "四半期の計画：収入" + yen(rem-income) + "円、支出" + yen(rem.expense) + "円、剰余" + yen(rem-surplus) + "円。",
+  "・通期予想を上方修正した（詳細は「通期業績予想の修正に関するお知らせ」）。着地見込みは収入" + yen(landing-income) + "円・剰余" + yen(landing-surplus) + "円。",
 ), size: 12.5pt)
-#place(dx: 17.78mm, dy: 162mm, text(size: 12.5pt, weight: "bold", fill: INK)[・通期予想の修正は行わない。着地見込みは収入#yen(landing-income)円・剰余#yen(landing-surplus)円。])
+#pagebreak()
+#header("予想の前提と感応度", subtitle: "基準額は累計を年換算した金額（資産は直近の残高）")
+#let forecast-data = yaml("data.yaml")
+#sensitivity-panel(accounts, forecast-data.assumptions, forecast-data.sensitivity, ytd, qm1, cur-bs)
+#plain-lines(17.78mm, 140mm, 304.8mm, (
+  "・給与の減少は、支出の項目より金額の影響が大きい。勤務を続けられる健康の維持が、剰余を守るうえで最も重要。",
+  "・投資有価証券の価格変動は剰余には影響せず、評価差額等を通じて純資産に反映する。",
+), size: 12.5pt)
 #pagebreak()
 #header("今後の見通し")
 #data-table(15.24mm, 45.72mm, (50.8mm, 55.9mm, 99.1mm, 102.4mm), (
@@ -262,8 +306,10 @@
 #data-table(15.24mm, 45.72mm, (55.9mm, 132.1mm, 68.6mm, 51.6mm), (
   ("施策", "内容", "金額インパクト", "時期"),
   ("家賃の見直し", "更新時に近隣相場を確認し、必要なら住み替えを検討", "年間 数万円の変動", "契約更新時"),
+  ("年末の特別配当", "帰省の交通費と手土産を特別配当として支出", "支出 40,000円", "12月"),
   ("積立の増額", "月30,000円→35,000円への増額を年次で判断", "年間 +60,000円", "2027年1月"),
   ("奨学金の繰上返済", "賞与の一部を繰上返済に充て、利息負担を軽減", "返済期間の短縮", "12月（賞与時）"),
+  ("自動二輪車の取得", "通勤の時間を短くするため250ccを取得。手元資金と夏季賞与を充てる", "支出 600,000円", "2027年7月"),
 ), font: 11pt)
 #pagebreak()
 #header("リスクと対応")
@@ -274,7 +320,18 @@
   ("相場の変動", "評価差額等が上下する", "長期の積立を継続し、短期の売買判断はしない"),
 ), font: 11pt)
 #pagebreak()
-#header("積立の推移と計画", subtitle: "投資残高は積立ベース（評価変動は含まない見通し）")
+#header(return-node.label + "の状況：累計" + man(returned(ytd)) + "万円、基準を充足", subtitle: "薄い棒は予想・計画")
+#let living = role("living-cost")
+#let liquidity = of-role(cur-bs, "cash") / (amount(ytd, living) / qm1)
+#place(dx: 15.24mm, dy: 42mm, return-chart(196mm, 100mm, long-term.years.map(str), return-series(return-node, long-term.return-by), return-ratios(return-node, long-term.return-by, long-term.surplus), faded: range(2, long-term.years.len()), y-label: return-node.label + "（万円）"))
+#data-table(216mm, 49.53mm, (48mm, 22mm, 20mm, 18mm), (("還元方針", "基準", "実績", "判定"), ..policy-rows(return-policy, payout(ytd), liquidity)), font: 10pt)
+#bullets(216mm, 88mm, 108mm, (
+  ("還元性向は基準を充足", "累計" + pct(payout(ytd)) + "。通期の還元は" + yen(returns.plan) + "円を予定。"),
+  ("特別配当は年末の帰省", "流動性は条件を上回っており、予定どおり実施する。"),
+  ("累進配当を継続", "通期の予定は前年の" + yen(long-term.return-by.values().map(v => v.at(1)).sum()) + "円を上回る。"),
+), size: 11.5pt)
+#pagebreak()
+#header("内部留保（積立）の推移と計画", subtitle: "投資残高は積立ベース（評価変動は含まない見通し）")
 #let saving-rest = saving.this-year.plan - saving.this-year.quarters.sum()
 #let balance-fy = of-role(cur-bs, "investments") + saving-rest
 #let next-annual = saving.next-year.monthly * 12
@@ -300,11 +357,21 @@
   ("貯蓄率（累計）", "20.0％", pct(savings-rate(ytd))),
   ("流動性（生活費の月数）", "6.0ヶ月", num(of-role(cur-bs, "cash") / (amount(ytd, living) / qm1), digits: 1) + "ヶ月"),
   ("給与比率", "85％以上", pct(share(amount(ytd, rec), income(ytd)))),
+  ("還元性向", pct(return-policy.payout-floor, digits: 0) + "以上", pct(payout(ytd))),
   ("積立実行率", "100％", pct(share(saving.this-year.quarters.sum(), saving.this-year.monthly * qm1), digits: 0)),
 ), font: 11pt)
 #bullets(17.78mm, 116.84mm, 304.8mm, (
-  ("KPIの評価", "貯蓄率は賞与を含む累計で目標を上回る。流動性は目標の6か月分に向けて積み増し中である。"),
+  ("KPIの評価", "貯蓄率は賞与を含む累計で目標を上回る。流動性も目標の6か月分を上回っている。"),
 ), size: 12.5pt)
+#pagebreak()
+#header("剰余の長期推移と3ヶ年計画：2025年も2026年も当初計画を上回る", subtitle: "薄い棒は予想・計画")
+#place(dx: 17.78mm, dy: 45.72mm, column-chart(300mm, 105mm, long-term.years.map(year => str(year) + "年"), (
+  (name: "当初計画", color: CHART-BASE, values: long-term.initial-surplus),
+  (name: "実績・最新見通し", color: ACCENT, values: long-term.surplus),
+), labels: true, y-label: "剰余（万円）", faded: range(2, long-term.years.len())))
+#bullets(17.78mm, 156mm, 304.8mm, (
+  ("2025年は当初計画+15万円で着地、2026年は期初計画+15万円の見通し", "2027年以降は期初の計画を据え置く。自己還元を続けたうえでの剰余であり、年次決算で見直す。"),
+), size: 12pt)
 #pagebreak()
 #header("参考資料：四半期データ")
 #data-table(15.24mm, 40.64mm, (61.0mm, 61.0mm, 61.0mm, 61.0mm, 64.3mm), (

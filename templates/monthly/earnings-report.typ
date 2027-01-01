@@ -1,5 +1,9 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
+#import "/lib/returns.typ": *
+#let profile = yaml("../profile.yaml")
+#let (household, accounts) = profile
+#let return-policy = profile.at("return-policy", default: none)
+#let has-policy = return-policy != none and "payout-floor" in return-policy and "liquidity-floor" in return-policy
 #let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = yaml("data.yaml")
 
 #let y = period.year
@@ -7,7 +11,9 @@
 #let pm = shift-month(y, m, -1)
 #let ym(year, month) = str(year) + "年 " + str(month) + "月"
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
+#let has-returns = return-node != none and "children" in return-node
+#let returns = yaml("data.yaml").at("returns", default: (:))
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -23,6 +29,7 @@
 *世　帯　名*　#household.name（#household.kind）#h(18mm)*コード番号*　#household.code\
 *代　表　者*　（役職名）#household.representative-title　（氏名）#household.representative-name#h(8mm)*問合せ先責任者*　#household.contact　TEL #household.tel\
 *年次報告書提出予定日*　#period.annual-report-due#h(18mm)*積立実行日*　#household.saving-day\
+#if has-returns [*特別配当支払開始予定日*　〔日付〕（〔旅行・帰省などの内容〕）#if has-policy [#h(8mm)*還元方針*　還元性向#pct(return-policy.payout-floor, digits: 0)以上]#linebreak()]
 決算補足説明資料作成の有無　：　有\
 決算説明会開催の有無　　　：　有　（#(household.meeting)向け）
 #align(right, text(size: 9.5pt)[（単位：円）])
@@ -60,7 +67,16 @@
 #text(size: 9.5pt)[（参考）現金及び預金等　#ym(y, m)末　#yen(of-role(bs.current, "cash"))円　　#ym(pm.year, pm.month)末　#yen(of-role(bs.previous, "cash"))円]
 
 #v(2mm)
-#text(size: 11.5pt, weight: "bold")[2．積立の状況]
+#if has-returns [
+  #text(size: 11.5pt, weight: "bold")[2．家族還元の状況]
+  #return-table(accounts, (cur, prev, ytd), (str(m) + "月", str(pm.month) + "月", str(y) + "年 累計"))
+  #text(size: 9.5pt)[（注）#if "plan" in returns [年間の家族還元（予想）#yen(returns.plan)円#if "last-year-total" in returns [（前年 #yen(returns.last-year-total)円）]。]直近に公表されている還元方針からの修正の有無　：　無]
+
+  #v(2mm)
+  #text(weight: "bold")[（参考）内部留保（積立）の状況]
+] else [
+  #text(size: 11.5pt, weight: "bold")[2．積立の状況]
+]
 #grid-table((30mm, 28mm, 28mm, 28mm, 28mm),
   ("", "月額", "当月実行額", "年累計", "年間（予想）"),
   (str(y) + "年", saving.this-year.monthly, saving.this-year.current, saving.this-year.ytd, saving.this-year.plan),
@@ -71,6 +87,7 @@
 #let fc-surplus = forecast.income - forecast.expense
 #let lfy-surplus = last-fiscal-year.income - last-fiscal-year.expense
 #v(2mm)
+#block(breakable: false)[
 #text(size: 11.5pt, weight: "bold")[3．#(y)年の年間見通し（#(y)年1月1日〜#(y)年12月31日）]
 #align(right, text(size: 9.5pt)[（％表示は、対前年増減率。年累計の進捗率：収入#pct(share(income(ytd), forecast.income))、剰余#pct(share(surplus(ytd), fc-surplus))）])
 #grid-table((16mm, 22mm, 12mm, 22mm, 12mm, 22mm, 12mm, 22mm, 14mm),
@@ -78,6 +95,7 @@
   ("通期", forecast.income, rate(growth(forecast.income, last-fiscal-year.income)), forecast.expense, rate(growth(forecast.expense, last-fiscal-year.expense)), fc-surplus, rate(growth(fc-surplus, lfy-surplus)), pct(share(fc-surplus, forecast.income)), ""),
 )
 #text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　無]
+]
 
 #v(2mm)
 #text(weight: "bold")[※　注記事項]
@@ -102,24 +120,25 @@
 
 #pagebreak()
 #set par(justify: true)
+#let page-of(target) = context locate(target).page()
 
 #text(size: 12pt, weight: "bold")[添付資料の目次]
 
-1．経営成績等の概況 ……………………………………… 2\
-　（1）当月の経営成績の概況 ……………………………… 2\
-　（2）当月の財政状態の概況 ……………………………… 3\
-　（3）年間見通しなどの将来予測情報に関する説明 ……… 3\
-2．月次財務諸表及び主な注記 ……………………………… 4\
-　（1）月次貸借対照表 ……………………………………… 4\
-　（2）月次損益計算書及び月次包括収支計算書 …………… 4\
-　（3）月次キャッシュ・フロー計算書 ……………………… 5\
-　（4）月次財務諸表に関する注記事項 ……………………… 6\
-　（セグメント情報等） ……………………………………… 6
+1．経営成績等の概況 ……………………………………… #page-of(<sec-overview>)\
+　（1）当月の経営成績の概況 ……………………………… #page-of(<sec-results>)\
+　（2）当月の財政状態の概況 ……………………………… #page-of(<sec-position>)\
+　（3）年間見通しなどの将来予測情報に関する説明 ……… #page-of(<sec-forecast>)\
+2．月次財務諸表及び主な注記 ……………………………… #page-of(<sec-statements>)\
+　（1）月次貸借対照表 ……………………………………… #page-of(<sec-bs>)\
+　（2）月次損益計算書及び月次包括収支計算書 …………… #page-of(<sec-pl>)\
+　（3）月次キャッシュ・フロー計算書 ……………………… #page-of(<sec-cf>)\
+　（4）月次財務諸表に関する注記事項 ……………………… #page-of(<sec-notes>)\
+　（セグメント情報等） ……………………………………… #page-of(<sec-segment>)
 
 #v(6mm)
-#text(size: 12.5pt, weight: "bold")[1．経営成績等の概況]
+#text(size: 12.5pt, weight: "bold")[1．経営成績等の概況] <sec-overview>
 
-#text(size: 11.5pt, weight: "bold")[（1）当月の経営成績の概況]
+#text(size: 11.5pt, weight: "bold")[（1）当月の経営成績の概況] <sec-results>
 
 当月（#(y)年#(m)月）の家計を取り巻く状況について記載します。〔物価や収入環境など、当月の収支に影響した事情を書きます。〕
 
@@ -129,7 +148,7 @@
 
 支出の内訳は、#join-ja(accounts.expense.map(n => n.label + yen(amount(cur, n)) + "円"))となりました。〔予算差や増減の理由を記載します。〕
 
-#text(size: 11.5pt, weight: "bold")[（2）当月の財政状態の概況]
+#text(size: 11.5pt, weight: "bold")[（2）当月の財政状態の概況] <sec-position>
 
 #text(weight: "bold")[① 資産、負債及び純資産の状況]
 
@@ -142,14 +161,14 @@
 
 当月末における現金及び預金等の残高は#yen(of-role(bc, "cash"))円となりました。〔生活活動・投資活動・財務活動の各キャッシュ・フローの金額とその要因を記載します。〕
 
-#text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明]
+#text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明] <sec-forecast>
 
 #(y)年の年間見通しにつきましては、〔期初に公表した内容からの修正の有無と、残る月の前提を記載します。〕年累計剰余の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
 
 #v(4mm)
-#text(size: 12.5pt, weight: "bold")[2．月次財務諸表及び主な注記]
+#text(size: 12.5pt, weight: "bold")[2．月次財務諸表及び主な注記] <sec-statements>
 
-#text(size: 11.5pt, weight: "bold")[（1）月次貸借対照表]
+#text(size: 11.5pt, weight: "bold")[（1）月次貸借対照表] <sec-bs>
 #align(right, text(size: 9.5pt)[（単位：円）])
 #let bs-cols = (bs.previous, bs.current)
 #statement(
@@ -167,7 +186,7 @@
 )
 
 #v(4mm)
-#text(size: 11.5pt, weight: "bold")[（2）月次損益計算書及び月次包括収支計算書]
+#text(size: 11.5pt, weight: "bold")[（2）月次損益計算書及び月次包括収支計算書] <sec-pl>
 
 #text(size: 11pt, weight: "bold")[月次損益計算書]
 
@@ -207,7 +226,7 @@
 )
 
 #v(4mm)
-#text(size: 11.5pt, weight: "bold")[（3）月次キャッシュ・フロー計算書]
+#text(size: 11.5pt, weight: "bold")[（3）月次キャッシュ・フロー計算書] <sec-cf>
 
 #text(size: 10pt, weight: "bold")[当月　（単位：円）]
 #let cf-cols = (cf.previous, cf.current)
@@ -222,7 +241,7 @@
 )
 
 #v(4mm)
-#text(size: 11.5pt, weight: "bold")[（4）月次財務諸表に関する注記事項]
+#text(size: 11.5pt, weight: "bold")[（4）月次財務諸表に関する注記事項] <sec-notes>
 
 #text(weight: "bold")[（継続企業の前提に関する注記）]
 
@@ -241,7 +260,7 @@
 該当事項はありません。
 
 #v(3mm)
-#text(size: 11.5pt, weight: "bold")[（セグメント情報等）]
+#text(size: 11.5pt, weight: "bold")[（セグメント情報等）] <sec-segment>
 
 #text(weight: "bold")[【セグメント情報】]
 

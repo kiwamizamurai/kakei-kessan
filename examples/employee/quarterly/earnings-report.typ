@@ -1,6 +1,7 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = yaml("data.yaml")
+#import "/lib/returns.typ": *
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns) = yaml("data.yaml")
 
 #let y = period.year
 #let q = period.quarter
@@ -10,7 +11,7 @@
 #let ytd-span(year) = "自" + date-ja(year, 1, 1) + " 至" + date-ja(year, qm1, month-end(year, qm1))
 #let q-span(year) = "自" + date-ja(year, qm0, 1) + " 至" + date-ja(year, qm1, month-end(year, qm1))
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, of-role, net-cash-change, comprehensive) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
 
 #let ytd = pl.ytd
 #let ytd-ly = pl.ytd-last-year
@@ -23,6 +24,7 @@
 *世　帯　名*　#household.name（#household.kind）#h(18mm)*コード番号*　#household.code\
 *代　表　者*　（役職名）#household.representative-title　（氏名）#household.representative-name#h(8mm)*問合せ先責任者*　#household.contact　TEL #household.tel\
 *年次報告書提出予定日*　#period.annual-report-due#h(18mm)*積立実行日*　#household.saving-day\
+*特別配当支払開始予定日*　2026年12月28日（帰省）#h(8mm)*還元方針*　還元性向#pct(return-policy.payout-floor, digits: 0)以上\
 決算補足説明資料作成の有無　：　有\
 決算説明会開催の有無　　　：　有　（#(household.meeting)向け）
 #align(right, text(size: 9.5pt)[（単位：円）])
@@ -62,7 +64,22 @@
 #let ty-saving = saving.this-year.quarters
 #let rest = saving.this-year.plan - ty-saving.sum()
 #v(2mm)
-#text(size: 11.5pt, weight: "bold")[2．積立の状況]
+#text(size: 11.5pt, weight: "bold")[2．家族還元の状況]
+#let this-quarters = returns.quarters.this-year
+#let last-totals = return-totals(return-node, returns.quarters.last-year)
+#let this-totals = return-totals(return-node, this-quarters)
+#let this-rest = returns.plan - this-totals.sum()
+#grid-table((36mm, 23mm, 23mm, 23mm, 23mm, 23mm),
+  ("", ..range(1, 5).map(i => "第" + str(i) + "四半期"), "合計"),
+  (str(y - 1) + "年", ..last-totals, last-totals.sum()),
+  ..return-node.children.map(c => ("　" + short-label(c), ..range(4).map(i => this-quarters.at(c.key).at(i, default: "")), this-quarters.at(c.key).sum())),
+  (str(y) + "年", ..range(4).map(i => this-totals.at(i, default: "")), this-totals.sum()),
+  (str(y) + "年（予想）", ..range(4).map(i => if i < this-totals.len() { "" } else { this-rest / (4 - this-totals.len()) }), returns.plan),
+)
+#text(size: 9.5pt)[（注）累計の還元性向　#pct(payout(ytd))（前年同期 #pct(payout(ytd-ly))）。直近に公表されている還元方針からの修正の有無　：　無]
+
+#v(2mm)
+#text(weight: "bold")[（参考）内部留保（積立）の状況]
 #grid-table((30mm, 23mm, 23mm, 23mm, 23mm, 23mm),
   ("", ..range(1, 5).map(i => "第" + str(i) + "四半期"), "合計"),
   quarter-row(str(y - 1) + "年（月" + man(saving.last-year.monthly, digits: 0) + "万円）", ly-saving, ly-saving.sum()),
@@ -74,13 +91,15 @@
 #let fc-surplus = forecast.income - forecast.expense
 #let lfy-surplus = last-fiscal-year.income - last-fiscal-year.expense
 #v(2mm)
+#block(breakable: false)[
 #text(size: 11.5pt, weight: "bold")[3．#(y)年の年間見通し（#(y)年1月1日〜#(y)年12月31日）]
 #align(right, text(size: 9.5pt)[（％表示は、対前年増減率）])
 #grid-table((16mm, 22mm, 12mm, 22mm, 12mm, 22mm, 12mm, 22mm, 14mm),
   ("", "収入", "％", "支出", "％", "剰余", "％", "貯蓄率", ""),
   ("通期", forecast.income, rate(growth(forecast.income, last-fiscal-year.income)), forecast.expense, rate(growth(forecast.expense, last-fiscal-year.expense)), fc-surplus, rate(growth(fc-surplus, lfy-surplus)), pct(share(fc-surplus, forecast.income)), ""),
 )
-#text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　無]
+#text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　有（「通期業績予想の修正に関するお知らせ」を参照）]
+]
 
 #v(2mm)
 #text(weight: "bold")[※　注記事項]
@@ -111,13 +130,13 @@
 1．経営成績等の概況 ……………………………………………………………………………………… 3\
 　（1）当四半期の経営成績の概況 …………………………………………………………………… 3\
 　（2）当四半期の財政状態の概況 …………………………………………………………………… 3\
-　（3）年間見通しなどの将来予測情報に関する説明 ………………………………………………… 4\
+　（3）年間見通しなどの将来予測情報に関する説明 ………………………………………………… 3\
 2．四半期財務諸表及び主な注記 ……………………………………………………………………… 4\
 　（1）四半期貸借対照表 ……………………………………………………………………………… 4\
-　（2）四半期損益計算書及び四半期包括収支計算書 ……………………………………………… 5\
+　（2）四半期損益計算書及び四半期包括収支計算書 ……………………………………………… 4\
 　（3）四半期キャッシュ・フロー計算書 …………………………………………………………… 5\
-　（4）四半期財務諸表に関する注記事項 …………………………………………………………… 6\
-　（セグメント情報等） ………………………………………………………………………………… 6\
+　（4）四半期財務諸表に関する注記事項 …………………………………………………………… 5\
+　（セグメント情報等） ………………………………………………………………………………… 5\
 
 #v(6mm)
 #text(size: 12.5pt, weight: "bold")[1．経営成績等の概況]
@@ -126,7 +145,7 @@
 
 当#(qn)累計期間（#date-ja(y, 1, 1)〜#date-ja(y, qm1, month-end(y, qm1))）は、世帯主・配偶者の給与が安定的に推移し、6月に賞与の支給がありました。保育・教育費と住宅ローンの負担が続くなか、共働きにより収入基盤を確保し、剰余を堅調に積み上げております。
 
-この結果、当#(qn)累計期間の収入は#yen(income(ytd))円、支出は#yen(expense(ytd))円、剰余（収入−支出）は#yen(surplus(ytd))円、貯蓄率は#pct(savings-rate(ytd))となりました。前年同期比では、収入は+4.3％、支出は+3.6％となり、剰余は+5.5％の増加であります。配偶者給与・賞与・副業収入の増加が寄与する一方、物価上昇により生活費も増加しました。
+この結果、当#(qn)累計期間の収入は#yen(income(ytd))円、支出は#yen(expense(ytd))円、剰余（収入−支出）は#yen(surplus(ytd))円、貯蓄率は#pct(savings-rate(ytd))となりました。前年同期比では、収入は+4.3％、支出は+3.6％となり、剰余は+5.5％の増加であります。配偶者給与・賞与・副業収入の増加が寄与する一方、物価上昇により生活費も増加しました。家族還元は、夏の帰省等により#yen(returned(ytd))円（前年同期比#change(growth(returned(ytd), returned(ytd-ly)))）となりました。
 
 収入源別の内訳は、#join-ja(leaves(accounts.income).map(n => short-label(n) + yen(amount(ytd, n)) + "円"))であります。世帯主給与と配偶者給与の2本の給与が収入の柱であり、これに賞与（6月支給）が加わります。副業収入及び受取配当・利子等が収入を補完しております。
 
@@ -145,7 +164,7 @@
 
 #text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明]
 
-#(y)年の年間見通しにつきましては、期初に公表した内容から修正は行っておりません。第4四半期は12月の賞与の計上を見込んでおり、累計剰余の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
+#(y)年の年間見通しにつきましては、期初に公表した内容を上方修正しております。第4四半期は12月の賞与の計上を見込んでおり、累計剰余の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
 
 #v(4mm)
 #text(size: 12.5pt, weight: "bold")[2．四半期財務諸表及び主な注記]

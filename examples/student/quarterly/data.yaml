@@ -3,22 +3,38 @@ pl:
   ytd:
     allowance: 648000
     part-time: 494000
-    living: 1245000
+    rent: 504000
+    food: 276000
+    utilities: 117000
+    books: 70000
+    other-living: 192000
+    return-ordinary: 64000
+    return-memorial: 5000
+    return-special: 17000
     insurance: 18000
   ytd-last-year:
     allowance: 630000
     part-time: 460000
-    living: 1180000
+    rent: 486000
+    food: 268000
+    utilities: 111000
+    books: 66000
+    other-living: 147000
+    return-ordinary: 75000
+    return-memorial: 8000
+    return-special: 19000
     insurance: 16000
   quarter:
     allowance: 216000
     part-time: 162000
-    living: 416000
+    living: 383000
+    family-return: 33000
     insurance: 6000
   quarter-last-year:
     allowance: 210000
     part-time: 155000
-    living: 400000
+    living: 364000
+    family-return: 36000
     insurance: 6000
   plan-ytd: {income: 1150000, expense: 1255000}
 other-comprehensive:
@@ -60,6 +76,25 @@ cf:
     securities-purchase: -20000
     scholarship-proceeds: 120000
     opening: 300000
+returns:
+  plan: 132000
+  quarters:
+    this-year:
+      return-ordinary: [21000, 21000, 22000]
+      return-memorial: [0, 5000, 0]
+      return-special: [6000, 0, 11000]
+    last-year:
+      return-ordinary: [25000, 23000, 27000, 26000]
+      return-memorial: [0, 8000, 0, 4000]
+      return-special: [10000, 0, 9000, 8000]
+long-term:
+  years: [2024, 2025, 2026, 2027, 2028]
+  surplus: [-140000, -150000, -163000, -120000, 300000]
+  initial-surplus: [-120000, -135000, -120000, -120000, 300000]
+  return-by:
+    return-ordinary: [92000, 101000, 86000, 75000, 100000]
+    return-memorial: [9000, 12000, 16000, 10000, 20000]
+    return-special: [24000, 27000, 30000, 15000, 30000]
 saving:
   two-years-ago: {monthly: 1000, annual: 12000, balance: 60000}
   last-year: {monthly: 2000, quarters: [6000, 6000, 6000, 6000]}
@@ -69,6 +104,19 @@ forecast:
   income: 1539000
   expense: 1702000
   remaining: {allowance: 216000, part-time: 181000, expense: 439000}
+previous-forecast: {income: 1550000, expense: 1670000, announced: "2026年2月○日"}
+assumptions:
+  - {label: "食料・エネルギー価格", value: "前年比+5％"}
+  - {label: "仕送り", value: "月72,000円を継続"}
+  - {label: "アルバイト", value: "年末年始は増、試験期は減"}
+  - {label: "貸与奨学金", value: "月15,000円を継続"}
+  - {label: "投資の期末評価", value: "9月末から横ばい"}
+sensitivity:
+  - {label: "食費が上がる", account: "food", rate: 0.05}
+  - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+  - {label: "アルバイト収入が減る", account: "part-time", rate: -0.2}
+  - {label: "仕送りが減る", account: "allowance", rate: -0.1}
+  - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
 last-fiscal-year: {income: 1450000, expense: 1600000}
 basics:
   members: {current: 1, fiscal-year-start: 1}

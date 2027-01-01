@@ -6,7 +6,14 @@ pl:
     bonus: 1200000
     side-job: 200000
     dividend: 27000
-    living: 2430000
+    housing: 405000
+    food: 600000
+    utilities: 286000
+    childcare: 360000
+    other-living: 301000
+    return-ordinary: 297000
+    return-memorial: 46000
+    return-special: 135000
     insurance: 225000
     tax: 1789000
   ytd-last-year:
@@ -15,7 +22,14 @@ pl:
     bonus: 1100000
     side-job: 150000
     dividend: 24000
-    living: 2350000
+    housing: 405000
+    food: 560000
+    utilities: 270000
+    childcare: 345000
+    other-living: 310000
+    return-ordinary: 286000
+    return-memorial: 44000
+    return-special: 130000
     insurance: 220000
     tax: 1720000
   quarter:
@@ -24,7 +38,8 @@ pl:
     bonus: 0
     side-job: 75000
     dividend: 9000
-    living: 810000
+    living: 650000
+    family-return: 160000
     insurance: 75000
     tax: 528000
   quarter-last-year:
@@ -33,7 +48,8 @@ pl:
     bonus: 0
     side-job: 60000
     dividend: 8000
-    living: 780000
+    living: 630000
+    family-return: 150000
     insurance: 73000
     tax: 510000
   plan-ytd: {income: 6975000, expense: 4500000}
@@ -84,6 +100,25 @@ cf:
     pension-contribution: -180000
     repayment: -765000
     opening: 1016000
+returns:
+  plan: 600000
+  quarters:
+    this-year:
+      return-ordinary: [97000, 100000, 100000]
+      return-memorial: [16000, 20000, 10000]
+      return-special: [25000, 60000, 50000]
+    last-year:
+      return-ordinary: [96000, 98000, 92000, 84000]
+      return-memorial: [14000, 18000, 12000, 11000]
+      return-special: [25000, 59000, 46000, 15000]
+long-term:
+  years: [2024, 2025, 2026, 2027, 2028]
+  surplus: [3100000, 3500000, 3735500, 3900000, 4100000]
+  initial-surplus: [3000000, 3300000, 3350000, 3900000, 4100000]
+  return-by:
+    return-ordinary: [360000, 370000, 385000, 395000, 405000]
+    return-memorial: [50000, 55000, 60000, 65000, 70000]
+    return-special: [130000, 145000, 155000, 180000, 195000]
 saving:
   two-years-ago: {monthly: 100000, annual: 1200000, balance: 5000000}
   last-year: {monthly: 100000, quarters: [300000, 300000, 300000, 300000]}
@@ -93,6 +128,29 @@ forecast:
   income: 9700500
   expense: 5965000
   remaining: {salary-1: 1140000, salary-2: 720000, bonus: 760000, side-job: 70000, dividend: 3500, expense: 1521000}
+previous-forecast: {income: 9600000, expense: 6250000, announced: "2026年2月○日"}
+assumptions:
+  - {label: "食材・エネルギー価格", value: "前年比+5％"}
+  - {label: "給与", value: "4月昇給後の月額を継続"}
+  - {label: "冬の賞与（12月）", value: "760,000円"}
+  - {label: "住宅ローン金利", value: "固定金利で据置"}
+  - {label: "投資の期末評価", value: "9月末から横ばい"}
+sensitivity:
+  - {label: "食費が上がる", account: "food", rate: 0.05}
+  - {label: "保育・教育費が増える", account: "childcare", rate: 0.1}
+  - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+  - {label: "配偶者の給与が減る", account: "salary-2", rate: -0.2}
+  - {label: "賞与が減る", account: "bonus", rate: -0.2}
+  - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+acquisition:
+  name: "自宅の内窓（二重窓）設置"
+  cost: 750000
+  scheduled: "2027年5月（予定）"
+  useful-years: 15
+  running-change: -30000
+  funding:
+    - {label: "省エネ改修の補助金（見込み）", amount: 200000}
+    - {label: "手元資金", amount: 550000, from-cash: true}
 last-fiscal-year: {income: 9200000, expense: 5700000}
 basics:
   members: {current: 4, fiscal-year-start: 4}

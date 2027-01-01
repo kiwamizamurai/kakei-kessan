@@ -1,5 +1,9 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
+#import "/lib/returns.typ": *
+#let profile = yaml("../profile.yaml")
+#let (household, accounts) = profile
+#let return-policy = profile.at("return-policy", default: none)
+#let has-policy = return-policy != none and "payout-floor" in return-policy and "liquidity-floor" in return-policy
 #let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = yaml("data.yaml")
 
 #let y = period.year
@@ -10,7 +14,12 @@
 #let ytd-span(year) = "自" + date-ja(year, 1, 1) + " 至" + date-ja(year, qm1, month-end(year, qm1))
 #let q-span(year) = "自" + date-ja(year, qm0, 1) + " 至" + date-ja(year, qm1, month-end(year, qm1))
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, of-role, net-cash-change, comprehensive) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
+#let has-returns = return-node != none and "children" in return-node
+#let returns = yaml("data.yaml").at("returns", default: (:))
+#let return-quarters = returns.at("quarters", default: (:))
+#let this-quarters = fill-returns(return-node, return-quarters.at("this-year", default: none))
+#let last-quarters = fill-returns(return-node, return-quarters.at("last-year", default: none))
 
 #let ytd = pl.ytd
 #let ytd-ly = pl.ytd-last-year
@@ -23,6 +32,7 @@
 *世　帯　名*　#household.name（#household.kind）#h(18mm)*コード番号*　#household.code\
 *代　表　者*　（役職名）#household.representative-title　（氏名）#household.representative-name#h(8mm)*問合せ先責任者*　#household.contact　TEL #household.tel\
 *年次報告書提出予定日*　#period.annual-report-due#h(18mm)*積立実行日*　#household.saving-day\
+#if has-returns [*特別配当支払開始予定日*　〔日付〕（〔旅行・帰省などの内容〕）#if has-policy [#h(8mm)*還元方針*　還元性向#pct(return-policy.payout-floor, digits: 0)以上]#linebreak()]
 決算補足説明資料作成の有無　：　有\
 決算説明会開催の有無　　　：　有　（#(household.meeting)向け）
 #align(right, text(size: 9.5pt)[（単位：円）])
@@ -62,7 +72,32 @@
 #let ty-saving = saving.this-year.quarters
 #let rest = saving.this-year.plan - ty-saving.sum()
 #v(2mm)
-#text(size: 11.5pt, weight: "bold")[2．積立の状況]
+#if has-returns [
+  #text(size: 11.5pt, weight: "bold")[2．家族還元の状況]
+  #if this-quarters != none and last-quarters != none {
+    let last-totals = return-totals(return-node, last-quarters)
+    let this-totals = return-totals(return-node, this-quarters)
+    let done = this-totals.len()
+    let plan = returns.at("plan", default: none)
+    let rows = (
+      (str(y - 1) + "年", ..range(4).map(i => last-totals.at(i, default: "")), last-totals.sum()),
+      ..return-node.children.map(c => ("　" + short-label(c), ..range(4).map(i => this-quarters.at(c.key).at(i, default: "")), this-quarters.at(c.key).sum())),
+      (str(y) + "年", ..range(4).map(i => this-totals.at(i, default: "")), this-totals.sum()),
+    )
+    if plan != none {
+      rows.push((str(y) + "年（予想）", ..range(4).map(i => if i < done { "" } else { (plan - this-totals.sum()) / (4 - done) }), plan))
+    }
+    grid-table((36mm, 23mm, 23mm, 23mm, 23mm, 23mm), ("", ..range(1, 5).map(i => "第" + str(i) + "四半期"), "合計"), ..rows)
+  } else {
+    return-table(accounts, (ytd-ly, ytd), ("前年同期 累計", "当期 累計"))
+  }
+  #text(size: 9.5pt)[（注）累計の還元性向　#pct(payout(ytd))（前年同期 #pct(payout(ytd-ly))）。直近に公表されている還元方針からの修正の有無　：　無]
+
+  #v(2mm)
+  #text(weight: "bold")[（参考）内部留保（積立）の状況]
+] else [
+  #text(size: 11.5pt, weight: "bold")[2．積立の状況]
+]
 #grid-table((30mm, 23mm, 23mm, 23mm, 23mm, 23mm),
   ("", ..range(1, 5).map(i => "第" + str(i) + "四半期"), "合計"),
   quarter-row(str(y - 1) + "年（月" + man(saving.last-year.monthly, digits: 0) + "万円）", ly-saving, ly-saving.sum()),
@@ -74,6 +109,7 @@
 #let fc-surplus = forecast.income - forecast.expense
 #let lfy-surplus = last-fiscal-year.income - last-fiscal-year.expense
 #v(2mm)
+#block(breakable: false)[
 #text(size: 11.5pt, weight: "bold")[3．#(y)年の年間見通し（#(y)年1月1日〜#(y)年12月31日）]
 #align(right, text(size: 9.5pt)[（％表示は、対前年増減率）])
 #grid-table((16mm, 22mm, 12mm, 22mm, 12mm, 22mm, 12mm, 22mm, 14mm),
@@ -81,6 +117,7 @@
   ("通期", forecast.income, rate(growth(forecast.income, last-fiscal-year.income)), forecast.expense, rate(growth(forecast.expense, last-fiscal-year.expense)), fc-surplus, rate(growth(fc-surplus, lfy-surplus)), pct(share(fc-surplus, forecast.income)), ""),
 )
 #text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　無]
+]
 
 #v(2mm)
 #text(weight: "bold")[※　注記事項]
@@ -105,24 +142,25 @@
 
 #pagebreak()
 #set par(justify: true)
+#let page-of(target) = context locate(target).page()
 
 #text(size: 12pt, weight: "bold")[添付資料の目次]
 
-1．経営成績等の概況 ……………………………………………………………………………………… 3\
-　（1）当四半期の経営成績の概況 …………………………………………………………………… 3\
-　（2）当四半期の財政状態の概況 …………………………………………………………………… 3\
-　（3）年間見通しなどの将来予測情報に関する説明 ………………………………………………… 4\
-2．四半期財務諸表及び主な注記 ……………………………………………………………………… 4\
-　（1）四半期貸借対照表 ……………………………………………………………………………… 4\
-　（2）四半期損益計算書及び四半期包括収支計算書 ……………………………………………… 5\
-　（3）四半期キャッシュ・フロー計算書 …………………………………………………………… 5\
-　（4）四半期財務諸表に関する注記事項 …………………………………………………………… 6\
-　（セグメント情報等） ………………………………………………………………………………… 6\
+1．経営成績等の概況 ……………………………………………………………………………………… #page-of(<sec-overview>)\
+　（1）当四半期の経営成績の概況 …………………………………………………………………… #page-of(<sec-results>)\
+　（2）当四半期の財政状態の概況 …………………………………………………………………… #page-of(<sec-position>)\
+　（3）年間見通しなどの将来予測情報に関する説明 ………………………………………………… #page-of(<sec-forecast>)\
+2．四半期財務諸表及び主な注記 ……………………………………………………………………… #page-of(<sec-statements>)\
+　（1）四半期貸借対照表 ……………………………………………………………………………… #page-of(<sec-bs>)\
+　（2）四半期損益計算書及び四半期包括収支計算書 ……………………………………………… #page-of(<sec-pl>)\
+　（3）四半期キャッシュ・フロー計算書 …………………………………………………………… #page-of(<sec-cf>)\
+　（4）四半期財務諸表に関する注記事項 …………………………………………………………… #page-of(<sec-notes>)\
+　（セグメント情報等） ………………………………………………………………………………… #page-of(<sec-segment>)
 
 #v(6mm)
-#text(size: 12.5pt, weight: "bold")[1．経営成績等の概況]
+#text(size: 12.5pt, weight: "bold")[1．経営成績等の概況] <sec-overview>
 
-#text(size: 11.5pt, weight: "bold")[（1）当四半期の経営成績の概況]
+#text(size: 11.5pt, weight: "bold")[（1）当四半期の経営成績の概況] <sec-results>
 
 当#(qn)累計期間（#date-ja(y, 1, 1)〜#date-ja(y, qm1, month-end(y, qm1))）の家計を取り巻く状況について記載します。〔物価や収入環境など、累計の収支に影響した事情を書きます。〕
 
@@ -132,7 +170,7 @@
 
 支出の内訳は、#join-ja(accounts.expense.map(n => n.label + yen(amount(ytd, n)) + "円"))となりました。〔予算差や増減の理由を記載します。〕
 
-#text(size: 11.5pt, weight: "bold")[（2）当四半期の財政状態の概況]
+#text(size: 11.5pt, weight: "bold")[（2）当四半期の財政状態の概況] <sec-position>
 
 #text(weight: "bold")[① 資産、負債及び純資産の状況]
 
@@ -143,14 +181,14 @@
 
 当#(qn)累計期間末における現金及び預金等の残高は#yen(of-role(bs.current, "cash"))円となりました。〔生活活動・投資活動・財務活動の各キャッシュ・フローの金額とその要因を記載します。〕
 
-#text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明]
+#text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明] <sec-forecast>
 
 #(y)年の年間見通しにつきましては、〔期初に公表した内容からの修正の有無と、第4四半期の前提を記載します。〕累計剰余の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
 
 #v(4mm)
-#text(size: 12.5pt, weight: "bold")[2．四半期財務諸表及び主な注記]
+#text(size: 12.5pt, weight: "bold")[2．四半期財務諸表及び主な注記] <sec-statements>
 
-#text(size: 11.5pt, weight: "bold")[（1）四半期貸借対照表]
+#text(size: 11.5pt, weight: "bold")[（1）四半期貸借対照表] <sec-bs>
 #align(right, text(size: 9.5pt)[（単位：円）])
 #let bs-cols = (fys, bs.current)
 #statement(
@@ -168,7 +206,7 @@
 )
 
 #v(4mm)
-#text(size: 11.5pt, weight: "bold")[（2）四半期損益計算書及び四半期包括収支計算書]
+#text(size: 11.5pt, weight: "bold")[（2）四半期損益計算書及び四半期包括収支計算書] <sec-pl>
 
 #text(size: 11pt, weight: "bold")[四半期損益計算書]
 
@@ -210,7 +248,7 @@
 )
 
 #v(4mm)
-#text(size: 11.5pt, weight: "bold")[（3）四半期キャッシュ・フロー計算書]
+#text(size: 11.5pt, weight: "bold")[（3）四半期キャッシュ・フロー計算書] <sec-cf>
 
 #text(size: 10pt, weight: "bold")[#(qn)累計期間　（単位：円）]
 #let cf-cols = (cf.ytd-last-year, cf.ytd)
@@ -225,7 +263,7 @@
 )
 
 #v(4mm)
-#text(size: 11.5pt, weight: "bold")[（4）四半期財務諸表に関する注記事項]
+#text(size: 11.5pt, weight: "bold")[（4）四半期財務諸表に関する注記事項] <sec-notes>
 
 #text(weight: "bold")[（継続企業の前提に関する注記）]
 
@@ -244,7 +282,7 @@
 該当事項はありません。
 
 #v(3mm)
-#text(size: 11.5pt, weight: "bold")[（セグメント情報等）]
+#text(size: 11.5pt, weight: "bold")[（セグメント情報等）] <sec-segment>
 
 #text(weight: "bold")[【セグメント情報】]
 
@@ -259,8 +297,10 @@
 #text(size: 9pt)[（注）調整額は、セグメントに配分していない共通費（#common-labels）であります。前年同期の共通費は#yen(f-ly.adjust)円であり、セグメント剰余の合計#yen(f-ly.profit-total)円に当該調整額を加えた額が、四半期損益計算書の剰余#yen(surplus(ytd-ly))円と一致しております。]
 
 #v(3mm)
+#block(breakable: false)[
 #text(weight: "bold")[Ⅱ 当#(qn)累計期間（#ytd-span(y)）]
 
 #text(size: 10pt)[報告セグメントごとの収入及び剰余の金額に関する情報　（単位：円）]
 #segment-table(accounts, ytd, f-cur)
 #text(size: 9pt)[（注）調整額#yen(f-cur.adjust)円は、セグメントに配分していない共通費（#join-ja(f-cur.common.map(n => n.label + yen(amount(ytd, n)) + "円"))）であります。セグメント剰余の合計#yen(f-cur.profit-total)円に調整額を加えた額が、四半期損益計算書の剰余#yen(surplus(ytd))円と一致しております。#if f-cur.allocated.len() > 0 [直接費は#join-ja(f-cur.allocated.map(n => n.label))を案件の稼働時間に基づき配分したものであります。]]
+]

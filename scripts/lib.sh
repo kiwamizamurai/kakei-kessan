@@ -20,7 +20,8 @@ period_kind() {
 
 docs_for_kind() {
   case "$1" in
-    monthly | quarterly) echo "earnings-report presentation" ;;
+    monthly) echo "earnings-report presentation monthly-report" ;;
+    quarterly) echo "earnings-report presentation forecast-revision qa-summary acquisition-notice" ;;
     annual) echo "securities-report" ;;
   esac
 }

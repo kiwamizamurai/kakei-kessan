@@ -17,9 +17,14 @@ done
 mkdir -p "$dest"
 if [ -n "$from" ]; then
   src="$PERIODS/$from"
-  for f in data.yaml $(docs_for_kind "$kind" | sed "s/\([^ ]*\)/\1.typ/g"); do
-    [ -f "$src/$f" ] || die "$(rel "$src")/$f がありません"
-    cp "$src/$f" "$dest/$f"
+  [ -f "$src/data.yaml" ] || die "$(rel "$src")/data.yaml がありません"
+  cp "$src/data.yaml" "$dest/data.yaml"
+  for d in $(docs_for_kind "$kind"); do
+    if [ -f "$src/$d.typ" ]; then
+      cp "$src/$d.typ" "$dest/$d.typ"
+    else
+      cp "$TEMPLATES/$kind/$d.typ" "$dest/$d.typ"
+    fi
   done
   echo "periods/$id を作成しました（コピー元: 前回の ${from}）"
   echo "  periods/$id/data.yaml"

@@ -1,10 +1,12 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
+#import "/lib/returns.typ": *
+#import "/lib/chart.typ": return-chart, allocation-chart
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
 #let (period, filing, pl, other-comprehensive, bs, cf, history, segment, securities-detail, borrowings, details, equipment, equipment-plans) = yaml("data.yaml")
 
 #let y = period.year
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, role, account, has, oci, comprehensive, cash-flow-groups, net-cash-change) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, role, account, has, oci, comprehensive, cash-flow-groups, net-cash-change, return-node, returned, payout) = book(accounts)
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -58,6 +60,8 @@
   ("純資産比率（％）", ..hcol(i => rate(share(hy.net-assets.at(i), hy.total-assets.at(i))))),
   ("貯蓄率（％）", ..hcol(i => rate(share(hy.surplus.at(i), hy.income.at(i))))),
   ("生活費", ..hy.living-cost),
+  ("家族還元額", ..return-totals(return-node, hy.return-by)),
+  ("還元性向（％）", ..return-ratios(return-node, hy.return-by, hy.surplus).map(rate)),
   ("積立額", ..hy.saving),
   ..accounts.cash-flow.map(g => (g.label, ..hy.cash-flow.at(g.key))),
   ("現金及び預金等の期末残高", ..hy.cash-end),
@@ -93,7 +97,7 @@
   ("合計", income(prev), pct(1), income(cur), pct(1)),
 )
 
-支出は、住居費・食費・光熱・通信費等からなる生活費、国民年金・国民健康保険・住民税等の税金・社会保険料、並びに外注費・ソフトウェア費等の事業経費により構成されております。余剰資金は、NISA口座における投資信託の積立により運用しております。
+支出は、住居費・食費・光熱・通信費等からなる生活費、外食・贈り物・旅行からなる家族還元、国民年金・国民健康保険・住民税等の税金・社会保険料、並びに外注費・ソフトウェア費等の事業経費により構成されております。余剰資金は、NISA口座における投資信託の積立により運用しております。
 
 #h2[4【関係先の状況】]
 #grid-table(numeric: false, (42mm, 42mm, 42mm, 44mm),
@@ -128,7 +132,7 @@
 #grid-table(numeric: false, (34mm, 16mm, 56mm, 68mm), size: 8.5pt,
   ("リスク", "可能性", "影響", "主な対応"),
   ("収入の契約集中", "中", "上位2契約（A社・B社）が収入の53％。終了時は月額30万円程度の減収", "新規の継続契約の開拓、スポット案件の受注残の確保"),
-  ("世帯主の健康", "低〜中", "稼働停止で事業収入がほぼゼロ。生活費は月31.7万円", "生活費6か月分の流動性、就業不能保険、年1回の健康診断"),
+  ("世帯主の健康", "低〜中", "稼働停止で事業収入がほぼゼロ。生活費は月26.2万円", "生活費6か月分の流動性、就業不能保険、年1回の健康診断"),
   ("物価上昇", "高", "食費は前年比5.9％増。生活費全体で年数万円の増加", "費目ごとの上限管理、固定費の年次見直し"),
   ("税金・社会保険料の増加", "高", "前年の収入増に連動し、翌年は月額8,000円程度の増加", "翌年の月次予算に織り込み"),
   ("投資有価証券の価格変動", "中", "当事業年度の評価差額等は△340,000円", "長期の積立を継続し、短期の売買判断は行わない"),
@@ -141,7 +145,7 @@
 
 #h3[（1）経営成績の分析]
 
-当事業年度の収入は#yen(income(cur))円（前年比#change(growth(income(cur), income(prev)))）となりました。継続契約につきましては、A社（4月）及びB社（7月）の単価改定が寄与し、4,065,000円（同5.3％増）となりました。スポット開発につきましては、基幹システム改修等の検収が進み、2,449,000円（同10.1％増）となりました。支出は#yen(expense(cur))円（同#change(growth(expense(cur), expense(prev)))）となりました。生活費は物価上昇の影響により3,806,000円（同1.5％増）となりましたが、事業経費が外注費の見直し等により865,000円（同9.9％減）となったこと等から、支出全体では減少しました。この結果、剰余は#yen(surplus(cur))円（同#change(growth(surplus(cur), surplus(prev)))）、貯蓄率は#pct(savings-rate(cur))（前事業年度#pct(savings-rate(prev))）となりました。
+当事業年度の収入は#yen(income(cur))円（前年比#change(growth(income(cur), income(prev)))）となりました。継続契約につきましては、A社（4月）及びB社（7月）の単価改定が寄与し、4,065,000円（同5.3％増）となりました。スポット開発につきましては、基幹システム改修等の検収が進み、2,449,000円（同10.1％増）となりました。支出は#yen(expense(cur))円（同#change(growth(expense(cur), expense(prev)))）となりました。生活費は3,146,000円（同1.5％減）、家族還元は660,000円（同18.9％増）となりました。事業経費は外注費の見直し等により865,000円（同9.9％減）となり、支出全体では減少しました。この結果、剰余は#yen(surplus(cur))円（同#change(growth(surplus(cur), surplus(prev)))）、貯蓄率は#pct(savings-rate(cur))（前事業年度#pct(savings-rate(prev))）となりました。
 
 #let exp-leaves = leaves(accounts.expense).filter(n => amount(prev, n) != none or amount(cur, n) != none)
 支出の費目別の増減は、次のとおりであります。
@@ -173,7 +177,7 @@
 #let cf-end = cf-cols.zip(cf-change).map(((v, c)) => v.opening + c)
 #h3[（3）キャッシュ・フローの状況の分析]
 
-当事業年度の生活活動によるキャッシュ・フローは#yen(cash-flow-groups(cf.current, surplus(cur)).at(0))円の資金増加となりました。剰余#yen(surplus(cur))円に加え、未収金の減少400,000円が寄与しました。投資活動によるキャッシュ・フローは、積立による投資有価証券の取得1,200,000円により、#yen(calc.abs(cash-flow-groups(cf.current, 0).at(1)))円の資金減少となりました。財務活動によるキャッシュ・フローは、借入金の返済により#yen(calc.abs(cash-flow-groups(cf.current, 0).at(2)))円の資金減少となりました。この結果、現金及び預金等の期末残高は#yen(cf-end.last())円（期首比#yen(cf-change.last())円増）となりました。流動性につきましては、生活費の月平均に対する現金及び預金等の割合は#num(liquidity(amount(bs.current, cash-node), amount(cur, living-node)), digits: 1)ヶ月分であり、目標とする6ヶ月分に向け、引き続き積み増しを図ってまいります。
+当事業年度の生活活動によるキャッシュ・フローは#yen(cash-flow-groups(cf.current, surplus(cur)).at(0))円の資金増加となりました。剰余#yen(surplus(cur))円に加え、未収金の減少400,000円が寄与しました。投資活動によるキャッシュ・フローは、積立による投資有価証券の取得1,200,000円により、#yen(calc.abs(cash-flow-groups(cf.current, 0).at(1)))円の資金減少となりました。財務活動によるキャッシュ・フローは、借入金の返済により#yen(calc.abs(cash-flow-groups(cf.current, 0).at(2)))円の資金減少となりました。この結果、現金及び預金等の期末残高は#yen(cf-end.last())円（期首比#yen(cf-change.last())円増）となりました。流動性につきましては、生活費の月平均に対する現金及び預金等の割合は#num(liquidity(amount(bs.current, cash-node), amount(cur, living-node)), digits: 1)ヶ月分であり、目標とする6ヶ月分を上回り、特別配当の実施条件を充足しております。
 
 #let cfg = cash-flow-groups(cf.current, surplus(cur))
 生活活動により得た資金の使途は、次のとおりであります。
@@ -185,9 +189,14 @@
   ("手元資金の増加", cfg.sum(), pct(share(cfg.sum(), cfg.at(0)))),
 )
 
+当事業年度の資金の源泉と使途は、次の図のとおりであります。
+
+#let alloc = allocation(cash-flow-groups(cf.current, surplus(cur)), returned(cur))
+#block(breakable: false, align(center, text(font: SANS, allocation-chart(160mm, 70mm, alloc.sources, alloc.uses))))
+
 #h3[（4）資本の財源及び資金の流動性に係る情報]
 
-当家計の資金需要は、生活費、税金・社会保険料及び事業経費の運転資金、並びに積立による投資であります。これらは原則として事業収入により賄っており、借入金は150,000円と限定的であります。翌事業年度の積立は月額110,000円を計画しており、生活活動によるキャッシュ・フローの範囲内で実行可能と判断しております。
+当家計の資金需要は、生活費、税金・社会保険料及び事業経費の運転資金、家族還元、並びに積立による投資であります。これらは原則として事業収入により賄っており、借入金は150,000円と限定的であります。翌事業年度の積立は月額110,000円を計画しており、生活活動によるキャッシュ・フローの範囲内で実行可能と判断しております。
 
 #h2[5【重要な契約等】]
 #grid-table(numeric: false, (42mm, 42mm, 42mm, 44mm),
@@ -239,9 +248,17 @@
 
 当事業年度末の家計元本は2,000,000円であり、当事業年度中の増減はありません。家計元本は、家計の基礎となる元手として区分した金額であり、剰余の蓄積は繰越剰余金として区分しております。
 
-#h2[2【積立政策】]
+#h2[2【家族還元政策】]
 
-当家計は、剰余の処分に相当するものとして、月次の積立を基本方針としております。当事業年度は月額100,000円（年間1,200,000円）をNISA口座において実行しました。翌事業年度は月額110,000円を計画しております。積立の実行にあたっては、生活活動によるキャッシュ・フローの範囲内であることを条件としております。最近5事業年度の積立の推移は、次のとおりであります。
+当家計は、世帯員への利益還元を剰余の使途の一つと位置付け、還元性向#pct(return-policy.payout-floor, digits: 0)以上を基本方針としております。還元性向は、家族還元額を還元前の剰余（剰余に家族還元額を加えた額）で除して算出しております。還元は、外食及びこづかいの普通配当、誕生日等の贈り物の記念配当、旅行及び帰省の特別配当により行います。普通配当と記念配当は毎月の予算の範囲内で実施し、特別配当は流動性が生活費の#num(return-policy.liquidity-floor, trim: true)ヶ月分以上であることを実施の条件としております。また、還元額は原則として前事業年度を下回らないこととしております（累進配当）。
+
+当事業年度の還元額は#yen(returned(cur))円（前事業年度#yen(returned(prev))円）、還元性向は#pct(payout(cur))でありました。
+
+#return-table(accounts, (prev, cur), ("前事業年度", "当事業年度"), equities: (equity(bs.previous), equity(bs.current)))
+
+#block(breakable: false, align(center, text(font: SANS, return-chart(170mm, 75mm, hy.years.map(year => str(year) + "年"), return-series(return-node, hy.return-by), return-ratios(return-node, hy.return-by, hy.surplus)))))
+
+（内部留保）　還元後の剰余は内部留保とし、その一部を月次の積立によりNISA口座で運用しております。当事業年度の積立は月額100,000円（年間1,200,000円）であり、翌事業年度は月額110,000円を計画しております。積立の実行にあたっては、生活活動によるキャッシュ・フローの範囲内であることを条件としております。最近5事業年度の積立の推移は、次のとおりであります。
 
 #grid-table((40mm, ..hy.years.map(_ => 26mm)), size: 9pt,
   ("", ..hy.years.map(year => str(year) + "年")),

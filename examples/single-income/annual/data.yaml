@@ -7,10 +7,13 @@ pl:
     allowance: 240000
     dividend: 7900
     rent: 1140000
-    food: 924000
+    food: 768000
     utilities: 330000
     education: 696000
-    other-living: 1383900
+    other-living: 874900
+    return-ordinary: 357000
+    return-memorial: 58000
+    return-special: 250000
     insurance: 240000
     tax: 1553000
   previous:
@@ -18,7 +21,10 @@ pl:
     bonus: 1413000
     allowance: 240000
     dividend: 7000
-    living: 4350000
+    living: 3718000
+    return-ordinary: 343000
+    return-memorial: 54000
+    return-special: 235000
     insurance: 232000
     tax: 1538000
 other-comprehensive:
@@ -64,7 +70,11 @@ history:
     investing: [-180000, -200000, -240000]
     financing: [-180000, -180000, -180000]
   cash-end: [1863500, 1913500, 1963500]
-  living-cost: [4200000, 4350000, 4473900]
+  living-cost: [3600000, 3718000, 3808900]
+  return-by:
+    return-ordinary: [330000, 343000, 357000]
+    return-memorial: [50000, 54000, 58000]
+    return-special: [220000, 235000, 250000]
   saving: [180000, 200000, 240000]
   members: [4, 4, 4]
 segment:
@@ -120,6 +130,11 @@ equipment-plans:
     budget: 1800000
     funding: "自己資金と一部ローン"
     note: "現在の車両の更新を想定"
+  - name: "冷蔵庫と洗濯機の買い替え"
+    timing: "2027年6月"
+    budget: 330000
+    funding: "自己資金（賞与と手元資金）"
+    note: "取得時に費用処理"
   - name: "教育資金の積立"
     timing: "継続"
     budget: 240000

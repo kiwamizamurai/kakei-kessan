@@ -1,6 +1,7 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly) = yaml("data.yaml")
+#import "/lib/returns.typ": *
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns) = yaml("data.yaml")
 
 #let y = period.year
 #let q = period.quarter
@@ -10,7 +11,7 @@
 #let ytd-span(year) = "自" + date-ja(year, 1, 1) + " 至" + date-ja(year, qm1, month-end(year, qm1))
 #let q-span(year) = "自" + date-ja(year, qm0, 1) + " 至" + date-ja(year, qm1, month-end(year, qm1))
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, of-role, net-cash-change, comprehensive) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
 
 #let ytd = pl.ytd
 #let ytd-ly = pl.ytd-last-year
@@ -23,6 +24,7 @@
 *世　帯　名*　#household.name（#household.kind）#h(18mm)*コード番号*　#household.code\
 *代　表　者*　（役職名）#household.representative-title　（氏名）#household.representative-name#h(8mm)*問合せ先責任者*　#household.contact　TEL #household.tel\
 *年次報告書提出予定日*　#period.annual-report-due#h(18mm)*積立実行日*　#household.saving-day\
+*特別配当支払開始予定日*　2026年12月28日（帰省）#h(8mm)*還元方針*　還元性向#pct(return-policy.payout-floor, digits: 0)以上\
 決算補足説明資料作成の有無　：　有\
 決算説明会開催の有無　　　：　有　（#(household.meeting)向け）
 #align(right, text(size: 9.5pt)[（単位：円）])
@@ -62,7 +64,22 @@
 #let ty-saving = saving.this-year.quarters
 #let rest = saving.this-year.plan - ty-saving.sum()
 #v(2mm)
-#text(size: 11.5pt, weight: "bold")[2．積立の状況]
+#text(size: 11.5pt, weight: "bold")[2．家族還元の状況]
+#let this-quarters = returns.quarters.this-year
+#let last-totals = return-totals(return-node, returns.quarters.last-year)
+#let this-totals = return-totals(return-node, this-quarters)
+#let this-rest = returns.plan - this-totals.sum()
+#grid-table((36mm, 23mm, 23mm, 23mm, 23mm, 23mm),
+  ("", ..range(1, 5).map(i => "第" + str(i) + "四半期"), "合計"),
+  (str(y - 1) + "年", ..last-totals, last-totals.sum()),
+  ..return-node.children.map(c => ("　" + short-label(c), ..range(4).map(i => this-quarters.at(c.key).at(i, default: "")), this-quarters.at(c.key).sum())),
+  (str(y) + "年", ..range(4).map(i => this-totals.at(i, default: "")), this-totals.sum()),
+  (str(y) + "年（予想）", ..range(4).map(i => if i < this-totals.len() { "" } else { this-rest / (4 - this-totals.len()) }), returns.plan),
+)
+#text(size: 9.5pt)[（注）累計の還元性向　#pct(payout(ytd))（前年同期 #pct(payout(ytd-ly))）。直近に公表されている還元方針からの修正の有無　：　無]
+
+#v(2mm)
+#text(weight: "bold")[（参考）内部留保（積立）の状況]
 #grid-table((30mm, 23mm, 23mm, 23mm, 23mm, 23mm),
   ("", ..range(1, 5).map(i => "第" + str(i) + "四半期"), "合計"),
   quarter-row(str(y - 1) + "年（月" + man(saving.last-year.monthly, digits: 0) + "万円）", ly-saving, ly-saving.sum()),
@@ -80,7 +97,7 @@
   ("", "収入", "％", "支出", "％", "剰余", "％", "貯蓄率", ""),
   ("通期", forecast.income, rate(growth(forecast.income, last-fiscal-year.income)), forecast.expense, rate(growth(forecast.expense, last-fiscal-year.expense)), fc-surplus, rate(growth(fc-surplus, lfy-surplus)), pct(share(fc-surplus, forecast.income)), ""),
 )
-#text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　無]
+#text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　有（「通期業績予想の修正に関するお知らせ」を参照）]
 
 #v(2mm)
 #text(weight: "bold")[※　注記事項]
@@ -144,7 +161,7 @@
 
 当区分の収入につきましては、積立の継続により投資残高が増加したことに伴い、前年同期に比べ微増となりました。この結果、収入は70,000円（前年同期比7.7％増）となりました。
 
-支出の内訳につきましては、生活費は2,980,000円（前年同期比5.3％増）となり、食費及び光熱費の上昇が主な要因であります。税金・社会保険料は610,000円（同3.4％増）、事業経費は690,000円（同3.0％増）となりました。いずれも収入比では前年同期を下回っております。
+支出の内訳につきましては、生活費は2,535,000円（前年同期比2.0％増）となり、食費及び光熱費の上昇が主な要因であります。家族還元は445,000円（同29.0％増）となりました。税金・社会保険料は610,000円（同3.4％増）、事業経費は690,000円（同3.0％増）となりました。いずれも収入比では前年同期を下回っております。
 
 #text(size: 11.5pt, weight: "bold")[（2）当四半期の財政状態の概況]
 
@@ -170,7 +187,7 @@
 
 #text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明]
 
-2026年の年間見通しにつきましては、期初に公表した内容から修正は行っておりません。累計剰余の通期予想に対する進捗率は54.4％であり、第4四半期に年末の一時支出（年払い保険料、ふるさと納税、帰省費用等）が集中することを織り込んだ期初計画どおりの進捗となっております。第4四半期の事業収入につきましては、継続契約を中心に同水準を見込んでおり、通期予想の達成を見込んでおります。
+2026年の年間見通しにつきましては、期初に公表した内容を上方修正しております。累計剰余の通期予想に対する進捗率は54.4％であり、第4四半期に年末の一時支出（年払い保険料、ふるさと納税、帰省費用等）が集中することを織り込んだ進捗となっております。第4四半期の事業収入につきましては、継続契約を中心に同水準を見込んでおり、通期予想の達成を見込んでおります。
 
 #v(4mm)
 #text(size: 12.5pt, weight: "bold")[2．四半期財務諸表及び主な注記]

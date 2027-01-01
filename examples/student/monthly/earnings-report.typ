@@ -1,13 +1,14 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = yaml("data.yaml")
+#import "/lib/returns.typ": *
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = yaml("data.yaml")
 
 #let y = period.year
 #let m = period.month
 #let pm = shift-month(y, m, -1)
 #let ym(year, month) = str(year) + "年 " + str(month) + "月"
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -23,6 +24,7 @@
 *世　帯　名*　#household.name（#household.kind）#h(18mm)*コード番号*　#household.code\
 *代　表　者*　（役職名）#household.representative-title　（氏名）#household.representative-name#h(8mm)*問合せ先責任者*　#household.contact　TEL #household.tel\
 *年次報告書提出予定日*　#period.annual-report-due#h(18mm)*積立実行日*　#household.saving-day\
+*特別配当支払開始予定日*　2026年12月28日（帰省）#h(8mm)*還元方針*　黒字化後に還元性向#pct(return-policy.payout-floor, digits: 0)以上\
 決算補足説明資料作成の有無　：　有\
 決算説明会開催の有無　　　：　有　（#(household.meeting)向け）
 #align(right, text(size: 9.5pt)[（単位：円）])
@@ -60,7 +62,12 @@
 #text(size: 9.5pt)[（参考）現金及び預金等　#ym(y, m)末　#yen(of-role(bs.current, "cash"))円　　#ym(pm.year, pm.month)末　#yen(of-role(bs.previous, "cash"))円]
 
 #v(2mm)
-#text(size: 11.5pt, weight: "bold")[2．積立の状況]
+#text(size: 11.5pt, weight: "bold")[2．自己還元の状況]
+#return-table(accounts, (cur, prev, ytd), (str(m) + "月", str(pm.month) + "月", str(y) + "年 累計"))
+#text(size: 9.5pt)[（注）年間の自己還元（予想）#yen(returns.plan)円（前年 #yen(returns.last-year-total)円、減配）。還元前剰余がマイナスのため、還元性向は算出しておりません。直近に公表されている還元方針からの修正の有無　：　無]
+
+#v(2mm)
+#text(weight: "bold")[（参考）積立の状況]
 #grid-table((30mm, 28mm, 28mm, 28mm, 28mm),
   ("", "月額", "当月実行額", "年累計", "年間（予想）"),
   (str(y) + "年", saving.this-year.monthly, saving.this-year.current, saving.this-year.ytd, saving.this-year.plan),
@@ -71,6 +78,7 @@
 #let fc-surplus = forecast.income - forecast.expense
 #let lfy-surplus = last-fiscal-year.income - last-fiscal-year.expense
 #v(2mm)
+#block(breakable: false)[
 #text(size: 11.5pt, weight: "bold")[3．#(y)年の年間見通し（#(y)年1月1日〜#(y)年12月31日）]
 #align(right, text(size: 9.5pt)[（％表示は、対前年増減率。年累計の進捗率：収入#pct(share(income(ytd), forecast.income))、剰余#pct(share(surplus(ytd), fc-surplus))）])
 #grid-table((16mm, 22mm, 12mm, 22mm, 12mm, 22mm, 12mm, 22mm, 14mm),
@@ -78,6 +86,7 @@
   ("通期", forecast.income, rate(growth(forecast.income, last-fiscal-year.income)), forecast.expense, rate(growth(forecast.expense, last-fiscal-year.expense)), fc-surplus, rate(growth(fc-surplus, lfy-surplus)), pct(share(fc-surplus, forecast.income)), ""),
 )
 #text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　無]
+]
 
 #v(2mm)
 #text(weight: "bold")[※　注記事項]
@@ -105,16 +114,16 @@
 
 #text(size: 12pt, weight: "bold")[添付資料の目次]
 
-1．経営成績等の概況 ……………………………………… 2\
-　（1）当月の経営成績の概況 ……………………………… 2\
+1．経営成績等の概況 ……………………………………… 3\
+　（1）当月の経営成績の概況 ……………………………… 3\
 　（2）当月の財政状態の概況 ……………………………… 3\
-　（3）年間見通しなどの将来予測情報に関する説明 ……… 3\
+　（3）年間見通しなどの将来予測情報に関する説明 ……… 4\
 2．月次財務諸表及び主な注記 ……………………………… 4\
 　（1）月次貸借対照表 ……………………………………… 4\
 　（2）月次損益計算書及び月次包括収支計算書 …………… 4\
 　（3）月次キャッシュ・フロー計算書 ……………………… 5\
-　（4）月次財務諸表に関する注記事項 ……………………… 6\
-　（セグメント情報等） ……………………………………… 6
+　（4）月次財務諸表に関する注記事項 ……………………… 5\
+　（セグメント情報等） ……………………………………… 5
 
 #v(6mm)
 #text(size: 12.5pt, weight: "bold")[1．経営成績等の概況]
@@ -123,11 +132,11 @@
 
 当月（#(y)年#(m)月）は、仕送りが前月と同額で、アルバイト収入は前月から増加しました。もっとも、収入は依然として生活費を下回り、不足額は貸与奨学金の借入れにより補填しております。学生として学業を優先するため就労時間には限りがあり、収支は構造的に赤字であります。
 
-この結果、当月の収入は#yen(income(cur))円、支出は#yen(expense(cur))円、剰余は#yen(surplus(cur))円、貯蓄率は#pct(savings-rate(cur))となりました。前年同月比では、収入は+6.7％、支出は+4.5％となり、剰余の赤字は前年同月（△12,000円）から縮小しました。予算比では、赤字は予算△8,000円に対し△10,000円となり、生活費が予算をやや上回ったことから計画を下回りました。
+この結果、当月の収入は#yen(income(cur))円、支出は#yen(expense(cur))円、剰余は#yen(surplus(cur))円、貯蓄率は#pct(savings-rate(cur))となりました。前年同月比では、収入は+6.7％、支出は+4.5％となり、剰余の赤字は前年同月（△12,000円）から縮小しました。予算比では、赤字は予算△8,000円に対し△10,000円となり、食費と光熱・通信費が予算を上回ったことから計画を下回りました。自己還元は予算どおりの#yen(returned(cur))円で、記念配当のあった前月から#yen(returned(prev) - returned(cur))円減少しました。
 
 収入源別の内訳は、#join-ja(leaves(accounts.income).map(n => short-label(n) + yen(amount(cur, n)) + "円"))であります。仕送りが最も安定した収入源であり、アルバイト収入は学業との両立のため月により変動します。いずれも生活費を賄うには十分でなく、不足を奨学金で補う構造が続いております。
 
-支出の内訳は、#join-ja(accounts.expense.map(n => n.label + yen(amount(cur, n)) + "円"))となりました。生活費のうち家賃56,000円が最大の固定費であり、食費・教材費・その他生活費が続きます。国民年金は学生納付特例により納付を猶予しており、公的負担は最小限にとどまっております。
+支出の内訳は、#join-ja(accounts.expense.map(n => n.label + yen(amount(cur, n)) + "円"))となりました。生活費のうち家賃56,000円が最大の固定費であり、食費・その他生活費が続きます。外食・こづかい・贈り物・旅行は自己還元として区分しております。還元前の剰余もマイナスであるため、当月の自己還元は実質的に貸与奨学金と手元資金を原資としております。国民年金は学生納付特例により納付を猶予しており、公的負担は最小限にとどまっております。
 
 #text(size: 11.5pt, weight: "bold")[（2）当月の財政状態の概況]
 
@@ -144,7 +153,7 @@
 
 #text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明]
 
-#(y)年の年間見通しにつきましては、期初に公表した内容から修正は行っておりません。通期でも収支は赤字となる見込みであり、不足は引き続き貸与奨学金で賄います。年累計剰余（赤字）の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
+#(y)年の年間見通しにつきましては、第3四半期決算で下方修正した内容から変更しておりません。通期でも収支は赤字となる見込みであり、不足は引き続き貸与奨学金で賄います。年累計剰余（赤字）の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
 
 #v(4mm)
 #text(size: 12.5pt, weight: "bold")[2．月次財務諸表及び主な注記]

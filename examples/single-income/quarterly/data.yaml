@@ -5,7 +5,14 @@ pl:
     bonus: 750000
     allowance: 180000
     dividend: 5400
-    living: 3194400
+    rent: 855000
+    food: 564000
+    utilities: 249000
+    education: 531000
+    other-living: 508400
+    return-ordinary: 270000
+    return-memorial: 37000
+    return-special: 180000
     insurance: 180000
     tax: 1088000
   ytd-last-year:
@@ -13,7 +20,14 @@ pl:
     bonus: 720000
     allowance: 180000
     dividend: 4800
-    living: 3065000
+    rent: 855000
+    food: 537000
+    utilities: 232000
+    education: 468000
+    other-living: 511000
+    return-ordinary: 258000
+    return-memorial: 34000
+    return-special: 170000
     insurance: 175500
     tax: 1059500
   quarter:
@@ -21,7 +35,8 @@ pl:
     bonus: 0
     allowance: 60000
     dividend: 1800
-    living: 932800
+    living: 707800
+    family-return: 225000
     insurance: 60000
     tax: 285000
   quarter-last-year:
@@ -29,7 +44,8 @@ pl:
     bonus: 0
     allowance: 60000
     dividend: 1500
-    living: 905000
+    living: 690000
+    family-return: 215000
     insurance: 58500
     tax: 276500
   plan-ytd: {income: 4700000, expense: 4470000}
@@ -72,6 +88,25 @@ cf:
     securities-purchase: -150000
     loan-repayment: -135000
     opening: 1900000
+returns:
+  plan: 665000
+  quarters:
+    this-year:
+      return-ordinary: [90000, 90000, 90000]
+      return-memorial: [12000, 10000, 15000]
+      return-special: [0, 60000, 120000]
+    last-year:
+      return-ordinary: [86000, 85000, 87000, 85000]
+      return-memorial: [11000, 10000, 13000, 20000]
+      return-special: [0, 55000, 115000, 65000]
+long-term:
+  years: [2024, 2025, 2026, 2027, 2028]
+  surplus: [420000, 440000, 500000, 600000, 720000]
+  initial-surplus: [400000, 450000, 580000, 600000, 720000]
+  return-by:
+    return-ordinary: [330000, 343000, 357000, 366000, 378000]
+    return-memorial: [50000, 54000, 58000, 60000, 62000]
+    return-special: [220000, 235000, 250000, 260000, 270000]
 saving:
   two-years-ago: {monthly: 12000, annual: 144000, balance: 600000}
   last-year: {monthly: 15000, quarters: [45000, 45000, 45000, 45000]}
@@ -81,6 +116,27 @@ forecast:
   income: 6790000
   expense: 6290000
   remaining: {salary: 1260000, bonus: 750000, allowance: 60000, dividend: 2300, expense: 1827600}
+previous-forecast: {income: 6770000, expense: 6190000, announced: "2026年2月○日"}
+assumptions:
+  - {label: "給与・賞与", value: "現行の水準を継続"}
+  - {label: "食料・エネルギー価格", value: "前年比+5％"}
+  - {label: "教育費", value: "改定後の月謝と冬期講習"}
+  - {label: "投資の期末評価", value: "9月末から横ばい"}
+sensitivity:
+  - {label: "食費が上がる", account: "food", rate: 0.05}
+  - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+  - {label: "教育費が増える", account: "education", rate: 0.1}
+  - {label: "給与収入が減る", account: "salary", rate: -0.1}
+  - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+acquisition:
+  name: "冷蔵庫と洗濯機の買い替え"
+  cost: 330000
+  scheduled: "2027年6月（予定）"
+  useful-years: 10
+  running-change: -12000
+  funding:
+    - {label: "2027年6月の賞与", amount: 230000}
+    - {label: "手元資金", amount: 100000, from-cash: true}
 last-fiscal-year: {income: 6560000, expense: 6120000}
 basics:
   members: {current: 4, fiscal-year-start: 4}

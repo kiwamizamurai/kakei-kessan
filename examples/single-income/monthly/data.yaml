@@ -6,10 +6,11 @@ pl:
     allowance: 20000
     dividend: 1000
     rent: 95000
-    food: 75000
+    food: 62000
     utilities: 28000
     education: 45000
-    other-living: 60000
+    other-living: 43000
+    return-ordinary: 30000
     insurance: 20000
     tax: 95000
   previous:
@@ -18,19 +19,22 @@ pl:
     allowance: 20000
     dividend: 500
     rent: 95000
-    food: 76000
+    food: 63000
     utilities: 26000
     education: 45000
-    other-living: 63000
+    other-living: 45000
+    return-ordinary: 25000
+    return-memorial: 6000
     insurance: 20000
     tax: 95000
   budget:
     income: 440000
     rent: 95000
-    food: 72000
+    food: 60000
     utilities: 27000
     education: 45000
-    other-living: 60000
+    other-living: 43000
+    family-return: 29000
     insurance: 20000
     tax: 95000
   next-budget: {income: 1170000, expense: 1000000}
@@ -40,7 +44,10 @@ pl:
     bonus: 750000
     allowance: 220000
     dividend: 6900
-    living: 3802400
+    living: 3254400
+    return-ordinary: 325000
+    return-memorial: 43000
+    return-special: 180000
     insurance: 220000
     tax: 1278000
   ytd-last-year:
@@ -48,7 +55,10 @@ pl:
     bonus: 720000
     allowance: 200000
     dividend: 5500
-    living: 3700000
+    living: 3178000
+    return-ordinary: 312000
+    return-memorial: 40000
+    return-special: 170000
     insurance: 215000
     tax: 1240000
 other-comprehensive:
@@ -88,6 +98,7 @@ cf:
 saving:
   this-year: {monthly: 20000, current: 20000, ytd: 220000, plan: 240000}
   last-year: {monthly: 15000, current: 15000, ytd: 165000, plan: 180000}
+returns: {plan: 665000, last-year-total: 632000}
 forecast: {income: 6790000, expense: 6290000}
 last-fiscal-year: {income: 6560000, expense: 6120000}
 basics:
@@ -104,8 +115,43 @@ history:
   income: [1140500, 440500, 440500, 440800, 440500, 440500, 1190800, 440500, 440500, 440800, 440500, 441000]
   surplus: [250000, 15000, 16000, 18000, 14000, 16000, 130000, 13000, 12000, 19000, 20500, 23000]
   net-assets: [1593500, 1610500, 1628500, 1648500, 1663500, 1681500, 1814500, 1828500, 1841500, 1862500, 1885000, 1910000]
+  return-by:
+    return-ordinary: [31000, 32000, 28000, 30000, 29000, 32000, 29000, 30000, 32000, 28000, 25000, 30000]
+    return-memorial: [14000, 0, 0, 12000, 0, 10000, 0, 0, 15000, 0, 6000, 0]
+    return-special: [65000, 0, 0, 0, 0, 60000, 0, 0, 120000, 0, 0, 0]
+  expense-by:
+    living: [460500, 278500, 281500, 265800, 282500, 207500, 683800, 282500, 146500, 278800, 274000, 273000]
+    family-return: [110000, 32000, 28000, 42000, 29000, 102000, 29000, 30000, 167000, 28000, 31000, 30000]
+    insurance: [20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000]
+    tax: [300000, 95000, 95000, 95000, 95000, 95000, 328000, 95000, 95000, 95000, 95000, 95000]
+  last-year:
+    income: [1110500, 430500, 430500, 430500, 430500, 430500, 1150800, 430500, 430500, 430500, 410700, 430000]
+    expense-by:
+      living: [470000, 268000, 270000, 262000, 272000, 196000, 645000, 272000, 150000, 268000, 299250, 275750]
+      family-return: [105000, 41000, 28000, 28000, 28000, 96000, 26000, 29000, 160000, 26000, 34000, 26000]
+      insurance: [19500, 19500, 19500, 19500, 19500, 19500, 19500, 19500, 19500, 19500, 19500, 20000]
+      tax: [270000, 90000, 90000, 90000, 90000, 90000, 333000, 92000, 92000, 92500, 90250, 90250]
   income-by:
     salary: [420000, 420000, 420000, 420000, 420000, 420000, 420000, 420000, 420000, 420000, 420000, 420000]
     bonus: [700000, 0, 0, 0, 0, 0, 750000, 0, 0, 0, 0, 0]
     allowance: [20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000]
     dividend: [500, 500, 500, 800, 500, 500, 800, 500, 500, 800, 500, 1000]
+counts:
+  - label: "外食・こづかい"
+    unit: "回"
+    amount: [31000, 32000, 28000, 30000, 29000, 32000, 29000, 30000, 32000, 28000, 25000, 30000]
+    amount-last-year: [32000, 30000, 28000, 28000, 28000, 31000, 26000, 29000, 32000, 26000, 28000, 26000]
+    count: [7, 7, 6, 7, 6, 7, 6, 6, 7, 6, 5, 6]
+    count-last-year: [8, 7, 7, 7, 7, 7, 6, 7, 8, 6, 7, 6]
+fixed-costs:
+  - {name: "携帯電話（2回線）", year-start: 9800, current: 5600}
+  - {name: "光回線", year-start: 5500, current: 5500}
+  - {name: "電気の基本料金", year-start: 1800, current: 1950}
+  - {name: "月極駐車場", year-start: 8000, current: 8000}
+  - {name: "生命・医療・就業不能保険", year-start: 20000, current: 20000}
+  - {name: "学習塾の月謝", year-start: 22000, current: 25000}
+  - {name: "水泳教室", year-start: 8000, current: 8000}
+  - {name: "通信教育（英語）", year-start: 0, current: 3500}
+  - {name: "動画配信", year-start: 1490, current: 1890}
+  - {name: "音楽配信（家族プラン）", year-start: 1680, current: 1680}
+  - {name: "雑誌の定期購読", year-start: 980, current: 0}

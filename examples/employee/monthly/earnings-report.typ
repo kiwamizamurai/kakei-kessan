@@ -1,13 +1,14 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = yaml("data.yaml")
+#import "/lib/returns.typ": *
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = yaml("data.yaml")
 
 #let y = period.year
 #let m = period.month
 #let pm = shift-month(y, m, -1)
 #let ym(year, month) = str(year) + "年 " + str(month) + "月"
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -23,6 +24,7 @@
 *世　帯　名*　#household.name（#household.kind）#h(18mm)*コード番号*　#household.code\
 *代　表　者*　（役職名）#household.representative-title　（氏名）#household.representative-name#h(8mm)*問合せ先責任者*　#household.contact　TEL #household.tel\
 *年次報告書提出予定日*　#period.annual-report-due#h(18mm)*積立実行日*　#household.saving-day\
+*特別配当支払開始予定日*　2026年12月28日（帰省）#h(8mm)*還元方針*　還元性向#pct(return-policy.payout-floor, digits: 0)以上\
 決算補足説明資料作成の有無　：　有\
 決算説明会開催の有無　　　：　有　（#(household.meeting)向け）
 #align(right, text(size: 9.5pt)[（単位：円）])
@@ -60,7 +62,12 @@
 #text(size: 9.5pt)[（参考）現金及び預金等　#ym(y, m)末　#yen(of-role(bs.current, "cash"))円　　#ym(pm.year, pm.month)末　#yen(of-role(bs.previous, "cash"))円]
 
 #v(2mm)
-#text(size: 11.5pt, weight: "bold")[2．積立の状況]
+#text(size: 11.5pt, weight: "bold")[2．家族還元の状況]
+#return-table(accounts, (cur, prev, ytd), (str(m) + "月", str(pm.month) + "月", str(y) + "年 累計"))
+#text(size: 9.5pt)[（注）年間の家族還元（予想）#yen(returns.plan)円（前年 #yen(returns.last-year-total)円）。直近に公表されている還元方針からの修正の有無　：　無]
+
+#v(2mm)
+#text(weight: "bold")[（参考）内部留保（積立）の状況]
 #grid-table((30mm, 28mm, 28mm, 28mm, 28mm),
   ("", "月額", "当月実行額", "年累計", "年間（予想）"),
   (str(y) + "年", saving.this-year.monthly, saving.this-year.current, saving.this-year.ytd, saving.this-year.plan),
@@ -71,6 +78,7 @@
 #let fc-surplus = forecast.income - forecast.expense
 #let lfy-surplus = last-fiscal-year.income - last-fiscal-year.expense
 #v(2mm)
+#block(breakable: false)[
 #text(size: 11.5pt, weight: "bold")[3．#(y)年の年間見通し（#(y)年1月1日〜#(y)年12月31日）]
 #align(right, text(size: 9.5pt)[（％表示は、対前年増減率。年累計の進捗率：収入#pct(share(income(ytd), forecast.income))、剰余#pct(share(surplus(ytd), fc-surplus))）])
 #grid-table((16mm, 22mm, 12mm, 22mm, 12mm, 22mm, 12mm, 22mm, 14mm),
@@ -78,6 +86,7 @@
   ("通期", forecast.income, rate(growth(forecast.income, last-fiscal-year.income)), forecast.expense, rate(growth(forecast.expense, last-fiscal-year.expense)), fc-surplus, rate(growth(fc-surplus, lfy-surplus)), pct(share(fc-surplus, forecast.income)), ""),
 )
 #text(size: 9.5pt)[（注）直近に公表されている年間見通しからの修正の有無　：　無]
+]
 
 #v(2mm)
 #text(weight: "bold")[※　注記事項]
@@ -105,15 +114,15 @@
 
 #text(size: 12pt, weight: "bold")[添付資料の目次]
 
-1．経営成績等の概況 ……………………………………… 2\
-　（1）当月の経営成績の概況 ……………………………… 2\
+1．経営成績等の概況 ……………………………………… 3\
+　（1）当月の経営成績の概況 ……………………………… 3\
 　（2）当月の財政状態の概況 ……………………………… 3\
-　（3）年間見通しなどの将来予測情報に関する説明 ……… 3\
+　（3）年間見通しなどの将来予測情報に関する説明 ……… 4\
 2．月次財務諸表及び主な注記 ……………………………… 4\
 　（1）月次貸借対照表 ……………………………………… 4\
 　（2）月次損益計算書及び月次包括収支計算書 …………… 4\
 　（3）月次キャッシュ・フロー計算書 ……………………… 5\
-　（4）月次財務諸表に関する注記事項 ……………………… 6\
+　（4）月次財務諸表に関する注記事項 ……………………… 5\
 　（セグメント情報等） ……………………………………… 6
 
 #v(6mm)
@@ -121,13 +130,13 @@
 
 #text(size: 11.5pt, weight: "bold")[（1）当月の経営成績の概況]
 
-当月（#(y)年#(m)月）は、世帯主・配偶者の給与がともに前月と同水準で推移する一方、副業収入が前月から10,000円増加しました。賞与の支給月は6月・12月であり、当月の賞与はありません。食料品を中心とする物価の上昇が続いておりますが、食費及びその他生活費の見直しにより、生活費は前月から減少しました。
+当月（#(y)年#(m)月）は、世帯主・配偶者の給与がともに前月と同水準で推移する一方、副業収入が前月から10,000円増加しました。賞与の支給月は6月・12月であり、当月の賞与はありません。食料品を中心とする物価の上昇が続いておりますが、食費及びその他生活費の見直しにより、生活費は前月から減少しました。家族還元は、子の七五三のお祝いを記念配当として実施する一方、外食を控えて普通配当を抑えたため、前月と同額となりました。
 
 この結果、当月の収入は#yen(income(cur))円、支出は#yen(expense(cur))円、剰余は#yen(surplus(cur))円、貯蓄率は#pct(savings-rate(cur))となりました。前年同月比では、収入は+6.9％、支出は+1.6％となり、剰余は+21.9％の増加であります。予算比では、剰余は予算180,000円に対し108.3％となり、計画を上回りました。収入は副業収入の増加、支出は食費（前月比5,000円減）及びその他生活費（同6,000円減）の減少が主な要因であります。
 
 収入源別の内訳は、#join-ja(leaves(accounts.income).map(n => short-label(n) + yen(amount(cur, n)) + "円"))であります。給与収入（世帯主・配偶者の合計620,000円）が収入の95.1％を占め、安定した収入基盤となっております。副業収入及び配当・利子等は補助的な位置付けであります。
 
-支出の内訳は、#join-ja(accounts.expense.map(n => n.label + yen(amount(cur, n)) + "円"))となりました。生活費のうち保育・教育費40,000円と住宅ローン・管理費45,000円は固定的な支出であり、子育て世帯として今後も一定の水準が見込まれます。税金・社会保険料は給与天引き分を含み、月160,000円で推移しております。
+支出の内訳は、#join-ja(accounts.expense.map(n => n.label + yen(amount(cur, n)) + "円"))となりました。生活費のうち保育・教育費40,000円と住宅ローン・管理費45,000円は固定的な支出であり、子育て世帯として今後も一定の水準が見込まれます。家族還元#yen(returned(cur))円は、外食・こづかいの普通配当と記念配当であります。税金・社会保険料は給与天引き分を含み、月160,000円で推移しております。
 
 #text(size: 11.5pt, weight: "bold")[（2）当月の財政状態の概況]
 
@@ -144,7 +153,7 @@
 
 #text(size: 11.5pt, weight: "bold")[（3）年間見通しなどの将来予測情報に関する説明]
 
-#(y)年の年間見通しにつきましては、期初に公表した内容から修正は行っておりません。12月の賞与の計上を見込んでおり、年累計剰余の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
+#(y)年の年間見通しにつきましては、第3四半期決算で修正した内容から変更しておりません。12月の賞与の計上を見込んでおり、年累計剰余の通期予想に対する進捗率は#pct(share(surplus(ytd), fc-surplus))であります。通期の収入は#yen(forecast.income)円、剰余は#yen(fc-surplus)円を見込んでおります。
 
 #v(4mm)
 #text(size: 12.5pt, weight: "bold")[2．月次財務諸表及び主な注記]
@@ -185,6 +194,7 @@
 )
 
 #v(3mm)
+#block(breakable: false)[
 #text(weight: "bold")[② 年累計（1月〜#(m)月）　（単位：円）]
 #let ytd-cols = (ytd-ly, ytd)
 #statement(
@@ -195,6 +205,7 @@
   subtotal-row("　支出合計", ..ytd-cols.map(expense)),
   total-row("剰余", ..ytd-cols.map(surplus)),
 )
+]
 
 #v(3mm)
 #text(size: 11pt, weight: "bold")[月次包括収支計算書]
@@ -241,6 +252,7 @@
 該当事項はありません。
 
 #v(3mm)
+#block(breakable: false)[
 #text(size: 11.5pt, weight: "bold")[（セグメント情報等）]
 
 #text(weight: "bold")[【セグメント情報】]
@@ -250,3 +262,4 @@
 #text(size: 10pt)[当月（#(y)年#(m)月）　報告セグメントごとの収入及び剰余の金額に関する情報　（単位：円）]
 #segment-table(accounts, cur, seg)
 #text(size: 9pt)[（注）調整額#yen(seg.adjust)円は、セグメントに配分していない共通費（#join-ja(seg.common.map(n => n.label + yen(amount(cur, n)) + "円"))）であります。セグメント剰余の合計#yen(seg.profit-total)円に調整額を加えた額が、月次損益計算書の剰余#yen(surplus(cur))円と一致しております。#if seg.allocated.len() > 0 [直接費は#join-ja(seg.allocated.map(n => n.label))を案件の稼働時間に基づき配分したものであります。]前月（#(pm.month)月）のセグメント剰余は、#seg-prev.segments.zip(seg-prev.profit).map(((s, p)) => short-label(s) + yen(p) + "円").join("、")、計#yen(seg-prev.profit-total)円であり、共通費#yen(seg-prev.adjust)円を調整した剰余は#yen(surplus(prev))円であります。]
+]

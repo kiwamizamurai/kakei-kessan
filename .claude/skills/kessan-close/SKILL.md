@@ -36,7 +36,7 @@ description: 月次・四半期・年度の決算を締めて、periods/<期間I
 
 1. `period` の年月と公表日。
 2. `previous` を前回の `current` で置き換え、`current` に今回の金額を入れる。
-3. 年累計（`ytd`）と、グラフ用の `history`（窓を 1 つ進める）を更新する。
+3. 年累計（`ytd`）と、グラフ用の `history`（窓を 1 つ進める）を更新する。profile に `family-return` の役割があれば、`returns` `long-term` `history.return-by` も更新する。月次は `history.expense-by` `history.last-year` `counts` `fixed-costs`、四半期は `assumptions` `sensitivity` も更新する。剰余の見通しが前回発表から 10％以上動くときは `previous-forecast` に前回の値を残し、固定資産の取得を決めたときは `acquisition` を書く。該当しない期は、`forecast-revision.typ` `acquisition-notice.typ` を期間フォルダから消す。
 4. [`.claude/rules/figure-consistency.md`](../../rules/figure-consistency.md) の関係（資産＝負債＋純資産、期首の現金＋CF＝期末の現金など）を `python3` で確かめ、結果を表で見せる。
 
 ## 4. 文章を書く
@@ -45,7 +45,7 @@ description: 月次・四半期・年度の決算を締めて、periods/<期間I
 
 1. 前の期間と比べて大きく動いた科目（増減率が大きいもの、予算との差が大きいもの）を `python3` で洗い出す。
 2. 動いた理由は data からは分からない。推測で書かず、AskUserQuestion で利用者に聞く。1 回に最大 4 問、選択肢には考えられる理由を並べる（例：「食費 +12％ の主な理由は？」→「外食が増えた」「まとめ買い」「値上げ」）。
-3. 聞いた理由と data の数値で文章を書く。文章中の数値は data と食い違わないようにする。
+3. 聞いた理由と data の数値で文章を書く。文章中の数値は data と食い違わないようにする。「前回の宿題への回答」は、直前の期間の書類で掲げた課題と施策を読み、今回の結果と判定を書く。
 4. 書いた文章の要点を見せ、AskUserQuestion で「このままでよい」「直したい」を選んでもらう。
 
 - 表記は [`.claude/rules/number-format.md`](../../rules/number-format.md) に従う。コードにコメントを書かない。

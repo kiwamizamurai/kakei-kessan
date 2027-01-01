@@ -8,10 +8,13 @@ pl:
     side-job: 270000
     dividend: 32500
     housing: 540000
-    food: 1020000
+    food: 816000
     utilities: 384000
     childcare: 480000
-    other-living: 840000
+    other-living: 444000
+    return-ordinary: 385000
+    return-memorial: 60000
+    return-special: 155000
     insurance: 300000
     tax: 2401000
   previous:
@@ -20,7 +23,10 @@ pl:
     bonus: 1700000
     side-job: 220000
     dividend: 20000
-    living: 3150000
+    living: 2580000
+    return-ordinary: 370000
+    return-memorial: 55000
+    return-special: 145000
     insurance: 288000
     tax: 2262000
 other-comprehensive:
@@ -74,7 +80,11 @@ history:
     investing: [-1100000, -1240000, -1476000]
     financing: [-1020000, -1020000, -1020000]
   cash-end: [507500, 1757500, 2992000]
-  living-cost: [3100000, 3150000, 3264000]
+  living-cost: [2560000, 2580000, 2664000]
+  return-by:
+    return-ordinary: [360000, 370000, 385000]
+    return-memorial: [50000, 55000, 60000]
+    return-special: [130000, 145000, 155000]
   saving: [1000000, 1240000, 1476000]
   members: [4, 4, 4]
 segment:

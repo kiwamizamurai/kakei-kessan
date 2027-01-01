@@ -52,6 +52,33 @@ accounts:
 | `living-cost` | 生活費 |
 | `stable-income` | 安定収入 |
 
+### 家族還元（任意）
+
+外食・贈り物・旅行を「株主還元」として扱う場合は、支出に `role: "family-return"` の区分を作り、内訳を子にします。この役割がなければ、書類に家族還元の節は出ません。
+
+```yaml
+return-policy:
+  payout-floor: 0.3
+  liquidity-floor: 6
+accounts:
+  expense:
+    - key: "family-return"
+      label: "家族還元"
+      role: "family-return"
+      children:
+        - key: "return-ordinary"
+          label: "普通配当（外食・こづかい）"
+          short: "普通配当"
+        - key: "return-memorial"
+          label: "記念配当（プレゼント）"
+          short: "記念配当"
+        - key: "return-special"
+          label: "特別配当（旅行・帰省）"
+          short: "特別配当"
+```
+
+`return-policy` は、還元性向の下限（`payout-floor`、0.3 は 30％）と、特別配当を実施する流動性の下限（`liquidity-floor`、生活費の月数）です。単身なら呼び名を「自己還元」にするなど、`label` は自由に変えられます。生活費とは別の区分にするので、流動性の分母に旅行代は入りません。
+
 車両・住宅は見積時価で `assets` に載せ、時価の変動は `oci` のある純資産の科目で受けます。家電・家具などは買ったときに支出にします。
 
 ## sources
