@@ -5,7 +5,7 @@ sidebar:
   label: 概要
 ---
 
-家計を、決算短信・決算説明資料・有価証券報告書の様式で締めるための Typst テンプレート集です。自分用にコピーして、毎月・四半期・年度ごとに自宅で使います。
+家計を、決算短信・決算説明資料・有価証券報告書や、月次情報などのお知らせの様式で締めるための Typst テンプレート集です。自分用にコピーして、毎月・四半期・年度ごとに自宅で使います。
 
 ## しくみ
 
@@ -24,6 +24,12 @@ sidebar:
 | [決算短信](documents/earnings-report/) | 毎月・四半期 |
 | [決算説明資料](documents/presentation/) | 毎月・四半期 |
 | [有価証券報告書](documents/securities-report/) | 年度 |
+| [月次情報](documents/monthly-report/) | 毎月 |
+| [業績予想の修正](documents/forecast-revision/) | 見通しを変えた四半期 |
+| [質疑応答要旨](documents/qa-summary/) | 四半期 |
+| [固定資産の取得](documents/acquisition-notice/) | 取得を決めたとき |
+
+支出に `family-return` の区分を作ると、旅行やプレゼントを「家族還元」として、配当にあたる形で書類に載せられます。
 
 ## 見本
 
