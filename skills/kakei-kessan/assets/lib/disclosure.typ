@@ -118,13 +118,42 @@
   x.at("note", default: ""),
 ))
 
+#let ebitda(history, i) = {
+  let tax = history.tax.at(i)
+  if tax == none { return none }
+  let interest = history.interest.at(i)
+  history.surplus.at(i) + tax + if interest == none { 0 } else { interest }
+}
+
 #let extra-indicator-rows(history) = {
   let n = history.years.len()
-  (
-    ("1人当たり純資産", ..range(n).map(i => calc.round(history.net-assets.at(i) / history.members.at(i)))),
-    ("純資産成長率（％）", ..range(n).map(i => if i == 0 or history.net-assets.at(i - 1) <= 0 { NA } else { rate(history.surplus.at(i) / history.net-assets.at(i - 1)) })),
+  let row(label, f) = (label, ..range(n).map(i => { let v = f(i); if v == none { NA } else { v } }))
+  let ratio(top, bottom, digits: 1) = if top == none or bottom == none or bottom <= 0 { none } else { num(top / bottom, digits: digits) }
+  let percent(top, bottom) = if top == none or bottom == none or bottom <= 0 { none } else { rate(top / bottom) }
+  let flows = history.cash-flow.values()
+  let net-debt(i) = if history.debt.at(i) == none { none } else { history.debt.at(i) - history.cash-end.at(i) }
+  let rows = (
+    row("1 人当たり純資産", i => calc.round(history.net-assets.at(i) / history.members.at(i))),
+    row("純資産成長率（％）", i => if i == 0 { none } else { percent(history.surplus.at(i), history.net-assets.at(i - 1)) }),
+    row("総資産剰余率 ROA（％）", i => percent(history.surplus.at(i), history.total-assets.at(i))),
   )
+  if history.tax.any(v => v != none) {
+    rows.push(row("EBITDA（税引・利払前剰余）", i => ebitda(history, i)))
+    rows.push(row("EBITDA マージン（％）", i => percent(ebitda(history, i), history.income.at(i))))
+  }
+  if flows.len() > 1 { rows.push(row("フリー・キャッシュ・フロー", i => flows.at(0).at(i) + flows.at(1).at(i))) }
+  if history.debt.any(v => v != none) {
+    rows.push(row("有利子負債", i => history.debt.at(i)))
+    rows.push(row("ネット有利子負債", net-debt))
+    rows.push(row("D/E レシオ（倍）", i => ratio(history.debt.at(i), history.net-assets.at(i), digits: 2)))
+    if history.tax.any(v => v != none) {
+      rows.push(row("ネット有利子負債／EBITDA（倍）", i => if net-debt(i) == none or net-debt(i) <= 0 { none } else { ratio(net-debt(i), ebitda(history, i)) }))
+    }
+  }
+  rows
 }
+
+#let indicator-note(history) = [※#if history.tax.any(v => v != none) [EBITDA は剰余に税金・社会保険料と支払利息を足し戻した額であります。減価償却費を計上しないため EBIT と同額であります。]フリー・キャッシュ・フローは生活活動と投資活動のキャッシュ・フローの合計であります。#if history.debt.any(v => v != none) [ネット有利子負債は借入金から現金及び預金等を差し引いた額で、ゼロ以下の期と、分母がゼロ以下の期の倍率は「―」であります。]]
 
 #let fixed-cost-kind(item) = {
   if item.year-start == 0 and item.current > 0 { "新規" } else if item.current == 0 and item.year-start > 0 { "解約" } else if item.current > item.year-start { "値上げ" } else if item.current < item.year-start { "値下げ" } else { "据置" }

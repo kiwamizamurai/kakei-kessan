@@ -64,6 +64,7 @@ accounts:
       label: "保険料"
     - key: "tax"
       label: "税金・社会保険料"
+      role: "tax"
   assets:
     - key: "current"
       label: "流動資産"
@@ -86,6 +87,7 @@ accounts:
       label: "カード未払金"
     - key: "mortgage"
       label: "住宅ローン"
+      role: "borrowing"
   equity:
     - key: "capital"
       label: "家計元本"

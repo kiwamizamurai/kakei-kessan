@@ -19,7 +19,7 @@ bash <skill>/scripts/init.sh ~/kakei <世帯型>
 
 `periods/profile.yaml` は見本の複製。科目の一覧を見せて「足りないもの・要らないものはありますか」とだけ聞き、言われた分を直す。`sources`（明細の取得元）は見本の架空のものなので、利用者が使う口座とカードに置き換えるか、分からなければ消す。世帯名などは伏せ字のままでよい。
 
-科目の決まり：`key` は英小文字とハイフンで重複させない。`role`（`cash` `investments` `retained-earnings` `valuation` `living-cost` `stable-income`）が付いた科目は消さない。使わなくても金額が 0 なら書類に出ない。`family-return`（家族還元）は任意。
+科目の決まり：`key` は英小文字とハイフンで重複させない。`role`（`cash` `investments` `retained-earnings` `valuation` `living-cost` `stable-income`）が付いた科目は消さない。使わなくても金額が 0 なら書類に出ない。`family-return`（家族還元）は任意。指標用の `tax`（税金・社会保険料）、`interest`（支払利息）、`borrowing`（借入金。複数可）も任意で、付けると EBITDA と有利子負債の指標が有価証券報告書に出る。
 
 ## [3/4] 最初の月の金額
 
