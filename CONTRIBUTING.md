@@ -11,7 +11,7 @@ mise run build                   # disclosures/ に見本をビルド
 cd docs && npm install && npm run dev   # サイト
 ```
 
-フォントの入れ方は README の「環境を用意する」を見てください。
+フォント（Noto Sans/Serif CJK JP）は、macOS なら `brew install --cask font-noto-sans-cjk-jp font-noto-serif-cjk-jp`、Linux なら `fonts-noto-cjk` で入ります。
 
 ## Pull Request の前に
 
@@ -19,7 +19,7 @@ cd docs && npm install && npm run dev   # サイト
 - 共通部品やひな形を変えた場合は、変更前後の PDF を見比べ、意図しない差分がないことを確かめてください。`mise run preview` の PNG を PR に貼ってもらえると助かります。
 - 科目に依存する変更は、会社員の例（`mise run build`）でも崩れないことを確かめてください。
 - 設計の方針は [`.claude/rules/architecture.md`](.claude/rules/architecture.md) にあります。書類に科目名や科目キーを直書きせず、科目の木か役割（`role`）で参照してください。
-- 表記（`△`、全角 `％`、`―` など）は [`number-format` の表](skills/kakei-kessan/references/writing.md) に合わせてください。
+- 表記（`△`、全角 `％`、`―` など）は [表記の表](skills/kakei-kessan/references/writing.md) に合わせてください。
 - コードにはコメントを書かないでください。説明が必要なら README、サイト、`.claude/rules/` に書きます。
 - 外部の Typst パッケージは使わない方針です。
 
@@ -30,8 +30,13 @@ cd docs && npm install && npm run dev   # サイト
 
 ## スキルを直す場合
 
-指示を変えたら `evals/` の依頼文で、迷わず進めるかを確かめてください。
+指示やスクリプトの決まりと、試す依頼文は [`.claude/rules/skill.md`](.claude/rules/skill.md) にあります。
 
 ## リリース
 
-`skills/kakei-kessan/SKILL.md` の `metadata.version` を上げて main に取り込み、`gh skill publish --tag v<版>` を実行します。
+`skills/kakei-kessan/SKILL.md` の `metadata.version` を上げて main に取り込んだら、Cowork 用の ZIP を添付して Release を作ります。ZIP がないと、サイトのダウンロードリンクが切れます。
+
+```sh
+(cd skills && zip -qr /tmp/kakei-kessan.zip kakei-kessan -x '*.DS_Store')
+gh release create v<版> /tmp/kakei-kessan.zip --target main --generate-notes
+```
