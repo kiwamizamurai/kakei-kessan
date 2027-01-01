@@ -6,16 +6,22 @@ pl:
     bonus: 940000
     dividend: 13000
     rent: 864000
-    food: 528000
+    food: 372000
     utilities: 252000
-    other-living: 636000
+    other-living: 312000
+    return-ordinary: 372000
+    return-memorial: 28000
+    return-special: 80000
     insurance: 96000
     tax: 920000
   previous:
     salary: 3480000
     bonus: 860000
     dividend: 10000
-    living: 2180000
+    living: 1724000
+    return-ordinary: 354000
+    return-memorial: 26000
+    return-special: 76000
     insurance: 92000
     tax: 828000
 other-comprehensive:
@@ -61,7 +67,11 @@ history:
     investing: [-300000, -383000, -360000]
     financing: [-200000, -180000, -180000]
   cash-end: [600000, 1292000, 2019000]
-  living-cost: [2100000, 2180000, 2280000]
+  living-cost: [1670000, 1724000, 1800000]
+  return-by:
+    return-ordinary: [330000, 354000, 372000]
+    return-memorial: [20000, 26000, 28000]
+    return-special: [80000, 76000, 80000]
   saving: [300000, 383000, 360000]
   members: [1, 1, 1]
 segment:
@@ -112,6 +122,11 @@ equipment:
     form: "所有"
     note: "入居時に購入。取得時に費用処理"
 equipment-plans:
+  - name: "自動二輪車の取得"
+    timing: "2027年7月"
+    budget: 600000
+    funding: "自己資金"
+    note: "手元資金及び夏季賞与を充当"
   - name: "ノートパソコンの更新"
     timing: "2028年中"
     budget: 200000

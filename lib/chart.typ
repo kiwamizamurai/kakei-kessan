@@ -105,7 +105,7 @@
   })
 }
 
-#let bridge-chart(w, h, items, div: 10000, digits: 1, y-label: "万円") = {
+#let bridge-chart(w, h, items, div: 10000, digits: 1, y-label: "万円", cat-size: TICK-SIZE, invert: false) = {
   let segs = ()
   let cum = 0
   let levels = (0,)
@@ -121,9 +121,9 @@
     levels.push(cum)
   }
   let ax = _axis(calc.min(..levels), calc.max(..levels), pad: 0.18)
-  _frame(w, h, segs.map(s => s.at(0)), ax, y-label: y-label, p => {
+  _frame(w, h, segs.map(s => s.at(0)), ax, y-label: y-label, cat-size: cat-size, mb: 14mm, p => {
     for (i, (label, a, b, kind, v)) in segs.enumerate() {
-      let fill = if kind == "start" { CHART-BASE } else if kind == "end" { INK } else if v >= 0 { ACCENT } else { NEGATIVE }
+      let fill = if kind == "start" { CHART-BASE } else if kind == "end" { INK } else if v == 0 or (v > 0) != invert { ACCENT } else { NEGATIVE }
       _vbar((p.x)(i), p.slot * 0.55, (p.y)(a), (p.y)(b), fill)
       _label((p.x)(i), (p.y)(calc.max(a, b)),
         text(size: 11pt, weight: "bold", fill: INK, num(v, digits: digits, sign: kind == "delta")))
@@ -134,7 +134,7 @@
 #let column-chart(
   w, h, cats, series,
   stacked: false, totals: false, labels: false,
-  div: 10000, digits: 0, y-label: none, legend: "top", cat-size: TICK-SIZE,
+  div: 10000, digits: 0, y-label: none, legend: "top", cat-size: TICK-SIZE, faded: (),
 ) = {
   let vals = series.map(s => s.values.map(v => v / div))
   let n = cats.len()
@@ -162,16 +162,17 @@
   box(width: w, height: h, {
     place(_frame(w, h, cats, ax, y-label: y-label, mt: mt, cat-size: cat-size, p => {
       for i in range(n) {
+        let tint(c) = if i in faded { c.lighten(55%) } else { c }
         if stacked {
           let pos = 0
           let neg = 0
           for j in range(k) {
             let v = vals.at(j).at(i)
             if v >= 0 {
-              _vbar((p.x)(i), p.slot * 0.55, (p.y)(pos), (p.y)(pos + v), series.at(j).color)
+              _vbar((p.x)(i), p.slot * 0.55, (p.y)(pos), (p.y)(pos + v), tint(series.at(j).color))
               pos += v
             } else {
-              _vbar((p.x)(i), p.slot * 0.55, (p.y)(neg), (p.y)(neg + v), series.at(j).color)
+              _vbar((p.x)(i), p.slot * 0.55, (p.y)(neg), (p.y)(neg + v), tint(series.at(j).color))
               neg += v
             }
           }
@@ -181,7 +182,7 @@
           for j in range(k) {
             let v = vals.at(j).at(i)
             let x = (p.x)(i) - p.slot * 0.4 + bw * (j + 0.5)
-            _vbar(x, bw * 0.92, (p.y)(0), (p.y)(v), series.at(j).color)
+            _vbar(x, bw * 0.92, (p.y)(0), (p.y)(v), tint(series.at(j).color))
             if labels { _label(x, (p.y)(v), num(v, digits: digits), above: v >= 0) }
           }
         }
@@ -198,7 +199,7 @@
 
 #let combo-chart(
   w, h, cats, bar, line-series,
-  div: 10000, y-label: none, y2-label: none, line-zero: true, cat-size: TICK-SIZE,
+  div: 10000, y-label: none, y2-label: none, line-zero: true, cat-size: TICK-SIZE, faded: (),
 ) = {
   let bv = bar.values.map(v => v / div)
   let lv = line-series.values.map(v => v / div)
@@ -206,7 +207,7 @@
   let ax2 = _axis(calc.min(..lv), calc.max(..lv), zero: line-zero, pad: 0.15)
   box(width: w, height: h, {
     place(_frame(w, h, cats, ax, ax2: ax2, y-label: y-label, y2-label: y2-label, mr: 17mm, cat-size: cat-size, p => {
-      for (i, v) in bv.enumerate() { _vbar((p.x)(i), p.slot * 0.55, (p.y)(0), (p.y)(v), bar.color) }
+      for (i, v) in bv.enumerate() { _vbar((p.x)(i), p.slot * 0.55, (p.y)(0), (p.y)(v), if i in faded { bar.color.lighten(55%) } else { bar.color }) }
       for i in range(lv.len() - 1) {
         place(line(start: ((p.x)(i), (p.y2)(lv.at(i))), end: ((p.x)(i + 1), (p.y2)(lv.at(i + 1))),
           stroke: 1.6pt + line-series.color))
@@ -284,5 +285,87 @@
     if legend == "bottom-right" {
       place(dx: w - mr - 28mm, dy: mt + ph - 12mm, _legend(series.map(s => (s.name, s.color, "box")), dir: ttb))
     }
+  })
+}
+
+#let return-chart(w, h, cats, series, ratios, faded: (), div: 10000, y-label: "家族還元（万円）", y2-label: "還元性向（％）", cat-size: TICK-SIZE, ratio-labels: true) = {
+  let vals = series.map(s => s.values.map(v => v / div))
+  let totals = range(cats.len()).map(i => vals.map(v => v.at(i)).sum())
+  let known = ratios.filter(r => r != none).map(r => r * 100)
+  let ax = _axis(0, calc.max(1, ..totals), pad: 1.0)
+  let ax2 = _axis(0, calc.max(10, ..known), pad: 0)
+  let digits = if calc.max(0, ..totals) < 20 { 1 } else { 0 }
+  box(width: w, height: h, {
+    place(_frame(w, h, cats, ax, ax2: ax2, y-label: y-label, y2-label: y2-label, mr: 17mm, mt: 10mm, cat-size: cat-size, p => {
+      for i in range(cats.len()) {
+        let base = 0
+        for (j, s) in series.enumerate() {
+          let v = vals.at(j).at(i)
+          let fill = if i in faded { s.color.lighten(55%) } else { s.color }
+          _vbar((p.x)(i), p.slot * 0.5, (p.y)(base), (p.y)(base + v), fill)
+          base += v
+        }
+        _label((p.x)(i), (p.y)(base), text(fill: INK, num(base, digits: digits)))
+      }
+      let points = ratios.enumerate().map(((i, r)) => if r == none { none } else { ((p.x)(i), (p.y2)(r * 100)) })
+      for i in range(points.len() - 1) {
+        if points.at(i) != none and points.at(i + 1) != none {
+          place(line(start: points.at(i), end: points.at(i + 1), stroke: (paint: NEGATIVE, thickness: 1.4pt, dash: if i + 1 in faded { "dashed" } else { "solid" })))
+        }
+      }
+      for (i, point) in points.enumerate() {
+        if point != none {
+          let (x, y) = point
+          place(dx: x - 1.1mm, dy: y - 1.1mm, circle(radius: 1.1mm, fill: NEGATIVE))
+          if ratio-labels { _label(x, y - 0.6mm, text(size: 9.5pt, fill: NEGATIVE, num(ratios.at(i) * 100) + "％")) }
+        }
+      }
+    }))
+    place(top + center, dy: 0.5mm, _legend(series.map(s => (s.name, s.color, "box")) + (("還元性向（右軸）", NEGATIVE, "line"),)))
+  })
+}
+
+#let allocation-chart(w, h, sources, uses, div: 10000) = {
+  let total = calc.max(1, sources.map(x => x.at(1)).sum(default: 0), uses.map(x => x.at(1)).sum(default: 0))
+  let top = 9mm
+  let ph = h - top - 2mm
+  let bw = w * 0.18
+  let label-w = w * 0.27
+  let label-h = 10mm
+  let source-colors = (ACCENT, CHART-BASE, CHART-PREV, INK)
+  let use-colors = ("return": SERIES.at(2), "retain": ACCENT, "repay": CHART-BASE, "cash": CHART-PREV, "shortfall": NEGATIVE)
+  let column(items, x, on-left, title, color-of) = {
+    place(dx: x, dy: 0mm, box(width: bw, align(center, text(size: 11pt, fill: MUTED, title))))
+    let y = top
+    let centers = ()
+    for (name, value, kind) in items {
+      let height = ph * value / total
+      place(dx: x, dy: y, rect(width: bw, height: height, fill: color-of(kind), stroke: 0.8pt + PAPER))
+      centers.push(y + height / 2 - 4.5mm)
+      y += height
+    }
+    let floor = top
+    let positions = ()
+    for at in centers {
+      positions.push(calc.max(floor, at))
+      floor = positions.last() + label-h
+    }
+    let ceiling = h - label-h
+    for i in range(positions.len()).rev() {
+      positions.at(i) = calc.min(positions.at(i), ceiling)
+      ceiling = positions.at(i) - label-h
+    }
+    for ((name, value, kind), at) in items.zip(positions) {
+      place(dx: if on-left { x - label-w - 3mm } else { x + bw + 3mm }, dy: at, box(width: label-w, align(if on-left { right } else { left }, {
+        set par(leading: 0.45em, spacing: 0.4em)
+        text(size: 10pt, fill: MUTED, name)
+        linebreak()
+        text(size: 11pt, weight: "bold", fill: INK, num(value / div, digits: 1) + "万円")
+      })))
+    }
+  }
+  box(width: w, height: h, {
+    column(sources, w * 0.5 - bw - 4mm, true, "資金の源泉", i => source-colors.at(i))
+    column(uses, w * 0.5 + 4mm, false, "資金の使い道", kind => use-colors.at(kind))
   })
 }

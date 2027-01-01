@@ -1,10 +1,17 @@
 #import "/lib/report.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
+#import "/lib/returns.typ": *
+#import "/lib/chart.typ": return-chart, allocation-chart
+#let profile = yaml("../profile.yaml")
+#let (household, accounts) = profile
+#let return-policy = profile.at("return-policy", default: none)
+#let has-policy = return-policy != none and "payout-floor" in return-policy and "liquidity-floor" in return-policy
 #let (period, filing, pl, other-comprehensive, bs, cf, history, segment, securities-detail, borrowings, details, equipment, equipment-plans) = yaml("data.yaml")
 
 #let y = period.year
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, role, account, has, oci, comprehensive, cash-flow-groups, net-cash-change) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, role, account, has, oci, comprehensive, cash-flow-groups, net-cash-change, return-node, returned, payout) = book(accounts)
+#let has-returns = return-node != none and "children" in return-node
+#let return-history = fill-returns(return-node, history.at("return-by", default: none))
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -58,6 +65,12 @@
   ("純資産比率（％）", ..hcol(i => rate(share(hy.net-assets.at(i), hy.total-assets.at(i))))),
   ("貯蓄率（％）", ..hcol(i => rate(share(hy.surplus.at(i), hy.income.at(i))))),
   ("生活費", ..hy.living-cost),
+  ..if return-history != none {
+    (
+      ("家族還元額", ..return-totals(return-node, return-history)),
+      ("還元性向（％）", ..return-ratios(return-node, return-history, hy.surplus).map(rate)),
+    )
+  },
   ("積立額", ..hy.saving),
   ..accounts.cash-flow.map(g => (g.label, ..hy.cash-flow.at(g.key))),
   ("現金及び預金等の期末残高", ..hy.cash-end),
@@ -90,7 +103,7 @@
   ("合計", income(prev), pct(1), income(cur), pct(1)),
 )
 
-〔支出の構成（生活費・税金・社会保険料・その他）と、余剰資金の運用方針を記載します。〕
+#if has-returns [〔支出の構成（生活費・家族還元・税金・社会保険料・その他）と、余剰資金の運用方針を記載します。〕] else [〔支出の構成（生活費・税金・社会保険料・その他）と、余剰資金の運用方針を記載します。〕]
 
 #h2[4【関係先の状況】]
 #grid-table(numeric: false, (42mm, 42mm, 42mm, 44mm),
@@ -176,9 +189,14 @@
   ("手元資金の増加", cfg.sum(), pct(share(cfg.sum(), cfg.at(0)))),
 )
 
+当事業年度の資金の源泉と使途は、次の図のとおりであります。
+
+#let alloc = allocation(cfg, returned(cur))
+#block(breakable: false, align(center, text(font: SANS, allocation-chart(160mm, 70mm, alloc.sources, alloc.uses))))
+
 #h3[（4）資本の財源及び資金の流動性に係る情報]
 
-当家計の資金需要は、生活費・税金・社会保険料・事業経費等の運転資金、並びに積立による投資であります。これらは原則として収入により賄っております。〔借入の状況と、翌事業年度の積立計画を記載します。〕
+当家計の資金需要は、生活費・税金・社会保険料・事業経費等の運転資金、#if has-returns [#return-node.label、]並びに積立による投資であります。これらは原則として収入により賄っております。〔借入の状況と、翌事業年度の積立計画を記載します。〕
 
 #h2[5【重要な契約等】]
 #grid-table(numeric: false, (42mm, 42mm, 42mm, 44mm),
@@ -228,9 +246,25 @@
 
 〔当事業年度末の家計元本の金額と、当事業年度中の増減を記載します。〕家計元本は、家計の基礎となる元手として区分した金額であり、剰余の蓄積は繰越剰余金として区分しております。
 
-#h2[2【積立政策】]
+#if has-returns [
+  #h2[2【家族還元政策】]
 
-当家計は、剰余の処分に相当するものとして、月次の積立を基本方針としております。積立の実行にあたっては、生活活動によるキャッシュ・フローの範囲内であることを条件としております。〔当事業年度の積立額と、翌事業年度の計画を記載します。〕最近5事業年度の積立の推移は、次のとおりであります。
+  当家計は、世帯員への利益還元を剰余の使途の一つと位置付け、#if has-policy [還元性向#pct(return-policy.payout-floor, digits: 0)以上を基本方針としております。] else [〔還元の基本方針〕を基本方針としております。]還元性向は、家族還元額を還元前の剰余（剰余に家族還元額を加えた額）で除して算出しております。還元は、#join-ja(return-node.children.map(c => c.label))により行います。#if has-policy [特別配当は、流動性が生活費の#num(return-policy.liquidity-floor, trim: true)ヶ月分以上であることを実施の条件としております。]〔還元額の考え方（前事業年度を下回らないなど）を記載します。〕
+
+  当事業年度の還元額は#yen(returned(cur))円（前事業年度#yen(returned(prev))円）、還元性向は#pct(payout(cur))でありました。
+
+  #return-table(accounts, (prev, cur), ("前事業年度", "当事業年度"), equities: (equity(bs.previous), equity(bs.current)))
+
+  #if return-history != none {
+    block(breakable: false, align(center, text(font: SANS, return-chart(170mm, 75mm, hy.years.map(year => str(year) + "年"), return-series(return-node, return-history), return-ratios(return-node, return-history, hy.surplus)))))
+  }
+
+  （内部留保）　還元後の剰余は内部留保とし、その一部を月次の積立により運用しております。
+] else [
+  #h2[2【積立政策】]
+
+  当家計は、剰余の処分に相当するものとして、月次の積立を基本方針としております。
+]積立の実行にあたっては、生活活動によるキャッシュ・フローの範囲内であることを条件としております。〔当事業年度の積立額と、翌事業年度の計画を記載します。〕最近5事業年度の積立の推移は、次のとおりであります。
 
 #grid-table((40mm, ..hy.years.map(_ => 26mm)), size: 9pt,
   ("", ..hy.years.map(year => str(year) + "年")),

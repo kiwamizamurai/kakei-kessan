@@ -1,6 +1,9 @@
 #import "/lib/slides.typ": *
-#let (household, accounts) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = yaml("data.yaml")
+#import "/lib/returns.typ": *
+#import "/lib/disclosure.typ": *
+#let (household, accounts, return-policy) = yaml("../profile.yaml")
+#let fixed-costs = yaml("data.yaml").at("fixed-costs", default: ())
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = yaml("data.yaml")
 
 #show: slides
 
@@ -10,7 +13,7 @@
 #let SEC = str(y) + "年" + str(m) + "月度 月次決算説明会"
 #let header(title, subtitle: none) = slide-header(SEC, title, subtitle: subtitle, owner: household.name)
 
-#let (income, expense, surplus, assets, liabilities, equity, savings-rate, role, cash-flow-groups) = book(accounts)
+#let (income, expense, surplus, assets, liabilities, equity, savings-rate, role, account, cash-flow-groups, return-node, returned, payout) = book(accounts)
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -38,12 +41,13 @@
   "1.　ハイライト",
   "2.　収支サマリーと増減要因",
   "3.　収入の内訳",
-  "4.　支出の明細",
-  "5.　月次推移",
-  "6.　財政状態・キャッシュ・フロー",
-  "7.　年間計画の進捗",
-  "8.　" + str(nm.month) + "月の計画",
-  "9.　参考資料",
+  "4.　支出の明細と固定費の指標",
+  "5.　自己還元の状況",
+  "6.　月次推移",
+  "7.　財政状態・キャッシュ・フロー",
+  "8.　年間計画の進捗",
+  "9.　" + str(nm.month) + "月の計画",
+  "10.　参考資料",
 ), size: 16pt, gap: 3.2mm)
 #pagebreak()
 #header("ハイライト")
@@ -55,9 +59,17 @@
   "前月比 " + signed(diff(equity(bs.current), equity(bs.previous))) + "円")
 #bullets(17.78mm, 91.44mm, 304.8mm, (
   ("収入の状況", "収入128,000円は前月比+4,000円。仕送り72,000円とアルバイト56,000円が柱だが、いずれも生活費には届かない。"),
-  ("支出の状況", "支出138,000円は前月比△5,000円。家賃56,000円が最大の固定費。食費・教材費の見直しで前月から減少。"),
+  ("支出の状況", "支出138,000円は前月比△5,000円。生活費は前月と同額で、減少は記念配当のなかった自己還元（△5,000円）によるもの。"),
   ("トピック", "収支は構造的に赤字（貯蓄率△7.8％）。不足は貸与奨学金で補填し、純資産は△260,000円。卒業後の就労で回復を見込む。"),
 ), size: 13.5pt)
+#pagebreak()
+#header("前回の宿題への回答：2件達成、予算内の着地は未達")
+#data-table(15.24mm, 45.72mm, (91.4mm, 60.9mm, 101.6mm, 54.1mm), (
+  ("10月度で掲げた宿題", "目標", str(m) + "月度の結果", "判定"),
+  ("赤字を前月より縮小する", "△" + yen(-surplus(prev)) + "円より改善", yen(surplus(cur)) + "円", "達成"),
+  ("教材費を予算内に抑える", yen(amount(budget, account("books"))) + "円以内", yen(amount(cur, account("books"))) + "円", "達成"),
+  ("赤字を当月予算内に収める", yen(surplus(budget)) + "円以内", yen(surplus(cur)) + "円", "未達"),
+), font: 12pt)
 #pagebreak()
 #let summary-cols = (prev, budget, cur)
 #let summary-row(label, f) = {
@@ -75,9 +87,10 @@
   ("科目", "前月 実績", "収入比", "当月 予算", "収入比", "当月 実績", "収入比", "前月比", "予算比"),
   summary-row("収入", income),
   summary-row("支出", expense),
+  summary-row("　うち" + return-node.label, returned),
   summary-row("剰余", surplus),
-), font: 11.5pt)
-#bullets(17.78mm, 101.6mm, 304.8mm, (
+), font: 11.5pt, highlight: 5)
+#bullets(17.78mm, 106.68mm, 304.8mm, (
   ("支出の収入比は" + pct(expense-ratio(cur)),
     "前月" + pct(expense-ratio(prev)) + "から" + num((expense-ratio(prev) - expense-ratio(cur)) * 100, digits: 1) + "pt低下。もっとも収入比は依然100％を超え、収入が生活費に届かない赤字構造が続いている。"),
 ), size: 13pt)
@@ -87,15 +100,10 @@
 #let income-step = if d-income >= 0 { "収入の増加" } else { "収入の減少" }
 #let expense-step = if d-expense >= 0 { "支出の減少" } else { "支出の増加" }
 #header("剰余の増減要因（前月比）")
-#place(dx: 17.78mm, dy: 44.45mm, bridge-chart(193.04mm, 86.11mm, (
-  ("前月剰余", surplus(prev), "start"),
-  (income-step, d-income, "delta"),
-  (expense-step, d-expense, "delta"),
-  ("当月剰余", surplus(cur), "end"),
-)))
+#place(dx: 17.78mm, dy: 44.45mm, bridge-chart(193.04mm, 100mm, bridge-items(accounts, prev, cur, "前月剰余", "当月剰余"), cat-size: 9pt))
 #bullets(218.44mm, 46.99mm, 106.68mm, (
   (income-step + " " + signed(d-income) + "円", "アルバイト収入が前月比4,000円増加。仕送りは前月と同額。"),
-  (expense-step + " " + signed(d-expense) + "円", "食費・教材費・その他生活費の減少が光熱・通信費の増加を上回り、生活費は5,000円減少した。"),
+  (expense-step + " " + signed(d-expense) + "円", "記念配当△5,000円が寄与。生活費は前月と同額（教材費△3,000円・食費△1,000円、その他生活費+3,000円・光熱・通信費+1,000円）。"),
 ), size: 12pt, title: "増減の内訳")
 #pagebreak()
 #let clients = (:)
@@ -121,11 +129,18 @@
 ), font: 11pt)
 #place(dx: 17.78mm, dy: 135.89mm, column-chart(193.04mm, 45.72mm, history.labels,
   leaves(accounts.income).enumerate().map(((i, n)) => (name: short-label(n), color: SERIES.at(calc.rem(i, SERIES.len())), values: history.income-by.at(n.key))),
-  stacked: true, y-label: "万円", cat-size: 9pt))
+  stacked: true, y-label: "万円", cat-size: 9pt, faded: range(history.labels.len() - 1)))
 #side-note(218.44mm, 139.7mm, 106.68mm, "メモ", ("仕送りは毎月ほぼ一定。", "アルバイト収入は試験期間に減る傾向。", "不足分は貸与奨学金で補っている。"), size: 12pt)
 #pagebreak()
 #let expense-cols = (prev, budget, cur)
-#let expense-notes = (:)
+#let expense-notes = (
+  rent: "固定費",
+  food: "自炊・食材のみ。外食は自己還元に計上",
+  utilities: "電気・ガス・水道・通信",
+  other-living: "日用品8,000／衣料5,000／医療2,000／交通7,000",
+  family-return: "当月は外食5,000／こづかい2,000（普通配当のみ）",
+  insurance: "学生向け医療保険",
+)
 #let budget-note(n) = "予算比 " + pct(share(amount(cur, n), amount(budget, n)))
 #let expense-line(label, n, note) = (label, ..expense-cols.map(v => yen(amount(v, n))), note)
 #let expense-rows = {
@@ -142,17 +157,30 @@
   rows.push(("支出合計", ..expense-cols.map(v => yen(expense(v))), "予算比 " + pct(share(expense(cur), expense(budget)))))
   rows
 }
-#header("支出の明細：" + living.label + man(amount(cur, living)) + "万円の内訳", subtitle: "単位：円")
+#header("支出の明細：" + living.label + man(amount(cur, living)) + "万円と" + return-node.label + man(returned(cur)) + "万円", subtitle: "単位：円")
 #data-table(15.24mm, 49.53mm, (43.2mm, 30.5mm, 30.5mm, 30.5mm, 173.5mm), (
   ("費目", "前月", "予算", "当月", "明細・コメント"),
   ..expense-rows,
-), font: 10.5pt)
+), font: 10.5pt, highlight: 3)
+#pagebreak()
+#let fc = fixed-cost-summary(fixed-costs)
+#header("固定費の指標：月額は" + yen(fc.end) + "円、年初から" + yen(calc.abs(fc.end - fc.start)) + "円" + (if fc.end > fc.start { "増" } else { "減" }), subtitle: "毎月定額で支払う契約。グラフは月額の増減の内訳")
+#fixed-cost-panel(fixed-costs)
+#pagebreak()
+#header("自己還元の状況：年累計" + man(returned(ytd)) + "万円に減配、還元性向は算出不能", subtitle: "直近12ヶ月")
+#place(dx: 15.24mm, dy: 42mm, column-chart(196mm, 100mm, history.labels, return-series(return-node, history.return-by), stacked: true, totals: true, digits: 1, y-label: return-node.label + "（万円）", cat-size: 9pt, faded: range(history.labels.len() - 1)))
+#data-table(216mm, 49.53mm, (48mm, 22mm, 20mm, 18mm), (("還元方針", "基準", "実績", "判定"), ..policy-rows(return-policy, payout(ytd), liquidity)), font: 10pt)
+#bullets(216mm, 88mm, 108mm, (
+  ("還元性向は未充足", "年累計は還元前でも" + yen(-(surplus(ytd) + returned(ytd))) + "円の赤字。原資は実質的に貸与奨学金と手元資金。"),
+  ("前年同期から減配", yen(returned(pl.ytd-last-year)) + "円→" + yen(returned(ytd)) + "円。通期も" + yen(returns.plan) + "円と前年の" + yen(returns.last-year-total) + "円を下回る予定。"),
+  ("帰省は実施", "流動性が基準の" + num(return-policy.liquidity-floor, trim: true) + "ヶ月分を満たすため、12月の特別配当は実施する。"),
+), size: 11.5pt)
 #pagebreak()
 #header("月次推移")
 #place(dx: 17.78mm, dy: 45.72mm, combo-chart(193.04mm, 86.11mm, history.labels,
   (name: "収入（左軸）", color: ACCENT, values: history.income),
   (name: "剰余（右軸）", color: INK, values: history.surplus),
-  y-label: "収入（万円）", y2-label: "剰余（万円）"))
+  y-label: "収入（万円）", y2-label: "剰余（万円）", faded: range(history.labels.len() - 1)))
 #bullets(218.44mm, 48.26mm, 106.68mm, (
   ("収入（棒）", "仕送りは一定、アルバイトが月により変動。収入全体は12〜13万円台で推移。"),
   ("剰余（折れ線）", "各月とも赤字。試験期・長期休暇でアルバイトが減る月は赤字が拡大する。"),
@@ -221,7 +249,7 @@
 #bullets(189.23mm, 50.8mm, 134.62mm, (
   ("流動性は" + living.label + "の" + num(liquidity, digits: 1) + "ヶ月分",
     cash.label + man(amount(bs.current, cash), digits: 0) + "万円÷" + living.label + "の月平均（年累計）" + man(living-avg) + "万円。"),
-  ("積立は生活CFの範囲内", "投資CF " + man(-cf-totals.at(1), digits: 0) + "万円に対し生活CF " + man(cf-totals.at(0), digits: 0) + "万円。"),
+  ("積立は少額にとどめる", "生活活動CFは資金不足のため、投資CF " + yen(-cf-totals.at(1)) + "円の積立は奨学金の受取と手元資金の範囲で実行。"),
 ), size: 12.5pt, title: "ポイント")
 #pagebreak()
 #let progress-of(f) = share(f(ytd), f(forecast))
@@ -239,17 +267,17 @@
 #plain-lines(17.78mm, 149.86mm, 304.8mm, (
   "・経過月数（" + pct(m / 12) + "）に対する進捗を確認する。",
 ), size: 12.5pt)
-#place(dx: 17.78mm, dy: 160mm, text(size: 12.5pt, weight: "bold", fill: INK)[・年間見通しに修正はなく、通期でも赤字（不足は貸与奨学金で補填）を見込んでおります。])
+#place(dx: 17.78mm, dy: 160mm, text(size: 12.5pt, weight: "bold", fill: INK)[・年間見通しは第3四半期決算の下方修正から変更なく、通期でも赤字（不足は貸与奨学金で補填）を見込んでおります。])
 #pagebreak()
 #header(str(nm.month) + "月の計画", subtitle: "単位：円")
 #data-table(15.24mm, 49.53mm, (55.9mm, 40.6mm, 66.0mm), (
   ("", str(nm.month) + "月 予算", "備考"),
   ("収入", yen(income(next-budget)), "年末年始のアルバイト増を見込む。"),
-  ("支出", yen(expense(next-budget)), "帰省費・交際費により平常月を上回る。"),
+  ("支出", yen(expense(next-budget)), "帰省（特別配当）と贈り物（記念配当）により平常月を上回る。"),
   ("剰余", yen(surplus(next-budget)), "貯蓄率" + pct(savings-rate(next-budget))),
 ), font: 11pt)
 #bullets(189.23mm, 50.8mm, 134.62mm, (
-  ("予定事項", "12月は帰省費等で赤字が拡大する見込み。貸与奨学金の受取は継続し、NISAの少額積立3,000円も継続する。"),
+  ("予定事項", "12月は自己還元27,000円（帰省13,000円、贈り物6,000円、外食・こづかい8,000円）を含み、赤字となる見込み。貸与奨学金の受取は継続し、NISAの少額積立3,000円も継続する。"),
 ), size: 12.5pt, title: "予定事項")
 #pagebreak()
 #header("参考資料：月次データとKPI")

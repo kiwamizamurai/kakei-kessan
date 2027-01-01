@@ -10,6 +10,9 @@ household:
   address: "○○県○○市○○"
   meeting: "家族会議"
   saving-day: "毎月25日（給与日）"
+return-policy:
+  payout-floor: 0.3
+  liquidity-floor: 6
 accounts:
   income:
     - key: "salary"
@@ -38,6 +41,19 @@ accounts:
           label: "教育費"
         - key: "other-living"
           label: "その他生活費"
+    - key: "family-return"
+      label: "家族還元"
+      role: "family-return"
+      children:
+        - key: "return-ordinary"
+          label: "普通配当（外食・こづかい）"
+          short: "普通配当"
+        - key: "return-memorial"
+          label: "記念配当（誕生日・贈り物）"
+          short: "記念配当"
+        - key: "return-special"
+          label: "特別配当（帰省・家族旅行）"
+          short: "特別配当"
     - key: "insurance"
       label: "保険料"
     - key: "tax"

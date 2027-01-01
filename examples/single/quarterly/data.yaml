@@ -4,28 +4,42 @@ pl:
     salary: 2700000
     bonus: 460000
     dividend: 9000
-    living: 1689000
+    rent: 648000
+    food: 281000
+    utilities: 184000
+    other-living: 244000
+    return-ordinary: 275000
+    return-memorial: 17000
+    return-special: 40000
     insurance: 72000
     tax: 680000
   ytd-last-year:
     salary: 2610000
     bonus: 450000
     dividend: 8000
-    living: 1635000
+    rent: 648000
+    food: 265000
+    utilities: 172000
+    other-living: 224000
+    return-ordinary: 264000
+    return-memorial: 12000
+    return-special: 50000
     insurance: 69000
     tax: 650000
   quarter:
     salary: 900000
     bonus: 0
     dividend: 3000
-    living: 561000
+    living: 436000
+    family-return: 125000
     insurance: 24000
     tax: 207000
   quarter-last-year:
     salary: 870000
     bonus: 0
     dividend: 2500
-    living: 548000
+    living: 430000
+    family-return: 118000
     insurance: 23000
     tax: 198000
   plan-ytd: {income: 3150000, expense: 2450000}
@@ -68,6 +82,25 @@ cf:
     securities-purchase: -225000
     loan-repayment: -135000
     opening: 1200000
+returns:
+  plan: 480000
+  quarters:
+    this-year:
+      return-ordinary: [90000, 92000, 93000]
+      return-memorial: [6000, 7000, 4000]
+      return-special: [0, 12000, 28000]
+    last-year:
+      return-ordinary: [87000, 88000, 89000, 90000]
+      return-memorial: [4000, 4000, 4000, 14000]
+      return-special: [5000, 20000, 25000, 26000]
+long-term:
+  years: [2024, 2025, 2026, 2027, 2028]
+  surplus: [800000, 1250000, 1290000, 1350000, 1450000]
+  initial-surplus: [750000, 1100000, 1140000, 1350000, 1450000]
+  return-by:
+    return-ordinary: [330000, 354000, 372000, 384000, 396000]
+    return-memorial: [20000, 26000, 28000, 30000, 30000]
+    return-special: [80000, 76000, 80000, 90000, 100000]
 saving:
   two-years-ago: {monthly: 20000, annual: 240000, balance: 1000000}
   last-year: {monthly: 25000, quarters: [75000, 75000, 75000, 75000]}
@@ -76,7 +109,28 @@ saving:
 forecast:
   income: 4560000
   expense: 3270000
-  remaining: {salary: 900000, bonus: 480000, dividend: 4000, expense: 894000}
+  remaining: {salary: 900000, bonus: 480000, dividend: 4000, expense: 829000}
+previous-forecast: {income: 4450000, expense: 3310000, announced: "2026年2月○日"}
+assumptions:
+  - {label: "物価", value: "前年比+5％"}
+  - {label: "給与", value: "月額300,000円を継続"}
+  - {label: "冬季賞与", value: "480,000円"}
+  - {label: "投資の期末評価", value: "9月末から横ばい"}
+sensitivity:
+  - {label: "家賃が上がる", account: "rent", rate: 0.03}
+  - {label: "食費が上がる", account: "food", rate: 0.05}
+  - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+  - {label: "給与が減る", account: "salary", rate: -0.05}
+  - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+acquisition:
+  name: "自動二輪車（250cc）"
+  cost: 600000
+  scheduled: "2027年7月（予定）"
+  useful-years: 6
+  running-change: 96000
+  funding:
+    - {label: "手元資金", amount: 350000, from-cash: true}
+    - {label: "2027年の夏季賞与", amount: 250000}
 last-fiscal-year: {income: 4350000, expense: 3100000}
 basics:
   members: {current: 1, fiscal-year-start: 1}

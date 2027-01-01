@@ -19,8 +19,8 @@
 
 | 種類 | 期間 ID | 例 | フォルダの中身 |
 | --- | --- | --- | --- |
-| 月次 | `YYYY-MM` | `2026-11` | `data.yaml`、`earnings-report.typ`（決算短信）、`presentation.typ`（決算説明資料） |
-| 四半期 | `YYYY-QN` | `2026-Q3` | `data.yaml`、`earnings-report.typ`、`presentation.typ` |
+| 月次 | `YYYY-MM` | `2026-11` | `data.yaml`、`earnings-report.typ`（決算短信）、`presentation.typ`（決算説明資料）、`monthly-report.typ`（月次情報） |
+| 四半期 | `YYYY-QN` | `2026-Q3` | `data.yaml`、`earnings-report.typ`、`presentation.typ`、`forecast-revision.typ`（業績予想の修正）、`qa-summary.typ`（質疑応答要旨）、`acquisition-notice.typ`（固定資産の取得） |
 | 年度 | `YYYY-FY` | `2026-FY` | `data.yaml`、`securities-report.typ`（有価証券報告書） |
 
 - 年は暦年。月は 2 桁ゼロ埋め。

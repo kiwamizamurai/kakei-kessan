@@ -5,19 +5,25 @@ pl:
     allowance: 864000
     part-time: 675000
     rent: 672000
-    food: 444000
+    food: 372000
     utilities: 155000
     books: 90000
-    other-living: 317000
+    other-living: 257000
+    return-ordinary: 86000
+    return-memorial: 16000
+    return-special: 30000
     insurance: 24000
   previous:
     allowance: 840000
     part-time: 610000
     rent: 648000
-    food: 432000
+    food: 362000
     utilities: 150000
     books: 85000
-    other-living: 263000
+    other-living: 193000
+    return-ordinary: 101000
+    return-memorial: 12000
+    return-special: 27000
     insurance: 22000
 other-comprehensive:
   current: {valuation: 9000}
@@ -62,7 +68,11 @@ history:
     investing: [-15000, -24000, -36000]
     financing: [150000, 170000, 180000]
   cash-end: [328000, 321000, 297000]
-  living-cost: [1500000, 1578000, 1678000]
+  living-cost: [1375000, 1438000, 1546000]
+  return-by:
+    return-ordinary: [92000, 101000, 86000]
+    return-memorial: [9000, 12000, 16000]
+    return-special: [24000, 27000, 30000]
   saving: [12000, 24000, 36000]
   members: [1, 1, 1]
 segment:

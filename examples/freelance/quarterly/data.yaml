@@ -5,9 +5,12 @@ pl:
     spot: 1800000
     dividend: 70000
     housing: 810000
-    food: 720000
+    food: 540000
     utilities: 380000
-    other-living: 1070000
+    other-living: 805000
+    return-ordinary: 320000
+    return-memorial: 35000
+    return-special: 90000
     outsourcing: 300000
     tools: 240000
     other-business: 150000
@@ -17,15 +20,18 @@ pl:
     spot: 1645000
     dividend: 65000
     housing: 800000
-    food: 680000
+    food: 510000
     utilities: 350000
-    other-living: 1000000
+    other-living: 825000
+    return-ordinary: 260000
+    return-memorial: 25000
+    return-special: 60000
     outsourcing: 280000
     tools: 230000
     other-business: 160000
     tax: 590000
-  quarter: {business: 1630000, dividend: 30000, living: 990000, business-expense: 140000, tax: 200000}
-  quarter-last-year: {business: 1540000, dividend: 30000, living: 950000, business-expense: 155000, tax: 195000}
+  quarter: {business: 1630000, dividend: 30000, living: 835000, family-return: 155000, business-expense: 140000, tax: 200000}
+  quarter-last-year: {business: 1540000, dividend: 30000, living: 825000, family-return: 125000, business-expense: 155000, tax: 195000}
   plan-ytd: {income: 4800000, expense: 4350000}
 other-comprehensive:
   ytd: {valuation: -340000, revaluation: -135000}
@@ -78,6 +84,25 @@ cf:
     securities-purchase: -720000
     repayment: -60000
     opening: 1180000
+returns:
+  plan: 660000
+  quarters:
+    this-year:
+      return-ordinary: [105000, 107000, 108000]
+      return-memorial: [8000, 10000, 17000]
+      return-special: [30000, 30000, 30000]
+    last-year:
+      return-ordinary: [85000, 87000, 88000, 110000]
+      return-memorial: [5000, 10000, 10000, 20000]
+      return-special: [20000, 20000, 20000, 80000]
+long-term:
+  years: [2023, 2024, 2025, 2026, 2027, 2028]
+  surplus: [450000, 580000, 670000, 1176000, 1250000, 1350000]
+  initial-surplus: [420000, 520000, 600000, 980000, 1250000, 1350000]
+  return-by:
+    return-ordinary: [345000, 360000, 370000, 440000, 460000, 480000]
+    return-memorial: [40000, 45000, 45000, 60000, 60000, 60000]
+    return-special: [125000, 135000, 140000, 160000, 180000, 210000]
 saving:
   two-years-ago: {monthly: 80000, annual: 960000, balance: 1690000}
   last-year:
@@ -92,6 +117,28 @@ forecast:
   income: 6593000
   expense: 5417000
   remaining: {recurring: 1015000, spot: 649000, dividend: 9200, expense: 1136900, one-off: 150000}
+previous-forecast: {income: 6400000, expense: 5420000, announced: "2026年2月○日"}
+assumptions:
+  - {label: "食材・エネルギー価格", value: "前年比+5％"}
+  - {label: "為替（ドル建てSaaS）", value: "1ドル155円"}
+  - {label: "継続契約", value: "現行3件を継続"}
+  - {label: "投資の期末評価", value: "9月末から横ばい"}
+sensitivity:
+  - {label: "食費が上がる", account: "food", rate: 0.05}
+  - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+  - {label: "継続契約の収入が減る", account: "recurring", rate: -0.2}
+  - {label: "スポット開発の受注が減る", account: "spot", rate: -0.3}
+  - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+acquisition:
+  name: "乗用車の買い替え"
+  cost: 1800000
+  scheduled: "2027年10月（予定）"
+  useful-years: 8
+  running-change: -36000
+  funding:
+    - {label: "現車の下取り", amount: 900000}
+    - {label: "手元資金", amount: 400000, from-cash: true}
+    - {label: "借入れ（自動車ローン）", amount: 500000}
 last-fiscal-year: {income: 6150000, expense: 5480000}
 basics:
   members: {current: 1, fiscal-year-start: 1}

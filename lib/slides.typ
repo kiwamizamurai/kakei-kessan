@@ -32,7 +32,7 @@
   place(dx: x + 5.6mm, dy: y + 31.5mm, text(size: 11pt, fill: MUTED)[#sub])
 }
 
-#let data-table(x, y, cols, data, font: 11.5pt) = {
+#let data-table(x, y, cols, data, font: 11.5pt, highlight: none) = {
   let cells = ()
   for (i, row) in data.enumerate() {
     for (j, v) in row.enumerate() {
@@ -44,6 +44,7 @@
     columns: cols,
     stroke: (cx, cy) => (bottom: 0.6pt + HAIRLINE, top: if cy == 0 { 0.6pt + HAIRLINE } else { none }),
     inset: (x: 2.2mm, y: 1.9mm),
+    fill: (cx, cy) => if cx == highlight { SURFACE } else { none },
     ..cells,
   ))
 }

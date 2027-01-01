@@ -39,7 +39,9 @@ paths:
 | `format.typ` | 数値と文字列の書式（`yen` `signed` `pct` `rate` `man` `change` `join-ja` など） |
 | `period.typ` | 年月・日付の計算と表記 |
 | `ledger.typ` | 勘定科目の木と計算（`amount` `growth` `share` `by-role` `book` など）。描画はしない |
+| `returns.typ` | 家族還元の表・判定・スライド部品 |
 | `report.typ` | A4 書類の枠（`report`）と表部品（`grid-table` `statement` `account-lines` `cash-flow-rows` `segment-table` など） |
+| `disclosure.typ` | 月次情報・固定費・感応度・逆ツリー・予想の修正・固定資産の取得の表と図 |
 | `chart.typ` | グラフ |
 | `slides.typ` | スライドの枠（`slides`）と部品（`slide-header` `kpi` `data-table` など） |
 
@@ -51,7 +53,7 @@ paths:
 - 純資産の科目のうち、その他の包括収支を受けるもの（評価差額）には `oci` に包括収支計算書での表示名を書く。data の `other-comprehensive` は、この科目キーごとに金額を持つ。
 - 車両・住宅など長く使う資産は、見積時価で資産に計上し、時価の変動を `oci` のある純資産の科目（固定資産評価差額）で受ける。剰余には入れない。
 - 上位の科目の金額は、data に値がなければ子の合計になる。値が 1 つもない科目は表に出ない。
-- 書類が意味で参照する科目は、キーではなく役割（`role`）で引く。役割は次のとおり。profile にはこれらを必ず 1 つずつ置く。
+- 書類が意味で参照する科目は、キーではなく役割（`role`）で引く。役割は次のとおり。profile にはこれらを必ず 1 つずつ置く（`family-return` だけは任意）。
 
 | 役割 | 意味 | サンプルのキー |
 | --- | --- | --- |
@@ -61,6 +63,7 @@ paths:
 | `valuation` | 評価差額等（その他の包括収支） | `valuation` |
 | `living-cost` | 生活費（流動性の分母） | `living` |
 | `stable-income` | 安定収入（継続比率の分子） | `recurring` |
+| `family-return` | 家族還元（任意。なければ家族還元の節を出さない） | `family-return` |
 
 ## 書類の書き方
 

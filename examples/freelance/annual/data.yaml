@@ -6,9 +6,12 @@ pl:
     spot: 2449000
     dividend: 79200
     housing: 1080000
-    food: 950000
+    food: 720000
     utilities: 510000
-    other-living: 1266000
+    other-living: 836000
+    return-ordinary: 440000
+    return-memorial: 60000
+    return-special: 160000
     outsourcing: 380000
     tools: 330000
     other-business: 155000
@@ -18,9 +21,12 @@ pl:
     spot: 2225000
     dividend: 65000
     housing: 1065000
-    food: 897000
+    food: 680000
     utilities: 470000
-    other-living: 1318000
+    other-living: 980000
+    return-ordinary: 370000
+    return-memorial: 45000
+    return-special: 140000
     outsourcing: 420000
     tools: 360000
     other-business: 180000
@@ -80,7 +86,11 @@ history:
     investing: [-840000, -900000, -960000, -560000, -1200000]
     financing: [30000, 60000, 60000, 40000, -20000]
   cash-end: [950000, 1050000, 1180000, 1450000, 1826300]
-  living-cost: [3450000, 3560000, 3650000, 3750000, 3806000]
+  living-cost: [2970000, 3050000, 3110000, 3195000, 3146000]
+  return-by:
+    return-ordinary: [330000, 345000, 360000, 370000, 440000]
+    return-memorial: [40000, 40000, 45000, 45000, 60000]
+    return-special: [110000, 125000, 135000, 140000, 160000]
   saving: [840000, 900000, 960000, 960000, 1200000]
   members: [1, 1, 1, 1, 1]
 segment:
