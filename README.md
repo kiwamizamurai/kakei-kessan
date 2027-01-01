@@ -9,7 +9,7 @@
   <a href="https://typst.app/"><img src="https://img.shields.io/badge/typst-0.15-239DAD" alt="Typst 0.15"></a>
 </p>
 
-家計を上場企業の開示書類の様式で書く Typst テンプレート集です。決算短信、有価証券報告書、決算説明資料の体裁をまねて、世帯の収支・資産・キャッシュ・フローを「決算」としてまとめます。
+家計を上場企業の開示書類の様式で書く Typst テンプレート集です。決算短信、有価証券報告書、決算説明資料に加えて、月次情報や業績予想の修正などのお知らせの体裁をまねて、世帯の収支・資産・キャッシュ・フローを「決算」としてまとめます。
 
 自分用にコピーして、毎月・四半期・年度ごとに自宅で決算を締める使い方を想定しています。フリーランスでも会社員でも、自分の収入・支出の科目を一度定義すれば、あとは毎期の金額を入れるだけで、財務諸表・前年比・予算比・増減要因・グラフまで自動で組み上がります。
 
@@ -21,7 +21,21 @@
 | --- | --- | --- |
 | ![表紙](docs/src/assets/screenshots/quarterly-cover.png)<br>![剰余の増減分析](docs/src/assets/screenshots/quarterly-bridge.png) | ![財務諸表](docs/src/assets/screenshots/monthly-statements.png) | ![収入の内訳](docs/src/assets/screenshots/employee-income.png) |
 
+| 月次情報 | 業績予想の修正 | 質疑応答要旨・固定資産の取得 |
+| --- | --- | --- |
+| ![月次情報](docs/src/assets/screenshots/monthly-report.png) | ![通期業績予想の修正に関するお知らせ](docs/src/assets/screenshots/forecast-revision.png) | ![質疑応答要旨](docs/src/assets/screenshots/qa-summary.png)<br>![固定資産の取得に関するお知らせ](docs/src/assets/screenshots/acquisition-notice.png) |
+
+| 資金配分 | 家族還元の状況 | 貯蓄率の逆ツリー |
+| --- | --- | --- |
+| ![キャッシュ・アロケーション](docs/src/assets/screenshots/quarterly-allocation.png) | ![家族還元の状況](docs/src/assets/screenshots/quarterly-return.png) | ![貯蓄率の逆ツリー](docs/src/assets/screenshots/quarterly-ratio-tree.png) |
+
 画像の数値はすべて架空です。
+
+## 特徴
+
+- **家族還元**：株主還元にあたるものを、外食とこづかい（普通配当）、プレゼント（記念配当）、旅行と帰省（特別配当）に分け、還元性向と実施条件を決算ごとに判定します。ふるさと納税の返礼品は株主優待にあたる「家族優待」として載せます。
+- **分析のページ**：増減要因の滝グラフ、資金配分図、固定費の内訳、貯蓄率の逆ツリー、予想の前提と感応度を data から作ります。
+- **随時の開示**：通期の見通しを変えたとき、大きな買い物を決めたときのお知らせと、決算の質疑応答要旨を出せます。
 
 ## 収録している書類
 
