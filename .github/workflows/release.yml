@@ -1,0 +1,37 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/kakei-kessan/SKILL.md"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create a release for a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(sed -n 's/^  version: "\(.*\)"$/\1/p' skills/kakei-kessan/SKILL.md)"
+          test -n "$version"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released"
+            exit 0
+          fi
+          awk -v head="## [$version]" '/^## \[|^\[[^]]*\]: / { inside = index($0, head) == 1; next } inside' CHANGELOG.md >"$RUNNER_TEMP/notes.md"
+          grep -q . "$RUNNER_TEMP/notes.md"
+          (cd skills && zip -qr "$RUNNER_TEMP/kakei-kessan.zip" kakei-kessan -x '*.DS_Store')
+          gh release create "v$version" "$RUNNER_TEMP/kakei-kessan.zip" --target "$GITHUB_SHA" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"

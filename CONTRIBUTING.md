@@ -34,9 +34,4 @@ cd docs && npm install && npm run dev   # サイト
 
 ## リリース
 
-`skills/kakei-kessan/SKILL.md` の `metadata.version` を上げるときは、[CHANGELOG.md](CHANGELOG.md) の `Unreleased` の内容を新しい版の節に移します。main に取り込んだら、Cowork 用の ZIP を添付して Release を作ります。ZIP がないと、サイトのダウンロードリンクが切れます。
-
-```sh
-(cd skills && zip -qr /tmp/kakei-kessan.zip kakei-kessan -x '*.DS_Store')
-gh release create v<版> /tmp/kakei-kessan.zip --target main --generate-notes
-```
+`skills/kakei-kessan/SKILL.md` の `metadata.version` を上げるときは、[CHANGELOG.md](CHANGELOG.md) の `Unreleased` の内容を新しい版の節に移します。main に取り込むと、[release.yml](.github/workflows/release.yml) がタグと Release を作り、Cowork 用の ZIP を添付します。Release のノートは CHANGELOG のその版の節です。
