@@ -23,6 +23,10 @@ find_workspace() {
   return 1
 }
 
+TOOLS="${KAKEI_TOOLS:-$HOME/.kakei-tools}"
+if [ -d "$TOOLS/bin" ]; then PATH="$TOOLS/bin:$PATH"; fi
+if [ -d "$TOOLS/fonts" ]; then export TYPST_FONT_PATHS="$TOOLS/fonts${TYPST_FONT_PATHS:+:$TYPST_FONT_PATHS}"; fi
+
 ROOT="$(find_workspace || echo "$PWD")"
 PERIODS="$ROOT/periods"
 DISCLOSURES="$ROOT/disclosures"

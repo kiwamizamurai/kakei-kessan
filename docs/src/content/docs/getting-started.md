@@ -16,6 +16,23 @@ description: AI に 1 行頼んで、最初の決算を出すまで
 - **ターミナル**：一度も Claude Code とやり取りしていないと、リンクは反応しません。
 - ボタンが反応しないときは、下の 1 行をコピーして渡してください。
 
+## Claude Cowork で始める（試験的）
+
+Cowork は、上のボタンや 1 行の指示ではスキルが入りません。先にアップロードします。
+
+1. [kakei-kessan.zip をダウンロード](https://github.com/kiwamizamurai/kakei-kessan/releases/latest/download/kakei-kessan.zip)する。
+2. [claude.ai/plugins](https://claude.ai/plugins) で「Add」→「Upload plugin」を選び、ZIP を渡す。
+3. Cowork で、家計データを置く空のフォルダを接続する。
+4. 下のボタンを押して、内容を確かめて送信する。
+
+<p>
+  <a class="open-claude" href="claude://cowork/new?q=kakei-kessan%20%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%A7%E3%80%81%E5%AE%B6%E8%A8%88%E3%81%AE%E6%B1%BA%E7%AE%97%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6">Claude Cowork で始める</a>
+</p>
+
+Cowork では処理がクラウドで行われます。読んだ明細や金額は Anthropic のサーバーで扱われるので、金額は口頭か CSV で渡すことをおすすめします。
+
+何も入っていない Linux で PDF が出るところまでは確認していますが、Cowork の上ではまだ確かめていません。うまく動かないときは [Issue](https://github.com/kiwamizamurai/kakei-kessan/issues) で知らせてください。
+
 ## 1 行で始める
 
 AI エージェント（Claude Desktop の Code か、ターミナルの Claude Code を想定）に、次の 1 行を渡します。

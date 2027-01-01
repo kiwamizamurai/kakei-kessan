@@ -22,6 +22,8 @@ sidebar:
 https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをインストールして、家計の決算を始めて
 ```
 
+Claude Cowork で使う場合は、先にスキルをアップロードします（[はじめかた](getting-started/#claude-cowork-で始める試験的)）。
+
 ## できること
 
 家族のお金の話を、楽しく、会計の考え方にもとづいてできます。収支は損益計算書、財産は貸借対照表、旅行やプレゼントは株主還元の考え方で整理するので、使ううちに会計やファイナンスの言葉が身につきます。
