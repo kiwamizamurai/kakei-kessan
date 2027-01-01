@@ -93,6 +93,14 @@
   }
   #text(size: 9.5pt)[（注）累計の還元性向　#pct(payout(ytd))（前年同期 #pct(payout(ytd-ly))）。直近に公表されている還元方針からの修正の有無　：　無]
 
+  #let benefits = yaml("data.yaml").at("benefits", default: ())
+  #if benefits.len() > 0 [
+    #v(2mm)
+    #text(weight: "bold")[（参考）#benefit-name(return-node)（ふるさと納税の返礼品）の予定]
+    #benefit-table(benefits)
+    #text(size: 9.5pt)[（注）寄附額は支出に含めております。返礼品は現金ではないため、収入、還元額及び還元性向には含めておりません。]
+  ]
+
   #v(2mm)
   #text(weight: "bold")[（参考）内部留保（積立）の状況]
 ] else [

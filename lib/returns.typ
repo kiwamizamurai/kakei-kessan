@@ -54,3 +54,15 @@
   place(dx: 15.24mm, dy: 42mm, return-chart(196mm, 100mm, cats, return-series(node, by), return-ratios(node, by, surplus), faded: faded, cat-size: cat-size, ratio-labels: ratio-labels, y-label: node.label + "（万円）"))
   data-table(216mm, 49.53mm, (48mm, 22mm, 20mm, 18mm), (("還元方針", "基準", "実績", "判定"), ..policy-rows(policy, payout, liquidity)), font: 10pt)
 }
+
+#let benefit-name(node) = node.label.replace("還元", "優待")
+
+#let _benefit-rows(items) = (
+  ..items.map(b => (b.name, yen(b.donation), yen(b.value), b.arrival)),
+  ("合計", yen(items.map(b => b.donation).sum()), yen(items.map(b => b.value).sum()), NA),
+)
+
+#let benefit-table(items, size: 9.5pt) = grid-table((62mm, 30mm, 30mm, 40mm), ("返礼品", "寄附額", "返礼品の目安額", "届く時期"), size: size, .._benefit-rows(items))
+
+#let benefit-panel(items) = data-table(15.24mm, 49.53mm, (110mm, 50mm, 50mm, 60mm), (("返礼品（ふるさと納税）", "寄附額（円）", "返礼品の目安額（円）", "届く時期"), .._benefit-rows(items)), font: 12pt)
+

@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-上場企業の決算説明会資料をまねた 16:9 のスライドです。月次（`monthly/presentation.typ`、16 枚）と四半期（`quarterly/presentation.typ`、33 枚）があります。固定費の指標、貯蓄率の逆ツリー、予想の前提と感応度のスライドは [月次情報とお知らせ](/kakei-kessan/documents/disclosures/) で説明します。家族還元のスライドは、profile に `family-return` の役割があるときだけ出ます。表・KPI・グラフは data から作り、スライドのタイトルと箇条書きは毎期書きます。
+上場企業の決算説明会資料をまねた 16:9 のスライドです。月次（`monthly/presentation.typ`、16 枚）と四半期（`quarterly/presentation.typ`、33 枚）があります。家族還元のスライドは、profile に `family-return` の役割があるときだけ出ます。表・KPI・グラフは data から作り、スライドのタイトルと箇条書きは毎期書きます。
 
 ![表紙](../../../assets/screenshots/monthly-cover.png)
 
@@ -68,3 +68,24 @@ sidebar:
 - 翌期の計画・施策・リスク
 
 タイトルや箇条書きの数値は手書きです。表やグラフの数値と食い違わないように確かめてください。
+
+## 分析と還元のスライド
+
+| スライド | 資料 | 中身 | 使うデータ |
+| --- | --- | --- | --- |
+| 固定費の指標 | 月次 | 定額契約の月額を、新規・解約・値上げ・値下げに分ける | `fixed-costs` |
+| 貯蓄率の逆ツリー | 四半期 | 貯蓄率を支出の区分と生活費の費目に分解する | `pl.ytd` `pl.ytd-last-year` |
+| 予想の前提と感応度 | 四半期 | 前提の一覧と、収入・支出・資産が動いたときの影響額 | `assumptions` `sensitivity` |
+| キャッシュ・アロケーション | 四半期 | 資金の源泉と使い道を 2 本の棒で示す | `cf` |
+| 家族還元の状況 | 月次・四半期 | 普通・記念・特別配当と還元性向、方針の判定 | `returns` `return-policy` |
+| 家族優待 | 四半期 | ふるさと納税の返礼品と寄附額 | `benefits` |
+
+![キャッシュ・アロケーション](../../../assets/screenshots/quarterly-allocation.png)
+
+![家族還元の状況](../../../assets/screenshots/quarterly-return.png)
+
+![固定費の指標](../../../assets/screenshots/monthly-fixed-costs.png)
+
+![貯蓄率の逆ツリー](../../../assets/screenshots/quarterly-ratio-tree.png)
+
+![予想の前提と感応度](../../../assets/screenshots/quarterly-sensitivity.png)

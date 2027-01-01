@@ -98,4 +98,4 @@ profile に `family-return` の役割がある場合は、`pl` の各列に還�
 | 四半期 | `assumptions` | `label` `value` の一覧 |
 | 四半期 | `sensitivity` | `label` `account`（科目キー）`rate`（変化率） |
 | 四半期 | `acquisition` | `name` `cost` `scheduled` `useful-years` `running-change`（年間の維持費の増減）と `funding`（`label` `amount` `from-cash`） |
-
+| 四半期・年度 | `benefits` | ふるさと納税の返礼品ごとの `name` `donation`（寄附額）`value`（返礼品の目安額）`arrival`（届く時期） |

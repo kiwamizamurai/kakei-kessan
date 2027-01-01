@@ -150,3 +150,8 @@ equipment-plans:
     budget: 2000000
     funding: "自己資金と一部ローン"
     note: "子の成長に伴う検討"
+benefits:
+  - {name: "米（定期便3回）", donation: 40000, value: 12000, arrival: "2027年1月〜3月"}
+  - {name: "冷凍ハンバーグ", donation: 20000, value: 6000, arrival: "2027年2月"}
+  - {name: "子ども向けの果物", donation: 20000, value: 6000, arrival: "2027年3月"}
+  - {name: "洗剤の詰め合わせ", donation: 10000, value: 3000, arrival: "2027年1月"}

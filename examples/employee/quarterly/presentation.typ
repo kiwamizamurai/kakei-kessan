@@ -332,6 +332,12 @@
   ("累進配当を継続", "還元額は2024年以降、前年を下回っていない。"),
 ), size: 11.5pt)
 #pagebreak()
+#let benefits = yaml("data.yaml").at("benefits", default: ())
+#if benefits.len() > 0 and return-node != none [
+  #header(benefit-name(return-node) + "：ふるさと納税の返礼品", subtitle: "寄附額は支出に含む。返礼品は収入と還元性向に含めない")
+  #benefit-panel(benefits)
+  #pagebreak()
+]
 #header("内部留保（積立）の推移と計画", subtitle: "投資残高は積立ベース（評価変動は含まない見通し）")
 #let saving-rest = saving.this-year.plan - saving.this-year.quarters.sum()
 #let balance-fy = of-role(cur-bs, "investments") + saving-rest
