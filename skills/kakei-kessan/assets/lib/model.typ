@@ -393,6 +393,10 @@
   let value(x) = if x == none { 0 } else { x }
   let groups = years.map(y => cash-flow-groups(book.accounts, cf-of(y), surplus-of-year(y)).map(value))
   let living = find-role(book.accounts, "living-cost")
+  let sum-role(side, role, values) = {
+    let found = walk(side).map(e => e.node).filter(n => n.at("role", default: none) == role).map(n => amount(values, n)).filter(v => v != none)
+    if found.len() == 0 { none } else { found.sum() }
+  }
   let history = (
     years: years,
     income: years.map(y => _totals(book, pl-of(y)).income),
@@ -403,6 +407,9 @@
     cash-flow: book.accounts.cash-flow.enumerate().map(((i, g)) => (g.key, groups.map(v => v.at(i)))).to-dict(),
     cash-end: years.map(y => value(_cash(book, stock-of(y)))),
     living-cost: years.map(y => if living == none { 0 } else { value(amount(pl-of(y), living)) }),
+    tax: years.map(y => sum-role(book.accounts.expense, "tax", pl-of(y))),
+    interest: years.map(y => sum-role(book.accounts.expense, "interest", pl-of(y))),
+    debt: years.map(y => { let stock = _stock(book, y, 12); if stock == none { none } else { sum-role(book.accounts.liabilities, "borrowing", stock) } }),
     saving: years.map(y => {
       let s = _year(book, y)
       if s != none and "saving" in s { s.saving } else { _saved(book, _span(y, 1, 12)) }

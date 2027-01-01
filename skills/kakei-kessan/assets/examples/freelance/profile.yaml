@@ -64,6 +64,7 @@ accounts:
           label: "その他経費"
     - key: "tax"
       label: "税金・社会保険料"
+      role: "tax"
   assets:
     - key: "current"
       label: "流動資産"
@@ -90,6 +91,7 @@ accounts:
       label: "カード未払金"
     - key: "loan"
       label: "借入金"
+      role: "borrowing"
   equity:
     - key: "capital"
       label: "家計元本"

@@ -1,7 +1,7 @@
 #import "/lib/report.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/chart.typ": column-chart, allocation-chart
-#import "/lib/disclosure.typ": extra-indicator-rows
+#import "/lib/disclosure.typ": extra-indicator-rows, indicator-note
 #import "/lib/model.typ": model
 #let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
@@ -76,6 +76,8 @@
 　　　2．貯蓄率は、剰余を収入で除して算出しております。\
 　　　3．流動性は、現金及び預金等の期末残高を生活費の月平均で除して算出しております。#if has("vehicle") [\
 　　　4．純資産額及び総資産額には、車両の見積時価を含めております。]]
+
+#text(size: 9pt)[#indicator-note(hy)]
 
 #h2[2【沿革】]
 

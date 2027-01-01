@@ -69,6 +69,7 @@ accounts:
       label: "カード未払金"
     - key: "student-loan"
       label: "奨学金（貸与）"
+      role: "borrowing"
   equity:
     - key: "capital"
       label: "家計元本"
