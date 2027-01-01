@@ -1,13 +1,16 @@
 #import "/lib/slides.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/disclosure.typ": volume-price-slide
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let profile = yaml("../profile.yaml")
 #let (household, accounts) = profile
 #let return-policy = profile.at("return-policy", default: none)
 #let has-policy = return-policy != none and "payout-floor" in return-policy and "liquidity-floor" in return-policy
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = data
 
-#let fixed-costs = yaml("data.yaml").at("fixed-costs", default: ())
+#let fixed-costs = data.at("fixed-costs", default: ())
 #show: slides
 
 #let y = period.year
@@ -19,7 +22,7 @@
 #let (income, expense, surplus, assets, liabilities, equity, savings-rate, role, cash-flow-groups, return-node, returned, payout) = book(accounts)
 #let has-returns = return-node != none and "children" in return-node
 #let return-history = fill-returns(return-node, history.at("return-by", default: none))
-#let returns = yaml("data.yaml").at("returns", default: (:))
+#let returns = data.at("returns", default: (:))
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -49,6 +52,7 @@
   "収入の内訳",
   "支出の明細",
   ..if return-history != none { ("家族還元の状況",) },
+  ..if "counts" in data { ("回数と単価の分解",) },
   "月次推移",
   "財政状態・キャッシュ・フロー",
   "年間計画の進捗",
@@ -89,7 +93,7 @@
   )
 }
 #let expense-ratio(v) = share(expense(v), income(v))
-#header("収支サマリー", subtitle: "単位：円、収入比は収入を100とした割合")
+#header("収支サマリー", subtitle: "単位：円、収入比は収入を100とした割合。" + one-off-text(data.at("one-offs", default: ()), surplus(cur)))
 #data-table(15.24mm, 50.8mm, (39.4mm, 38.1mm, 24.1mm, 38.1mm, 24.1mm, 38.1mm, 24.1mm, 26.7mm, 26.7mm), (
   ("科目", "前月 実績", "収入比", "当月 予算", "収入比", "当月 実績", "収入比", "前月比", "予算比"),
   summary-row("収入", income),
@@ -162,6 +166,11 @@
   ("費目", "前月", "予算", "当月", "明細・コメント"),
   ..expense-rows,
 ), font: 10.5pt, highlight: 3)
+#for c in data.at("counts", default: ()) [
+  #pagebreak()
+  #header(c.label + "：増減を回数と単価に分ける", subtitle: "当月と前年同月の比較")
+  #volume-price-slide(c)
+]
 #pagebreak()
 #if return-history != none [
   #header("家族還元の状況：年累計" + man(returned(ytd)) + "万円、〔条件の充足状況を記載〕", subtitle: "直近" + str(history.labels.len()) + "ヶ月")

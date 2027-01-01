@@ -1,7 +1,9 @@
 #import "/lib/report.typ": *
 #import "/lib/returns.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns) = data
 
 #let y = period.year
 #let q = period.quarter

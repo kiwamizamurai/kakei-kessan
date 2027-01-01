@@ -1,7 +1,8 @@
 #import "/lib/report.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts) = yaml("../profile.yaml")
-#let data = yaml("data.yaml")
 #let (period, forecast, last-fiscal-year) = data
 #let previous = data.at("previous-forecast", default: none)
 #let y = period.year
@@ -29,6 +30,8 @@
   収入面では、昇給後の給与の月額が300,000円となり、期初の想定（295,000円）を上回りました。また、6月の賞与の実績を踏まえ、年間の賞与が期初の想定（900,000円）を上回る940,000円となる見込みであります。
 
   支出面では、食費と光熱・通信費が価格上昇の影響を受けておりますが、固定費の見直し等により、全体では前回発表予想を下回る見込みであります。
+
+  #assumption-table(data.at("assumptions", default: ()))
 
   #h2[3．自己還元予想]
 

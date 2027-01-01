@@ -1,8 +1,10 @@
 #import "/lib/slides.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns, long-term) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns, long-term) = data
 
 #show: slides
 
@@ -160,6 +162,11 @@
   ("手元資金が積み上がる", "増加は" + man(cf-cur.sum()) + "万円で、積立" + man(-cf-cur.at(1)) + "万円を上回る。流動性は目標を超えており、配分の見直しが次の課題。"),
   ("返済も約定どおり", "奨学金を" + man(-cf-cur.at(2)) + "万円返済した。"),
 ), size: 12pt)
+#if "allocation-plan" in data [
+  #pagebreak()
+  #header("資金配分の計画と進捗", subtitle: "単位：円、実績は第" + str(q) + "四半期累計")
+  #data-table(15.24mm, 50.8mm, (60mm, 36mm, 36mm, 36mm, 24mm, 114mm), (("項目", "当初計画", "最新計画", "実績", "進捗率", "見直しの背景"), ..allocation-plan-rows(data.allocation-plan)), font: 12pt, text-columns: (0, 5))
+]
 #pagebreak()
 #section-divider("02", "収入の状況", ("収入源別サマリー", "収入の内訳", "投資残高と配当・利子等"))
 #pagebreak()
@@ -287,8 +294,7 @@
 ), size: 12.5pt)
 #pagebreak()
 #header("予想の前提と感応度", subtitle: "基準額は累計を年換算した金額（資産は直近の残高）")
-#let forecast-data = yaml("data.yaml")
-#sensitivity-panel(accounts, forecast-data.assumptions, forecast-data.sensitivity, ytd, qm1, cur-bs)
+#sensitivity-panel(accounts, data.assumptions, data.sensitivity, ytd, qm1, cur-bs)
 #plain-lines(17.78mm, 140mm, 304.8mm, (
   "・給与の減少は、支出の項目より金額の影響が大きい。勤務を続けられる健康の維持が、剰余を守るうえで最も重要。",
   "・投資有価証券の価格変動は剰余には影響せず、評価差額等を通じて純資産に反映する。",
@@ -331,7 +337,7 @@
   ("累進配当を継続", "通期の予定は前年の" + yen(long-term.return-by.values().map(v => v.at(1)).sum()) + "円を上回る。"),
 ), size: 11.5pt)
 #pagebreak()
-#let benefits = yaml("data.yaml").at("benefits", default: ())
+#let benefits = data.at("benefits", default: ())
 #if benefits.len() > 0 and return-node != none [
   #header(benefit-name(return-node) + "：ふるさと納税の返礼品", subtitle: "寄附額は支出に含む。返礼品は収入と還元性向に含めない")
   #benefit-panel(benefits)

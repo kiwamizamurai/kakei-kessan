@@ -1,0 +1,68 @@
+"2024":
+  saving: {monthly: 12000, plan: 144000, balance: 600000}
+  initial-surplus: 400000
+"2025":
+  saving: {monthly: 15000, plan: 180000}
+  allocated: []
+  initial-surplus: 450000
+"2026":
+  budget:
+    monthly:
+      income: 440000
+      rent: 95000
+      food: 60000
+      utilities: 27000
+      education: 45000
+      other-living: 43000
+      family-return: 29000
+      insurance: 20000
+      tax: 95000
+    months:
+      "12": {income: 1170000, expense: 1000000}
+  plan-ytd:
+    "3": {income: 4700000, expense: 4470000}
+  forecast:
+    - {as-of: "2026-01", income: 6770000, expense: 6190000, announced: "2026年2月○日"}
+    - as-of: "2026-09"
+      income: 6790000
+      expense: 6290000
+      remaining: {salary: 1260000, bonus: 750000, allowance: 60000, dividend: 2300, expense: 1827600}
+  saving: {monthly: 20000, plan: 240000}
+  return-plan: 665000
+  allocated: []
+  assumptions:
+    - {label: "給与・賞与", value: "現行の水準を継続"}
+    - {label: "食料・エネルギー価格", value: "前年比+5％"}
+    - {label: "教育費", value: "改定後の月謝と冬期講習"}
+    - {label: "投資の期末評価", value: "9月末から横ばい"}
+  sensitivity:
+    - {label: "食費が上がる", account: "food", rate: 0.05}
+    - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+    - {label: "教育費が増える", account: "education", rate: 0.1}
+    - {label: "給与収入が減る", account: "salary", rate: -0.1}
+    - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+  acquisition:
+    name: "冷蔵庫と洗濯機の買い替え"
+    cost: 330000
+    scheduled: "2027年6月（予定）"
+    useful-years: 10
+    running-change: -12000
+    funding:
+      - {label: "2027年6月の賞与", amount: 230000}
+      - {label: "手元資金", amount: 100000, from-cash: true}
+  equipment-plans:
+    - {name: "自動車の買い替え", timing: "2031年", budget: 1800000, funding: "自己資金と一部ローン", note: "現在の車両の更新を想定"}
+    - {name: "冷蔵庫と洗濯機の買い替え", timing: "2027年6月", budget: 330000, funding: "自己資金（賞与と手元資金）", note: "取得時に費用処理"}
+    - {name: "教育資金の積立", timing: "継続", budget: 240000, funding: "自己資金（NISA）", note: "子の進学に備える"}
+  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  long-term:
+    surplus: [500000, 600000, 720000]
+    initial-surplus: [580000, 600000, 720000]
+    return-by:
+      return-ordinary: [357000, 366000, 378000]
+      return-memorial: [58000, 60000, 62000]
+      return-special: [250000, 260000, 270000]
+  counts:
+    - {label: "外食・こづかい", unit: "回"}
+"2027":
+  saving: {monthly: 25000, plan: 300000}

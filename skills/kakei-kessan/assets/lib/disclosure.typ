@@ -2,39 +2,128 @@
 #import "format.typ": *
 #import "ledger.typ": *
 #import "report.typ": grid-table
-#import "slides.typ": data-table, plain-lines
+#import "slides.typ": data-table, plain-lines, bullets
 #import "chart.typ": bridge-chart
 
 #let _month-rates(cur, base) = cur.zip(base).map(((c, b)) => if b == none or b == 0 or c == none { NA } else { num(c / b * 100, digits: 1) })
 
 #let _totals(by, nodes, n) = range(n).map(i => nodes.map(c => by.at(c.key, default: ()).at(i, default: 0)).sum(default: 0))
 
+#let _sum(values) = values.filter(v => v != none).sum(default: 0)
+
+#let _ratio(cur, base) = if base == none or base == 0 or cur == none { NA } else { num(cur / base * 100, digits: 1) }
+
+#let _thousand(v) = if v == none { NA } else { yen(calc.round(v / 1000)) }
+
+#let _unit-price(amount, count) = if count == 0 { none } else { amount / count }
+
+#let _volume-price(c, i) = {
+  let now-price = _unit-price(c.amount.at(i), c.count.at(i))
+  let past-price = _unit-price(c.amount-last-year.at(i), c.count-last-year.at(i))
+  if now-price == none or past-price == none { return (none, none) }
+  let volume = calc.round((c.count.at(i) - c.count-last-year.at(i)) * past-price)
+  (volume, c.amount.at(i) - c.amount-last-year.at(i) - volume)
+}
+
+#let volume-price-slide(c) = {
+  let i = c.amount.len() - 1
+  let (volume, price) = _volume-price(c, i)
+  if volume == none { return }
+  let items = (("前年同月", c.amount-last-year.at(i), "start"), ("回数", volume, "delta"), ("単価", price, "delta"), ("当月", c.amount.at(i), "end"))
+  place(dx: 17.78mm, dy: 47mm, bridge-chart(190mm, 100mm, items, div: 1000, y-label: "千円", invert: true))
+  bullets(218mm, 55mm, 105mm, (
+    ("回数 " + str(c.count-last-year.at(i)) + " → " + str(c.count.at(i)) + " " + c.unit, "前年の単価で測った影響は " + signed(volume) + "円。"),
+    ("1" + c.unit + "当たり " + yen(calc.round(c.amount-last-year.at(i) / c.count-last-year.at(i))) + " → " + yen(calc.round(c.amount.at(i) / c.count.at(i))) + "円", "単価の影響は " + signed(price) + "円。"),
+  ), size: 13pt)
+}
+
 #let monthly-rate-table(accounts, history, counts: ()) = {
   let months = history.labels
   let n = months.len()
-  let last = history.last-year
+  let size = 9.5pt
+  let ytd = range(n - history.at("this-year", default: n), n)
+  let last = history.at("last-year", default: none)
   let nodes = accounts.expense.filter(c => c.key in history.expense-by)
   let expense = _totals(history.expense-by, nodes, n)
-  let last-expense = _totals(last.expense-by, nodes, n)
-  let blank(label) = (table.cell(colspan: n + 1, fill: HEADER-FILL, align(left, text(size: 10pt, strong(label)))),)
-  let line(label, values) = (align(left, text(size: 10pt, label)), ..values.map(v => align(right, text(size: 10pt, v))))
-  let cells = (table.cell(fill: HEADER-FILL, text(size: 10pt, strong("項目"))), ..months.map(m => table.cell(fill: HEADER-FILL, align(center, text(size: 10pt, strong(m))))))
-  cells += blank("収支（前年同月比 ％）")
-  cells += line("収入", _month-rates(history.income, last.income))
-  cells += line("支出", _month-rates(expense, last-expense))
-  for c in nodes { cells += line("　" + short-label(c), _month-rates(history.expense-by.at(c.key), last.expense-by.at(c.key))) }
-  cells += blank("貯蓄率（％）")
-  cells += line("当年", history.income.zip(expense).map(((i, e)) => rate(share(i - e, i))))
-  cells += line("前年", last.income.zip(last-expense).map(((i, e)) => rate(share(i - e, i))))
-  for c in counts {
-    let unit-price(amounts, times) = amounts.zip(times).map(((a, t)) => if t == 0 { none } else { a / t })
-    cells += blank(c.label + "の内訳（前年同月比 ％）")
-    cells += line("金額", _month-rates(c.amount, c.amount-last-year))
-    cells += line("回数", _month-rates(c.count, c.count-last-year))
-    cells += line("1" + c.unit + "当たり単価", _month-rates(unit-price(c.amount, c.count), unit-price(c.amount-last-year, c.count-last-year)))
-    cells += line("（参考）回数（" + c.unit + "）", c.count.map(v => str(v)))
+  let blank(label) = (table.cell(colspan: n + 2, fill: HEADER-FILL, align(left, text(size: size, strong(label)))),)
+  let line(label, values, total) = (align(left, text(size: size, label)), ..values.map(v => align(right, text(size: size, v))), table.cell(fill: HEADER-FILL, align(right, text(size: size, total))))
+  let pick(values) = ytd.map(i => values.at(i))
+  let versus(label, cur, base) = if base == none {
+    line(label, range(n).map(_ => NA), NA)
+  } else {
+    line(label, _month-rates(cur, base), _ratio(_sum(pick(cur)), _sum(pick(base))))
   }
-  table(columns: (52mm, ..months.map(_ => 1fr)), stroke: 0.5pt + RULE, inset: (x: 2.5pt, y: 4.6pt), ..cells)
+  let header = months.enumerate().map(((i, m)) => m + if history.at("preliminary", default: ()).at(i, default: false) { "P" } else { "" })
+  let cells = (table.cell(fill: HEADER-FILL, text(size: size, strong("項目"))), ..header.map(m => table.cell(fill: HEADER-FILL, align(center, text(size: size, strong(m))))), table.cell(fill: HEADER-FILL, align(center, text(size: size, strong("当年累計")))))
+  cells += blank("収支（前年同月比 ％）")
+  cells += versus("収入", history.income, if last == none { none } else { last.income })
+  cells += versus("支出", expense, if last == none { none } else { _totals(last.expense-by, nodes, n) })
+  for c in nodes { cells += versus("　" + short-label(c), history.expense-by.at(c.key), if last == none { none } else { last.expense-by.at(c.key) }) }
+  cells += blank("貯蓄率（％、前年差は pt）")
+  let rate-of(i, e) = share(i - e, i)
+  let now = history.income.zip(expense).map(((i, e)) => rate-of(i, e))
+  let now-total = rate-of(_sum(pick(history.income)), _sum(pick(expense)))
+  cells += line("当年", now.map(rate), rate(now-total))
+  if last != none {
+    let last-expense = _totals(last.expense-by, nodes, n)
+    let past = last.income.zip(last-expense).map(((i, e)) => rate-of(i, e))
+    let past-total = rate-of(_sum(pick(last.income)), _sum(pick(last-expense)))
+    let point(a, b) = if a == none or b == none { NA } else { num((a - b) * 100, digits: 1, sign: true) }
+    cells += line("前年", past.map(rate), rate(past-total))
+    cells += line("前年差", now.zip(past).map(((a, b)) => point(a, b)), point(now-total, past-total))
+  }
+  if "cash" in history {
+    cells += blank("月末残高（千円）")
+    cells += line("純資産", history.net-assets.map(_thousand), _thousand(history.net-assets.last()))
+    cells += line("現金及び預金等", history.cash.map(_thousand), _thousand(history.cash.last()))
+  }
+  if history.at("one-off", default: ()).any(v => v != 0) {
+    let core = history.surplus.zip(history.one-off).map(((s, o)) => s - o)
+    cells += blank("剰余の内訳（千円）")
+    cells += line("剰余", history.surplus.map(_thousand), _thousand(_sum(pick(history.surplus))))
+    cells += line("　うち一過性・期ずれ", history.one-off.map(_thousand), _thousand(_sum(pick(history.one-off))))
+    cells += line("巡航剰余", core.map(_thousand), _thousand(_sum(pick(core))))
+  }
+  for c in counts {
+    let split = range(n).map(i => _volume-price(c, i))
+    cells += blank(c.label + "の内訳（前年同月比 ％）")
+    cells += versus("金額", c.amount, c.amount-last-year)
+    cells += versus("回数", c.count, c.count-last-year)
+    cells += versus("1" + c.unit + "当たり単価", c.amount.zip(c.count).map(((a, t)) => _unit-price(a, t)), c.amount-last-year.zip(c.count-last-year).map(((a, t)) => _unit-price(a, t)))
+    cells += line("回数による増減（千円）", split.map(x => _thousand(x.at(0))), _thousand(_sum(pick(split.map(x => x.at(0))))))
+    cells += line("単価による増減（千円）", split.map(x => _thousand(x.at(1))), _thousand(_sum(pick(split.map(x => x.at(1))))))
+    cells += line("（参考）回数（" + c.unit + "）", c.count.map(v => str(v)), str(_sum(pick(c.count))))
+  }
+  table(columns: (46mm, ..months.map(_ => 1fr), 18mm), stroke: 0.5pt + RULE, inset: (x: 2.5pt, y: 2.6pt), ..cells)
+}
+
+#let one-off-total(items) = items.map(x => x.amount).sum(default: 0)
+
+#let one-off-text(items, surplus) = if items.len() == 0 { "" } else {
+  "一過性・期ずれ（" + items.map(x => x.label + " " + signed(x.amount) + "円").join("、") + "）を除く剰余は " + yen(surplus - one-off-total(items)) + "円です。"
+}
+
+#let one-off-note(items, surplus) = if items.len() > 0 { text(size: 9.5pt)[（注）#one-off-text(items, surplus)] }
+
+#let assumption-table(items) = if items.any(a => "previous" in a) {
+  grid-table((60mm, 55mm, 55mm), ("前提", "前回", "今回"), ..items.map(a => (a.label, a.at("previous", default: NA), a.value)), numeric: false)
+}
+
+#let allocation-plan-rows(items) = items.map(x => (
+  x.label,
+  yen(x.original),
+  yen(x.latest),
+  yen(x.actual),
+  pct(share(x.actual, x.latest)),
+  x.at("note", default: ""),
+))
+
+#let extra-indicator-rows(history) = {
+  let n = history.years.len()
+  (
+    ("1人当たり純資産", ..range(n).map(i => calc.round(history.net-assets.at(i) / history.members.at(i)))),
+    ("純資産成長率（％）", ..range(n).map(i => if i == 0 or history.net-assets.at(i - 1) <= 0 { NA } else { rate(history.surplus.at(i) / history.net-assets.at(i - 1)) })),
+  )
 }
 
 #let fixed-cost-kind(item) = {
@@ -146,7 +235,7 @@
   }
 }
 
-#let revision-table(previous, revised, last) = {
+#let _revision-figures(previous, revised, last) = {
   let figures(f) = (f.income, f.expense, f.income - f.expense, share(f.income - f.expense, f.income))
   let money(label, v) = (label, yen(v.at(0)), yen(v.at(1)), yen(v.at(2)), pct(v.at(3)))
   let a = figures(previous)
@@ -158,6 +247,14 @@
     ("増減率（％）", ..range(3).map(i => rate(growth(b.at(i), a.at(i)))), NA),
     money("（参考）前期実績", figures(last)),
   )
+}
+
+#let revision-table(previous, revised, last) = {
+  _revision-figures(previous, revised, last)
+  if "reasons" in revised {
+    v(2mm)
+    grid-table((46mm, 31mm, 93mm), ("主な修正項目", "剰余への影響", "内容"), ..revised.reasons.map(r => (r.label, signed(r.amount), r.note)), aligns: (left, right, left))
+  }
 }
 
 #let acquisition-impact(acquisition, cash, monthly-living) = {

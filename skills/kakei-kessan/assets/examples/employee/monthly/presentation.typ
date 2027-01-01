@@ -1,9 +1,12 @@
 #import "/lib/slides.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/disclosure.typ": *
-#let fixed-costs = yaml("data.yaml").at("fixed-costs", default: ())
+#import "/lib/disclosure.typ": volume-price-slide
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
+#let fixed-costs = data.at("fixed-costs", default: ())
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, returns) = data
 
 #show: slides
 
@@ -43,11 +46,12 @@
   "3.　収入の内訳",
   "4.　支出の明細と固定費の指標",
   "5.　家族還元の状況",
-  "6.　月次推移",
-  "7.　財政状態・キャッシュ・フロー",
-  "8.　年間計画の進捗",
-  "9.　" + str(nm.month) + "月の計画",
-  "10.　参考資料",
+  "6.　回数と単価の分解",
+  "7.　月次推移",
+  "8.　財政状態・キャッシュ・フロー",
+  "9.　年間計画の進捗",
+  "10.　" + str(nm.month) + "月の計画",
+  "11.　参考資料",
 ), size: 16pt, gap: 3.2mm)
 #pagebreak()
 #header("ハイライト")
@@ -82,7 +86,7 @@
   )
 }
 #let expense-ratio(v) = share(expense(v), income(v))
-#header("収支サマリー", subtitle: "単位：円、収入比は収入を100とした割合")
+#header("収支サマリー", subtitle: "単位：円、収入比は収入を100とした割合。" + one-off-text(data.at("one-offs", default: ()), surplus(cur)))
 #data-table(15.24mm, 50.8mm, (39.4mm, 38.1mm, 24.1mm, 38.1mm, 24.1mm, 38.1mm, 24.1mm, 26.7mm, 26.7mm), (
   ("科目", "前月 実績", "収入比", "当月 予算", "収入比", "当月 実績", "収入比", "前月比", "予算比"),
   summary-row("収入", income),
@@ -171,6 +175,11 @@
 #header("固定費の指標：月額は" + man(fixed-cost-summary(fixed-costs).end) + "万円、年初から" + man(fixed-cost-summary(fixed-costs).start - fixed-cost-summary(fixed-costs).end) + "万円減", subtitle: "毎月定額で支払う契約。グラフは月額の増減の内訳")
 #fixed-cost-panel(fixed-costs)
 #pagebreak()
+#for c in data.at("counts", default: ()) [
+  #header(c.label + "：増減を回数と単価に分ける", subtitle: "当月と前年同月の比較")
+  #volume-price-slide(c)
+  #pagebreak()
+]
 #header("月次推移")
 #place(dx: 17.78mm, dy: 45.72mm, combo-chart(193.04mm, 86.11mm, history.labels,
   (name: "収入（左軸）", color: ACCENT, values: history.income),

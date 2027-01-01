@@ -1,6 +1,8 @@
 #import "/lib/report.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts) = yaml("../profile.yaml")
-#let (period,) = yaml("data.yaml")
+#let (period,) = data
 #let y = period.year
 #let q = period.quarter
 

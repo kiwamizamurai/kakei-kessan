@@ -24,14 +24,15 @@
 | 来月の予定（旅行、引っ越し、賞与など） | 「今後の予定」が出る |
 | 前の月の明細 | 前月比と推移が出る（前の月の期間を作ってから、今月を作り直す） |
 | 科目の呼び名や分け方 | 表とグラフの項目が変わる |
-| 当月の予算 | 予算との比較が出る（`pl.budget` に `income` `expense`） |
-| 年間の見通し | 見通しが出る（`forecast` に `income` `expense`） |
-| 月額の契約 | 固定費の内訳が出る（`fixed-costs` に `name` と `amount` の一覧） |
+| 当月の予算 | 予算との比較が出る（`plans.yaml` の `budget.monthly` に `income` `expense`） |
+| 年間の見通し | 見通しが出る（`plans.yaml` の `forecast` に `as-of` `income` `expense`） |
+| 月額の契約 | 固定費の内訳が出る（その月の `fixed-costs`） |
+| 賞与などの一過性の収支 | それを除いた剰余が併記される（その月の `one-offs`） |
 | 前年の実績、キャッシュ・フロー | 通常版で載せられる |
 
 ## 3. 直して見せる
 
-`data.yaml` `comments.yaml` `profile.yaml` を直し、`check.sh` と `preview.sh` を実行して、PNG を確認してから、何が変わったかを伝える。1 に戻る。
+`records.yaml` `plans.yaml` `comments.yaml` `profile.yaml` を直し、`check.sh` と `preview.sh` を実行し、`comments.yaml` に書いた数値が直した後の表と合うかを見て、PNG を確認してから、何が変わったかを伝える。1 に戻る。
 
 ## 進め方
 

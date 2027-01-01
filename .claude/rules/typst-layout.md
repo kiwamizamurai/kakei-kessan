@@ -10,7 +10,7 @@ paths:
 ## 共通
 
 - 部品は `lib/` に自前で書く。
-- lib の import はルートからの絶対パス（`#import "/lib/report.typ": *`）。profile と data は相対パスで YAML を読む（`#let (household, accounts) = yaml("../profile.yaml")`、`#let (period, pl, …) = yaml("data.yaml")`）。期間フォルダにコピーしてもそのまま動くようにするため。
+- lib の import はルートからの絶対パス（`#import "/lib/report.typ": *`）。YAML は相対パスで読む（`#let (household, accounts) = yaml("../profile.yaml")`、`#let figures = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))`）。期間フォルダにコピーしてもそのまま動くようにするため。
 - ページ設定は `#show: report.with(...)`（A4 書類）か `#show: slides`（スライド）で行う。書類に `#set page` を直接書かない。
 - 命名は kebab-case。略語（`gt`、`hdr` など）を作らない。
 - フォントは `lib/theme.typ` の `SERIF`（短信・有報）と `SANS`（説明資料）。

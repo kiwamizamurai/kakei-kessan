@@ -4,6 +4,7 @@
 #import "/lib/report.typ": report, grid-table, h1, h2
 #import "/lib/slides.typ": slides, slide-header, kpi, data-table, bullets, cover-slide
 #import "/lib/chart.typ": column-chart, line-chart, hbar-chart
+#import "/lib/disclosure.typ": one-off-note
 
 #let _model(profile, data, comments) = {
   let accounts = profile.accounts
@@ -41,7 +42,8 @@
     unknown: unknown,
     budget: data.pl.at("budget", default: none),
     forecast: data.at("forecast", default: none),
-    fixed: data.at("fixed-costs", default: ()),
+    fixed: data.at("fixed-costs", default: ()).filter(x => x.current > 0).map(x => (name: x.name, amount: x.current)),
+    one-offs: data.at("one-offs", default: ()),
     household: profile.household,
     accounts: accounts,
     current: current,
@@ -160,6 +162,10 @@
   _summary-table(m)
   text(size: 9.5pt)[貯蓄率（剰余÷収入）　#pct(share(m.now.surplus, m.now.income))]
   if m.cushion != none { text(size: 9.5pt)[　　生活費で何か月分の現金　#num(m.cushion, digits: 1)か月] }
+  if m.one-offs.len() > 0 {
+    parbreak()
+    one-off-note(m.one-offs, m.now.surplus)
+  }
   v(3mm)
   h2[主要な指標]
   grid-table((1fr, 34mm, 70mm), ("指標", "当" + m.unit, "計算方法"), .._metrics(m), aligns: (left, right, left))
@@ -309,7 +315,7 @@
   if foot.len() > 0 { bullets(17mm, 145mm, 305mm, foot) }
   pagebreak()
   _header(m, "主要な指標：貯蓄率は" + pct(share(m.now.surplus, m.now.income)))
-  data-table(15.24mm, 46mm, (90mm, 50mm, 168mm), (("指標", "当" + m.unit, "計算方法"), .._metrics(m)), font: 13pt)
+  data-table(15.24mm, 46mm, (90mm, 50mm, 168mm), (("指標", "当" + m.unit, "計算方法"), .._metrics(m)), font: 13pt, text-columns: (0, 2))
   let returns = _returns(m)
   if returns != none {
     pagebreak()

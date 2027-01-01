@@ -1,10 +1,13 @@
 #import "/lib/report.typ": *
 #import "/lib/returns.typ": *
+#import "/lib/disclosure.typ": one-off-note
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let profile = yaml("../profile.yaml")
 #let (household, accounts) = profile
 #let return-policy = profile.at("return-policy", default: none)
 #let has-policy = return-policy != none and "payout-floor" in return-policy and "liquidity-floor" in return-policy
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history) = data
 
 #let y = period.year
 #let m = period.month
@@ -14,7 +17,7 @@
 
 #let (income, expense, surplus, assets, liabilities, equity, savings-rate, account, has, of-role, net-cash-change, comprehensive, return-node, returned, payout) = book(accounts)
 #let has-returns = return-node != none and "children" in return-node
-#let returns = yaml("data.yaml").at("returns", default: (:))
+#let returns = data.at("returns", default: (:))
 
 #let cur = pl.current
 #let prev = pl.previous
@@ -45,6 +48,7 @@
   (ym(y - 1, m), income(ly), NA, expense(ly), NA, surplus(ly), NA),
 )
 #text(size: 9.5pt)[（注）当月予算：収入#yen(income(budget))円、支出#yen(expense(budget))円、剰余#yen(surplus(budget))円（剰余の予算比#pct(share(surplus(cur), surplus(budget)))）。包括収支（当月）　#yen(comprehensive(cur, other-comprehensive.current))円]
+#one-off-note(data.at("one-offs", default: ()), surplus(cur))
 #grid-table((34mm, 38mm, 38mm, 38mm),
   ("", "当月", "前月", "前年同月"),
   ("貯蓄率（剰余÷収入）", pct(savings-rate(cur)), pct(savings-rate(prev)), pct(savings-rate(ly))),

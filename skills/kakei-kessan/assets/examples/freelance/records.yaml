@@ -1,0 +1,667 @@
+months:
+  "2024-12":
+    pl:
+      recurring: 317000
+      spot: 182700
+      dividend: 5300
+      housing: 102700
+      food: 65600
+      utilities: 45300
+      other-living: 94500
+      return-ordinary: 63300
+      return-memorial: 7700
+      return-special: 24000
+      outsourcing: 40500
+      tools: 34700
+      other-business: 17400
+      tax: 74300
+    counts:
+      "外食・こづかい": {amount: 38000, count: 10}
+  "2025-01":
+    pl:
+      recurring: 313400
+      spot: 176500
+      dividend: 5000
+      housing: 88500
+      food: 56400
+      utilities: 38700
+      other-living: 91300
+      return-ordinary: 38600
+      return-memorial: 2300
+      return-special: 9100
+      outsourcing: 35600
+      tools: 29300
+      other-business: 20400
+      tax: 65400
+    cf: {opening: 1180000}
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-02":
+    pl:
+      recurring: 316700
+      spot: 178300
+      dividend: 5000
+      housing: 91000
+      food: 58000
+      utilities: 39800
+      other-living: 93900
+      return-ordinary: 23200
+      return-memorial: 1400
+      return-special: 5400
+      outsourcing: 36700
+      tools: 30100
+      other-business: 21000
+      tax: 67300
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-03":
+    pl:
+      recurring: 319900
+      spot: 180200
+      dividend: 5000
+      housing: 87500
+      food: 55800
+      utilities: 38300
+      other-living: 90200
+      return-ordinary: 23200
+      return-memorial: 1300
+      return-special: 5500
+      outsourcing: 35200
+      tools: 28900
+      other-business: 20100
+      tax: 64600
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-04":
+    pl:
+      recurring: 321200
+      spot: 182200
+      dividend: 6600
+      housing: 89500
+      food: 57100
+      utilities: 39100
+      other-living: 92300
+      return-ordinary: 21800
+      return-memorial: 2500
+      return-special: 5000
+      outsourcing: 36000
+      tools: 29600
+      other-business: 20600
+      tax: 66200
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-05":
+    pl:
+      recurring: 324400
+      spot: 183900
+      dividend: 6700
+      housing: 88000
+      food: 56100
+      utilities: 38500
+      other-living: 90700
+      return-ordinary: 43500
+      return-memorial: 5000
+      return-special: 10000
+      outsourcing: 35500
+      tools: 29100
+      other-business: 20200
+      tax: 65000
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-06":
+    pl:
+      recurring: 324400
+      spot: 183900
+      dividend: 6700
+      housing: 89900
+      food: 57300
+      utilities: 39400
+      other-living: 92700
+      return-ordinary: 21700
+      return-memorial: 2500
+      return-special: 5000
+      outsourcing: 36200
+      tools: 29800
+      other-business: 20700
+      tax: 66500
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 10}
+  "2025-07":
+    pl:
+      recurring: 323500
+      spot: 184900
+      dividend: 9900
+      housing: 87400
+      food: 55700
+      utilities: 38200
+      other-living: 90200
+      return-ordinary: 20300
+      return-memorial: 2300
+      return-special: 4600
+      outsourcing: 21300
+      tools: 17500
+      other-business: 12200
+      tax: 64200
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-08":
+    pl:
+      recurring: 323500
+      spot: 184900
+      dividend: 9900
+      housing: 87600
+      food: 55800
+      utilities: 38300
+      other-living: 90300
+      return-ordinary: 40600
+      return-memorial: 4600
+      return-special: 9300
+      outsourcing: 21400
+      tools: 17500
+      other-business: 12200
+      tax: 64300
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-09":
+    pl:
+      recurring: 333000
+      spot: 190200
+      dividend: 10200
+      housing: 90600
+      food: 57800
+      utilities: 39700
+      other-living: 93400
+      return-ordinary: 27100
+      return-memorial: 3100
+      return-special: 6100
+      outsourcing: 22100
+      tools: 18200
+      other-business: 12600
+      tax: 66500
+    bs:
+      cash: 1380000
+      receivable: 50000
+      securities: 2100000
+      vehicle: 1256000
+      deposit: 150000
+      liabilities: 270000
+      capital: 2000000
+      retained: 1605000
+      valuation: -195000
+      revaluation: 1256000
+    cf: {receivable-change: 460000, securities-purchase: -720000, repayment: -60000}
+    oci: {valuation: -310000, revaluation: -144000}
+    saving: 80000
+    segment-cost: {recurring: 420000, spot: 250000}
+    counts:
+      "外食・こづかい": {amount: 30000, count: 9}
+  "2025-10":
+    pl:
+      recurring: 318700
+      spot: 176300
+      housing: 95800
+      food: 61400
+      utilities: 43400
+      other-living: 56000
+      return-ordinary: 40000
+      return-memorial: 2900
+      return-special: 5700
+      outsourcing: 50600
+      tools: 47000
+      other-business: 7200
+      tax: 65000
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 10}
+  "2025-11":
+    pl:
+      recurring: 341300
+      spot: 188700
+      housing: 92900
+      food: 59600
+      utilities: 42000
+      other-living: 54300
+      return-ordinary: 30000
+      return-memorial: 2100
+      return-special: 4300
+      outsourcing: 49100
+      tools: 45600
+      other-business: 7000
+      tax: 63100
+    oci: {valuation: 160000, revaluation: -32000}
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 10}
+  "2025-12":
+    pl:
+      recurring: 300000
+      spot: 215000
+      housing: 76300
+      food: 49000
+      utilities: 34600
+      other-living: 44700
+      return-ordinary: 40000
+      return-memorial: 15000
+      return-special: 70000
+      outsourcing: 40300
+      tools: 37400
+      other-business: 5800
+      tax: 51900
+    bs:
+      cash: 1450000
+      receivable: 450000
+      securities: 2000000
+      vehicle: 1200000
+      deposit: 150000
+      card: 260000
+      loan: 170000
+      capital: 2000000
+      retained: 1755000
+      valuation: -135000
+      revaluation: 1200000
+    cf:
+      receivable-change: -400000
+      payable-change: 60000
+      securities-purchase: -240000
+      securities-sale: 400000
+      borrowing: 100000
+    oci: {valuation: -100000, revaluation: -24000}
+    saving: 80000
+    counts:
+      "外食・こづかい": {amount: 40000, count: 9}
+    basics: {members: 1, bank-accounts: 8}
+  "2026-01":
+    pl:
+      recurring: 330000
+      spot: 200000
+      dividend: 5000
+      housing: 83700
+      food: 55800
+      utilities: 39300
+      other-living: 83200
+      return-ordinary: 35000
+      return-special: 30000
+      outsourcing: 36900
+      tools: 29500
+      other-business: 18400
+      tax: 63200
+    bs: {equity: 4865000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 35000, count: 8}
+  "2026-02":
+    pl:
+      recurring: 325000
+      spot: 210000
+      dividend: 5000
+      housing: 93100
+      food: 62100
+      utilities: 43700
+      other-living: 92500
+      return-ordinary: 34000
+      outsourcing: 41000
+      tools: 32800
+      other-business: 20500
+      tax: 70300
+    bs: {equity: 4880000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 34000, count: 8}
+  "2026-03":
+    pl:
+      recurring: 325000
+      spot: 200000
+      dividend: 10000
+      housing: 86000
+      food: 57300
+      utilities: 40300
+      other-living: 85500
+      return-ordinary: 36000
+      return-memorial: 8000
+      outsourcing: 37800
+      tools: 30300
+      other-business: 18900
+      tax: 64900
+    bs: {equity: 4905000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 36000, count: 8}
+  "2026-04":
+    pl:
+      recurring: 340000
+      spot: 200000
+      dividend: 5000
+      housing: 96000
+      food: 64000
+      utilities: 45000
+      other-living: 95400
+      return-ordinary: 35000
+      outsourcing: 42200
+      tools: 33800
+      other-business: 21200
+      tax: 72400
+    bs: {equity: 4920000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 35000, count: 8}
+  "2026-05":
+    pl:
+      recurring: 340000
+      spot: 205000
+      dividend: 5000
+      housing: 88400
+      food: 58900
+      utilities: 41500
+      other-living: 87900
+      return-ordinary: 37000
+      return-memorial: 10000
+      return-special: 30000
+      outsourcing: 38900
+      tools: 31100
+      other-business: 19500
+      tax: 66800
+    bs: {equity: 4925000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 37000, count: 9}
+  "2026-06":
+    pl:
+      recurring: 340000
+      spot: 205000
+      dividend: 10000
+      housing: 96000
+      food: 64000
+      utilities: 45000
+      other-living: 95400
+      return-ordinary: 35000
+      outsourcing: 42300
+      tools: 33800
+      other-business: 21100
+      tax: 72400
+    bs: {equity: 4940000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 35000, count: 8}
+  "2026-07":
+    pl:
+      recurring: 350000
+      spot: 195000
+      dividend: 5000
+      housing: 82600
+      food: 55100
+      utilities: 38800
+      other-living: 82100
+      return-ordinary: 36000
+      outsourcing: 18900
+      tools: 15100
+      other-business: 9400
+      tax: 62000
+    bs: {equity: 4955000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 36000, count: 9}
+  "2026-08":
+    pl:
+      recurring: 350000
+      spot: 200000
+      dividend: 5000
+      housing: 81100
+      food: 54100
+      utilities: 38000
+      other-living: 80600
+      return-ordinary: 36000
+      return-memorial: 12000
+      return-special: 30000
+      outsourcing: 18500
+      tools: 14800
+      other-business: 9200
+      tax: 60700
+    bs: {equity: 4925000}
+    saving: 100000
+    counts:
+      "外食・こづかい": {amount: 36000, count: 8}
+  "2026-09":
+    pl:
+      recurring: 350000
+      spot: 185000
+      dividend: 20000
+      housing: 103100
+      food: 68700
+      utilities: 48400
+      other-living: 102400
+      return-ordinary: 36000
+      return-memorial: 5000
+      outsourcing: 23500
+      tools: 18800
+      other-business: 11800
+      tax: 77300
+    bs:
+      cash: 1590000
+      receivable: 50000
+      securities: 2560000
+      vehicle: 1065000
+      deposit: 150000
+      card: 280000
+      loan: 150000
+      capital: 2000000
+      retained: 2395000
+      valuation: -475000
+      revaluation: 1065000
+    cf:
+      receivable-change: 400000
+      payable-change: 20000
+      securities-purchase: -900000
+      repayment: -20000
+    oci: {valuation: -340000, revaluation: -135000}
+    saving: 100000
+    segment-cost: {recurring: 430000, spot: 260000}
+    counts:
+      "外食・こづかい": {amount: 36000, count: 8}
+    benefits:
+      - {name: "米（10kg）", donation: 15000, value: 4500, arrival: "2027年1月"}
+      - {name: "季節の果物の詰め合わせ", donation: 20000, value: 6000, arrival: "2027年2月"}
+      - {name: "日用品（トイレットペーパー）", donation: 15000, value: 4500, arrival: "2027年1月"}
+  "2026-10":
+    pl:
+      recurring: 335000
+      spot: 222000
+      dividend: 3000
+      housing: 90000
+      food: 53000
+      utilities: 43000
+      other-living: 53000
+      return-ordinary: 38000
+      return-memorial: 8000
+      outsourcing: 25000
+      tools: 25000
+      other-business: 10000
+      tax: 45000
+    bs:
+      cash: 1660000
+      receivable: 50000
+      other-current: 50000
+      securities: 2650000
+      vehicle: 1050000
+      card: 260000
+      loan: 150000
+      capital: 2000000
+      retained: 2565000
+      valuation: -565000
+      revaluation: 1050000
+    cf:
+      payable-change: -20000
+      other-operating: 10000
+      securities-purchase: -100000
+      other-financing: 10000
+      opening: 1590000
+    oci: {valuation: -90000, revaluation: -15000}
+    saving: 100000
+    segment-cost: {recurring: 27000, spot: 33000}
+    counts:
+      "外食・こづかい": {amount: 38000, count: 9}
+  "2026-11":
+    status: "preliminary"
+    one-offs:
+      - {label: "還付金", amount: 20000}
+    pl:
+      recurring: 340000
+      spot: 220000
+      dividend: 3200
+      housing: 90000
+      food: 49000
+      utilities: 41000
+      other-living: 50000
+      return-ordinary: 36000
+      outsourcing: 20000
+      tools: 25000
+      other-business: 10000
+      tax: 45900
+    bs:
+      cash: 1690000
+      receivable: 100000
+      other-current: 50000
+      securities: 2760000
+      vehicle: 1035000
+      card: 243700
+      loan: 150000
+      capital: 2000000
+      retained: 2761300
+      valuation: -555000
+      revaluation: 1035000
+    cf:
+      receivable-change: -50000
+      payable-change: -16300
+      other-operating: 10000
+      securities-purchase: -100000
+      other-financing: -10000
+    oci: {valuation: 10000, revaluation: -15000}
+    saving: 100000
+    segment-cost: {recurring: 25000, spot: 30000}
+    counts:
+      "外食・こづかい": {amount: 36000, count: 8}
+    basics: {members: 1, bank-accounts: 8}
+    fixed-costs:
+      - {name: "携帯電話", year-start: 7800, current: 3300}
+      - {name: "光回線", year-start: 5700, current: 5700}
+      - {name: "電気の基本料金", year-start: 1800, current: 1950}
+      - {name: "動画配信A", year-start: 1490, current: 1890}
+      - {name: "動画配信B", year-start: 1100, current: 0}
+      - {name: "音楽配信", year-start: 1080, current: 1080}
+      - {name: "クラウドストレージ", year-start: 1300, current: 1300}
+      - {name: "スポーツジム", year-start: 8800, current: 0}
+      - {name: "公営プール回数券", year-start: 0, current: 2200}
+      - {name: "電子書籍読み放題", year-start: 980, current: 980}
+      - {name: "傷害保険", year-start: 2400, current: 2400}
+  "2026-12":
+    pl:
+      recurring: 340000
+      spot: 207000
+      dividend: 3000
+      housing: 90000
+      food: 78000
+      utilities: 46000
+      other-living: -72000
+      return-ordinary: 46000
+      return-memorial: 17000
+      return-special: 70000
+      outsourcing: 35000
+      tools: 40000
+      other-business: -15000
+      tax: 45000
+    bs:
+      cash: 1826300
+      receivable: 50000
+      securities: 2860000
+      vehicle: 1020000
+      deposit: 150000
+      card: 280000
+      loan: 150000
+      capital: 2000000
+      retained: 2931300
+      valuation: -475000
+      revaluation: 1020000
+    cf:
+      receivable-change: 50000
+      payable-change: 36300
+      securities-purchase: -100000
+      other-operating: -20000
+    oci: {valuation: 80000, revaluation: -15000}
+    saving: 100000
+    segment-cost: {recurring: 58000, spot: 2000}
+years:
+  "2022":
+    pl:
+      income: 5300000
+      expense: 4920000
+      living: 2970000
+      return-ordinary: 330000
+      return-memorial: 40000
+      return-special: 110000
+    oci: {valuation: -240000}
+    bs: {assets: 4450000, equity: 4120000, cash: 950000}
+    cf: {operating: 500000, investing: -840000, financing: 30000}
+    saving: 840000
+    members: 1
+  "2023":
+    pl:
+      income: 5600000
+      expense: 5150000
+      living: 3050000
+      return-ordinary: 345000
+      return-memorial: 40000
+      return-special: 125000
+    oci: {valuation: -270000}
+    bs: {assets: 4650000, equity: 4300000, cash: 1050000}
+    cf: {operating: 490000, investing: -900000, financing: 60000}
+    saving: 900000
+    members: 1
+  "2024":
+    pl:
+      income: 5900000
+      expense: 5320000
+      living: 3110000
+      return-ordinary: 360000
+      return-memorial: 45000
+      return-special: 135000
+    oci: {valuation: -280000}
+    bs: {assets: 4980000, equity: 4600000, cash: 1180000}
+    cf: {operating: 450000, investing: -960000, financing: 60000}
+    saving: 960000
+    members: 1
+  "2026":
+    securities-detail:
+      - {name: "投資信託（NISA口座）", cost: 2600000, valuation: -380000}
+      - {name: "投資信託（特定口座）", cost: 735000, valuation: -95000}
+    borrowings:
+      - {name: "借入金（○○銀行）", opening: 170000, closing: 150000, rate: null, due: "2027年○月"}
+    details:
+      cash:
+        - {name: "○○銀行 普通預金（生活口座）", amount: 620000}
+        - {name: "△△銀行 普通預金（事業口座）", amount: 780300}
+        - {name: "ネット銀行 定期預金（生活防衛資金）", amount: 300000}
+        - {name: "○○証券 預り金", amount: 126000}
+      receivable:
+        - {name: "B社（12月分保守料）", amount: 50000}
+      card:
+        - {name: "カードA（生活費）", amount: 180000}
+        - {name: "カードB（事業経費）", amount: 100000}
+    equipment:
+      - category: "住居"
+        name: "賃貸マンション 1LDK（事業兼用）"
+        acquired: "2020年8月"
+        cost: null
+        account: null
+        form: "賃借"
+        note: "家賃85,000円・共益費5,000円／月、敷金150,000円"
+      - {category: "車両", name: "普通乗用車（2021年式）", acquired: "2021年4月", cost: 2400000, account: "vehicle", form: "所有", note: "通勤・買物・帰省。中古車相場で評価"}
+      - {category: "事業用機材", name: "ノートPC・モニター", acquired: "2026年5月", cost: 105000, account: null, form: "所有", note: "取得時に費用処理"}
+      - {category: "家電", name: "冷蔵庫・洗濯機・エアコン", acquired: "2020年8月", cost: 380000, account: null, form: "所有", note: "取得時に費用処理"}
+      - {category: "家具", name: "ベッド・デスク・収納", acquired: "2020年8月", cost: 220000, account: null, form: "所有", note: "取得時に費用処理"}

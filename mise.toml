@@ -10,7 +10,7 @@ description = "見本をビルドして PNG を出力（例: mise run preview mo
 run = "skills/kakei-kessan/scripts/preview.sh examples"
 
 [tasks.check]
-description = "見本を、警告もエラー扱いでビルド（CI と同じ）"
+description = "見本を、警告もエラー扱いでビルド"
 env = { STRICT = "1" }
 run = "skills/kakei-kessan/scripts/build.sh examples"
 

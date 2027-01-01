@@ -63,10 +63,6 @@ require_typst() {
   command -v typst >/dev/null || die "typst がありません。Fix: brew install typst（その他の OS は https://github.com/typst/typst）"
 }
 
-skill_version() {
-  sed -n 's/^ *version: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' "$SKILL/SKILL.md" | head -1
-}
-
 rel() {
   echo "${1#"$ROOT"/}"
 }

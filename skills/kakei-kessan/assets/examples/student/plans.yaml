@@ -1,0 +1,57 @@
+"2024":
+  saving: {monthly: 1000, plan: 12000, balance: 60000}
+  initial-surplus: -120000
+"2025":
+  saving: {monthly: 2000, plan: 24000}
+  allocated: []
+  initial-surplus: -135000
+"2026":
+  budget:
+    monthly:
+      income: 128000
+      rent: 56000
+      food: 31000
+      utilities: 12000
+      books: 6000
+      other-living: 22000
+      family-return: 7000
+      insurance: 2000
+    months:
+      "12": {income: 145000, expense: 158000}
+  plan-ytd:
+    "3": {income: 1150000, expense: 1255000}
+  forecast:
+    - {as-of: "2026-01", income: 1550000, expense: 1670000, announced: "2026年2月○日"}
+    - as-of: "2026-09"
+      income: 1539000
+      expense: 1702000
+      remaining: {allowance: 216000, part-time: 181000, expense: 439000}
+  saving: {monthly: 3000, plan: 36000}
+  return-plan: 132000
+  allocated: []
+  assumptions:
+    - {label: "食料・エネルギー価格", value: "前年比+5％"}
+    - {label: "仕送り", value: "月72,000円を継続"}
+    - {label: "アルバイト", value: "年末年始は増、試験期は減"}
+    - {label: "貸与奨学金", value: "月15,000円を継続"}
+    - {label: "投資の期末評価", value: "9月末から横ばい"}
+  sensitivity:
+    - {label: "食費が上がる", account: "food", rate: 0.05}
+    - {label: "光熱・通信費が上がる", account: "utilities", rate: 0.1}
+    - {label: "アルバイト収入が減る", account: "part-time", rate: -0.2}
+    - {label: "仕送りが減る", account: "allowance", rate: -0.1}
+    - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
+  equipment-plans:
+    - {name: "パソコンの更新", timing: "卒業後", budget: 150000, funding: "自己資金", note: "就労後の更新を想定"}
+  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  long-term:
+    surplus: [-163000, -120000, 300000]
+    initial-surplus: [-120000, -120000, 300000]
+    return-by:
+      return-ordinary: [86000, 75000, 100000]
+      return-memorial: [16000, 10000, 20000]
+      return-special: [30000, 15000, 30000]
+  counts:
+    - {label: "外食・こづかい", unit: "回"}
+"2027":
+  saving: {monthly: 3000, plan: 36000}

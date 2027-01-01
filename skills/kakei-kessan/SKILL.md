@@ -4,7 +4,7 @@ description: 家計を上場企業の開示書類（決算短信・有価証券�
 license: MIT
 compatibility: typst 0.15 以上と Noto CJK フォントが必要（PNG での確認に pdftoppm）。bash が使える macOS と Linux 向け（Claude Cowork の隔離環境は bootstrap.sh で準備する）。サイトからの明細収集には Claude in Chrome が必要（なくても CSV や手入力で使える）。
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # 家計の決算
@@ -36,7 +36,7 @@ metadata:
 | 依頼 | 読むもの |
 | --- | --- |
 | 始めたい、初期設定（作業フォルダがない） | `references/setup.md` |
-| 明細を集める、data を埋める | `references/collect.md` |
+| 明細を集める、金額を入れる | `references/collect.md` |
 | 月次の決算 | `references/close-monthly.md` |
 | 四半期・年度の決算 | `references/close-quarterly-annual.md` |
 | 業績予想の修正、質疑応答要旨、固定資産の取得 | `references/disclosures.md` |
@@ -44,16 +44,17 @@ metadata:
 | 文章を書く・直す | `references/writing.md` |
 | 下書きを直す、相談する | `references/review.md` |
 | Claude Cowork や claude.ai など、クラウドの隔離環境で動いている | 最初に `references/cowork.md` |
-| data のキーが分からない | `references/data-keys.md` |
-| 本体を新しくする | `references/upgrade.md` |
+| `records.yaml` `plans.yaml` のキーが分からない | `references/data-keys.md` |
 
 ## 作業フォルダ
 
 ```
-kakei.yaml          本体の版と世帯型
-lib/                共通部品（直さない。upgrade.sh で更新する）
+kakei.yaml          作業フォルダの目印と世帯型
+lib/                共通部品（直さない）
 periods/profile.yaml  世帯情報と勘定科目（全期間で共有）
-periods/<期間ID>/    data.yaml、comments.yaml（文章）、書類（.typ）
+periods/records.yaml  月ごとの実績
+periods/plans.yaml    年ごとの予算・見通し・計画
+periods/<期間ID>/    period.yaml（発行日）、comments.yaml（文章）、書類（.typ）
 disclosures/<期間ID>/ 出力した PDF
 ```
 
@@ -62,13 +63,12 @@ disclosures/<期間ID>/ 出力した PDF
 | スクリプト | すること |
 | --- | --- |
 | `init.sh <フォルダ> <世帯型>` | 作業フォルダを作る |
-| `new.sh <期間ID>` | 期間を作る（簡易版。前の期間の値を引き継ぐ。`--full` で通常版） |
-| `check.sh <期間ID>` | data の整合を検算する |
+| `new.sh <期間ID>` | 期間を作る（簡易版。月次は `records.yaml` に枠を足す。`--full` で通常版） |
+| `check.sh <期間ID>` | 数値の整合を検算する |
 | `build.sh <期間ID>` | PDF を出す |
 | `preview.sh <期間ID> [書類名]` | PNG を出す |
-| `upgrade.sh` | 作業フォルダの `lib/` を更新する |
 
-手本は `<skill>/assets/examples/<世帯型>/`（profile と、通常版の data・書類）。直接編集しない。
+手本は `<skill>/assets/examples/<世帯型>/`（profile、records、plans と、通常版の書類）。直接編集しない。
 
 ## 聞き方
 

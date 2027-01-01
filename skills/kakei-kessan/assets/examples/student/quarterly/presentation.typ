@@ -1,8 +1,10 @@
 #import "/lib/slides.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns, long-term) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns, long-term) = data
 
 #show: slides
 
@@ -160,6 +162,11 @@
   ("自己還元は" + man(returned(ytd)) + "万円", "前年同期の" + man(returned(ly)) + "万円から減配。還元性向は算出不能。"),
   ("積立は習慣として継続", "投資CFは△" + yen(-cf-cur.at(1)) + "円。奨学金の借入れを増やさない少額にとどめる。"),
 ), size: 12pt)
+#if "allocation-plan" in data [
+  #pagebreak()
+  #header("資金配分の計画と進捗", subtitle: "単位：円、実績は第" + str(q) + "四半期累計")
+  #data-table(15.24mm, 50.8mm, (60mm, 36mm, 36mm, 36mm, 24mm, 114mm), (("項目", "当初計画", "最新計画", "実績", "進捗率", "見直しの背景"), ..allocation-plan-rows(data.allocation-plan)), font: 12pt, text-columns: (0, 5))
+]
 #pagebreak()
 #section-divider("02", "収入の状況", ("収入源別サマリー", "収入の内訳", "投資残高と配当・利子等"))
 #pagebreak()
@@ -282,8 +289,7 @@
 ), size: 12.5pt)
 #pagebreak()
 #header("予想の前提と感応度", subtitle: "基準額は累計を年換算した金額（資産は直近の残高）")
-#let forecast-data = yaml("data.yaml")
-#sensitivity-panel(accounts, forecast-data.assumptions, forecast-data.sensitivity, ytd, qm1, cur-bs)
+#sensitivity-panel(accounts, data.assumptions, data.sensitivity, ytd, qm1, cur-bs)
 #plain-lines(17.78mm, 140mm, 304.8mm, (
   "・影響が最も大きいのはアルバイト収入の減少。試験期の前に勤務の予定を組み、減少分を見込んでおく。",
   "・投資有価証券の価格変動は剰余に影響せず、評価差額等を通じて純資産に反映する。",

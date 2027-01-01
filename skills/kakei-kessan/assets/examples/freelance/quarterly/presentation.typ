@@ -1,8 +1,10 @@
 #import "/lib/slides.typ": *
 #import "/lib/returns.typ": *
 #import "/lib/disclosure.typ": *
+#import "/lib/model.typ": model
+#let data = model(yaml("../profile.yaml"), yaml("../records.yaml"), yaml("../plans.yaml"), yaml("period.yaml"))
 #let (household, accounts, return-policy) = yaml("../profile.yaml")
-#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns, long-term) = yaml("data.yaml")
+#let (period, pl, other-comprehensive, bs, cf, saving, forecast, last-fiscal-year, basics, segment, history, monthly, returns, long-term) = data
 
 #show: slides
 
@@ -169,6 +171,11 @@
   ("家族還元は" + man(returned(ytd)) + "万円", "還元性向" + pct(payout(ytd)) + "。外食・こづかいの普通配当が中心。"),
   ("手元資金は積み増し", "流動性6ヶ月の到達を優先し、大型の特別配当は年末に寄せる。"),
 ), size: 12pt)
+#if "allocation-plan" in data [
+  #pagebreak()
+  #header("資金配分の計画と進捗", subtitle: "単位：円、実績は第" + str(q) + "四半期累計")
+  #data-table(15.24mm, 50.8mm, (60mm, 36mm, 36mm, 36mm, 24mm, 114mm), (("項目", "当初計画", "最新計画", "実績", "進捗率", "見直しの背景"), ..allocation-plan-rows(data.allocation-plan)), font: 12pt, text-columns: (0, 5))
+]
 #pagebreak()
 #section-divider("02", "収入の状況", ("収入源別サマリー", "継続契約の内訳（契約別）", "スポット開発の案件別・受注残", "配当・利子等と投資残高"))
 #pagebreak()
@@ -330,8 +337,7 @@
 ), size: 12.5pt)
 #pagebreak()
 #header("予想の前提と感応度", subtitle: "基準額は累計を年換算した金額（資産は直近の残高）")
-#let forecast-data = yaml("data.yaml")
-#sensitivity-panel(accounts, forecast-data.assumptions, forecast-data.sensitivity, ytd, qm1, cur-bs)
+#sensitivity-panel(accounts, data.assumptions, data.sensitivity, ytd, qm1, cur-bs)
 #plain-lines(17.78mm, 140mm, 304.8mm, (
   "・収入の2項目は、支出の項目より金額の影響が大きい。継続契約の維持が、剰余を守るうえで最も重要。",
   "・投資有価証券の価格変動は剰余には影響せず、評価差額等を通じて純資産に反映する。",
@@ -377,7 +383,7 @@
   ("累進配当を継続", "還元額は2023年以降、前年を下回っていない。"),
 ), size: 11.5pt)
 #pagebreak()
-#let benefits = yaml("data.yaml").at("benefits", default: ())
+#let benefits = data.at("benefits", default: ())
 #if benefits.len() > 0 and return-node != none [
   #header(benefit-name(return-node) + "：ふるさと納税の返礼品", subtitle: "寄附額は支出に含む。返礼品は収入と還元性向に含めない")
   #benefit-panel(benefits)

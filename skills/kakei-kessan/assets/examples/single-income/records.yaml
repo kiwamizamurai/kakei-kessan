@@ -1,0 +1,589 @@
+months:
+  "2024-10":
+    pl:
+      salary: 192800
+      bonus: 230400
+      allowance: 9700
+      dividend: 200
+      rent: 96400
+      food: 60500
+      utilities: 26200
+      education: 52700
+      other-living: 57600
+      return-ordinary: 32500
+      return-memorial: 5200
+      return-special: 22300
+      insurance: 18300
+      tax: 121400
+  "2024-11":
+    pl:
+      salary: 192700
+      bonus: 230400
+      allowance: 9700
+      dividend: 100
+      rent: 96300
+      food: 60400
+      utilities: 26100
+      education: 52700
+      other-living: 57500
+      return-ordinary: 32500
+      return-memorial: 5100
+      return-special: 22200
+      insurance: 18300
+      tax: 121300
+  "2024-12":
+    pl:
+      salary: 829500
+      bonus: 239200
+      allowance: 40600
+      dividend: 1200
+      rent: 169000
+      food: 106100
+      utilities: 45900
+      education: 92500
+      other-living: 101000
+      return-ordinary: 57000
+      return-memorial: 9000
+      return-special: 39000
+      insurance: 32100
+      tax: 212900
+    counts:
+      "外食・こづかい": {amount: 32000, count: 8}
+  "2025-01":
+    pl:
+      salary: 410000
+      allowance: 20000
+      dividend: 500
+      rent: 84300
+      food: 53000
+      utilities: 22900
+      education: 46100
+      other-living: 50400
+      return-ordinary: 36400
+      return-memorial: 4600
+      insurance: 15700
+      tax: 105100
+    cf: {opening: 1863500}
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 7}
+  "2025-02":
+    pl:
+      salary: 410000
+      allowance: 20000
+      dividend: 500
+      rent: 84800
+      food: 53200
+      utilities: 23000
+      education: 46400
+      other-living: 50700
+      return-ordinary: 24800
+      return-memorial: 3200
+      insurance: 15800
+      tax: 105600
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 28000, count: 7}
+  "2025-03":
+    pl:
+      salary: 410000
+      allowance: 20000
+      dividend: 500
+      rent: 83000
+      food: 52100
+      utilities: 22500
+      education: 45400
+      other-living: 49600
+      return-ordinary: 24800
+      return-memorial: 3200
+      insurance: 15500
+      tax: 103400
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 28000, count: 7}
+  "2025-04":
+    pl:
+      salary: 263200
+      bonus: 154100
+      allowance: 12800
+      dividend: 400
+      rent: 85200
+      food: 53500
+      utilities: 23100
+      education: 46700
+      other-living: 50900
+      return-ordinary: 15800
+      return-memorial: 1900
+      return-special: 10300
+      insurance: 15900
+      tax: 106200
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 28000, count: 7}
+  "2025-05":
+    pl:
+      salary: 263200
+      bonus: 154100
+      allowance: 12800
+      dividend: 400
+      rent: 68300
+      food: 42900
+      utilities: 18500
+      education: 37300
+      other-living: 40800
+      return-ordinary: 54400
+      return-memorial: 6400
+      return-special: 35200
+      insurance: 12700
+      tax: 85000
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 31000, count: 7}
+  "2025-06":
+    pl:
+      salary: 703600
+      bonus: 411800
+      allowance: 34400
+      dividend: 1000
+      rent: 222800
+      food: 140000
+      utilities: 60500
+      education: 122000
+      other-living: 133100
+      return-ordinary: 14800
+      return-memorial: 1700
+      return-special: 9500
+      insurance: 41400
+      tax: 277700
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 26000, count: 6}
+  "2025-07":
+    pl:
+      salary: 410000
+      allowance: 20000
+      dividend: 500
+      rent: 84800
+      food: 53200
+      utilities: 23000
+      education: 46400
+      other-living: 50700
+      return-ordinary: 11700
+      return-memorial: 1800
+      return-special: 15500
+      insurance: 21900
+      tax: 103500
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 29000, count: 7}
+  "2025-08":
+    pl:
+      salary: 410000
+      allowance: 20000
+      dividend: 500
+      rent: 57800
+      food: 36300
+      utilities: 15700
+      education: 31700
+      other-living: 34600
+      return-ordinary: 64800
+      return-memorial: 9600
+      return-special: 85600
+      insurance: 14900
+      tax: 70500
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 32000, count: 8}
+  "2025-09":
+    pl:
+      salary: 410000
+      allowance: 20000
+      dividend: 500
+      rent: 84000
+      food: 52800
+      utilities: 22800
+      education: 46000
+      other-living: 50200
+      return-ordinary: 10500
+      return-memorial: 1600
+      return-special: 13900
+      insurance: 21700
+      tax: 102500
+    bs:
+      cash: 1845000
+      securities: 920000
+      card: 95000
+      auto-loan: 1110000
+      capital: 1000000
+      retained: 530000
+      valuation: 30000
+    cf: {payable-change: -28300, securities-purchase: -150000, loan-repayment: -135000}
+    oci: {valuation: 12000}
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 26000, count: 6}
+  "2025-10":
+    pl:
+      salary: 400600
+      allowance: 9800
+      dividend: 300
+      rent: 90800
+      food: 57000
+      utilities: 24600
+      education: 49700
+      other-living: 54300
+      return-ordinary: 30600
+      return-memorial: 3400
+      insurance: 14000
+      tax: 118600
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 28000, count: 7}
+  "2025-11":
+    pl:
+      salary: 419400
+      allowance: 10200
+      dividend: 400
+      rent: 85700
+      food: 53800
+      utilities: 23300
+      education: 46900
+      other-living: 51200
+      return-ordinary: 23400
+      return-memorial: 2600
+      insurance: 13200
+      tax: 111900
+    oci: {valuation: 3000}
+    saving: 15000
+    counts:
+      "外食・こづかい": {amount: 26000, count: 6}
+  "2025-12":
+    pl:
+      salary: 390000
+      bonus: 693000
+      allowance: 40000
+      dividend: 1500
+      rent: 189700
+      food: 119200
+      utilities: 51500
+      education: 103900
+      other-living: 113400
+      return-ordinary: 31000
+      return-memorial: 14000
+      return-special: 65000
+      insurance: 29300
+      tax: 248000
+    bs:
+      cash: 1913500
+      securities: 860000
+      card: 115000
+      auto-loan: 1065000
+      capital: 1000000
+      retained: 573500
+      valuation: 20000
+    cf: {payable-change: 18300, securities-purchase: -50000, loan-repayment: -45000}
+    oci: {valuation: 3000}
+    saving: 35000
+    counts:
+      "外食・こづかい": {amount: 31000, count: 7}
+    basics: {members: 4, bank-accounts: 4}
+  "2026-01":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 500
+      rent: 85000
+      food: 56100
+      utilities: 24800
+      education: 52800
+      other-living: 50600
+      return-ordinary: 32000
+      insurance: 16100
+      tax: 108100
+    bs: {equity: 1610500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 32000, count: 7}
+  "2026-02":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 500
+      rent: 85700
+      food: 56500
+      utilities: 24900
+      education: 53200
+      other-living: 50900
+      return-ordinary: 28000
+      insurance: 16300
+      tax: 109000
+    bs: {equity: 1628500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 28000, count: 6}
+  "2026-03":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 800
+      rent: 82300
+      food: 54300
+      utilities: 24000
+      education: 51100
+      other-living: 48900
+      return-ordinary: 30000
+      return-memorial: 12000
+      insurance: 15600
+      tax: 104600
+    bs: {equity: 1648500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 7}
+  "2026-04":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 500
+      rent: 85900
+      food: 56600
+      utilities: 25000
+      education: 53400
+      other-living: 51100
+      return-ordinary: 29000
+      insurance: 16300
+      tax: 109200
+    bs: {equity: 1663500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 29000, count: 6}
+  "2026-05":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 500
+      rent: 69700
+      food: 45900
+      utilities: 20300
+      education: 43300
+      other-living: 41400
+      return-ordinary: 32000
+      return-memorial: 10000
+      return-special: 60000
+      insurance: 13300
+      tax: 88600
+    bs: {equity: 1681500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 32000, count: 7}
+  "2026-06":
+    pl:
+      salary: 420000
+      bonus: 750000
+      allowance: 20000
+      dividend: 800
+      rent: 222900
+      food: 147100
+      utilities: 64900
+      education: 138400
+      other-living: 132600
+      return-ordinary: 29000
+      insurance: 42400
+      tax: 283500
+    bs: {equity: 1814500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 29000, count: 6}
+  "2026-07":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 500
+      rent: 84400
+      food: 55700
+      utilities: 24600
+      education: 52400
+      other-living: 50200
+      return-ordinary: 30000
+      insurance: 22600
+      tax: 107600
+    bs: {equity: 1828500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 6}
+  "2026-08":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 500
+      rent: 55500
+      food: 36600
+      utilities: 16200
+      education: 34500
+      other-living: 33000
+      return-ordinary: 32000
+      return-memorial: 15000
+      return-special: 120000
+      insurance: 14900
+      tax: 70800
+    bs: {equity: 1841500}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 32000, count: 7}
+  "2026-09":
+    pl:
+      salary: 420000
+      allowance: 20000
+      dividend: 800
+      rent: 83600
+      food: 55200
+      utilities: 24300
+      education: 51900
+      other-living: 49700
+      return-ordinary: 28000
+      insurance: 22500
+      tax: 106600
+    bs:
+      cash: 1826500
+      securities: 1056000
+      card: 90000
+      auto-loan: 930000
+      capital: 1000000
+      retained: 826500
+      valuation: 36000
+    cf: {payable-change: -25000, securities-purchase: -180000, loan-repayment: -135000}
+    oci: {valuation: 16000}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 28000, count: 6}
+    benefits:
+      - {name: "米（15kg）", donation: 20000, value: 6000, arrival: "2027年1月"}
+      - {name: "冷凍の鶏肉", donation: 10000, value: 3000, arrival: "2027年2月"}
+  "2026-10":
+    pl:
+      salary: 420000
+      bonus: 0
+      allowance: 20000
+      dividend: 500
+      rent: 95000
+      food: 63000
+      utilities: 26000
+      education: 45000
+      other-living: 45000
+      return-ordinary: 25000
+      return-memorial: 6000
+      insurance: 20000
+      tax: 95000
+    bs:
+      cash: 1817000
+      securities: 1078000
+      card: 95000
+      auto-loan: 915000
+      capital: 1000000
+      retained: 847000
+      valuation: 38000
+    cf:
+      payable-change: 5000
+      securities-purchase: -20000
+      loan-repayment: -15000
+      opening: 1826500
+    oci: {valuation: 2000}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 25000, count: 5}
+  "2026-11":
+    pl:
+      salary: 420000
+      bonus: 0
+      allowance: 20000
+      dividend: 1000
+      rent: 95000
+      food: 62000
+      utilities: 28000
+      education: 45000
+      other-living: 43000
+      return-ordinary: 30000
+      insurance: 20000
+      tax: 95000
+    bs:
+      cash: 1800000
+      securities: 1100000
+      card: 90000
+      auto-loan: 900000
+      capital: 1000000
+      retained: 870000
+      valuation: 40000
+    cf: {payable-change: -5000, securities-purchase: -20000, loan-repayment: -15000}
+    oci: {valuation: 2000}
+    saving: 20000
+    counts:
+      "外食・こづかい": {amount: 30000, count: 6}
+    basics: {members: 4, bank-accounts: 4}
+    fixed-costs:
+      - {name: "携帯電話（2回線）", year-start: 9800, current: 5600}
+      - {name: "光回線", year-start: 5500, current: 5500}
+      - {name: "電気の基本料金", year-start: 1800, current: 1950}
+      - {name: "月極駐車場", year-start: 8000, current: 8000}
+      - {name: "生命・医療・就業不能保険", year-start: 20000, current: 20000}
+      - {name: "学習塾の月謝", year-start: 22000, current: 25000}
+      - {name: "水泳教室", year-start: 8000, current: 8000}
+      - {name: "通信教育（英語）", year-start: 0, current: 3500}
+      - {name: "動画配信", year-start: 1490, current: 1890}
+      - {name: "音楽配信（家族プラン）", year-start: 1680, current: 1680}
+      - {name: "雑誌の定期購読", year-start: 980, current: 0}
+  "2026-12":
+    pl:
+      salary: 420000
+      bonus: 729000
+      allowance: 20000
+      dividend: 1000
+      rent: 95000
+      food: 79000
+      utilities: 27000
+      education: 75000
+      other-living: 278500
+      return-ordinary: 32000
+      return-memorial: 15000
+      return-special: 70000
+      insurance: 20000
+      tax: 275000
+    bs:
+      cash: 1963500
+      securities: 1123000
+      card: 85000
+      auto-loan: 885000
+      capital: 1000000
+      retained: 1073500
+      valuation: 43000
+    cf: {payable-change: -5000, securities-purchase: -20000, loan-repayment: -15000}
+    oci: {valuation: 3000}
+    saving: 20000
+years:
+  "2024":
+    pl:
+      income: 6200000
+      expense: 5780000
+      living: 3600000
+      return-ordinary: 330000
+      return-memorial: 50000
+      return-special: 220000
+    oci: {valuation: 12000}
+    bs: {assets: 2400000, equity: 1135500, cash: 1863500}
+    cf: {operating: -20000, investing: -180000, financing: -180000}
+    saving: 180000
+    members: 4
+  "2026":
+    securities-detail:
+      - {name: "投資信託（つみたてNISA）", cost: 1080000, valuation: 43000}
+    borrowings:
+      - {name: "自動車ローン（○○銀行）", opening: 1065000, closing: 885000, rate: null, due: "2029年○月"}
+    details:
+      cash:
+        - {name: "○○銀行 普通預金（給与口座）", amount: 1200000}
+        - {name: "△△銀行 普通預金", amount: 463500}
+        - {name: "ネット銀行 定期預金（教育資金）", amount: 300000}
+      securities:
+        - {name: "投資信託（つみたてNISA）", amount: 1123000}
+    equipment:
+      - {category: "器具備品", name: "自動車（軽自動車）", acquired: "2024年○月", cost: 1500000, account: null, form: "所有", note: "通勤・子の送迎に使用。ローンで取得し、取得時に費用処理"}
+      - {category: "器具備品", name: "家電・家具一式", acquired: "―", cost: 600000, account: null, form: "所有", note: "取得時に費用処理"}
+      - {category: "器具備品", name: "パソコン等", acquired: "2026年○月", cost: 120000, account: null, form: "所有", note: "取得時に費用処理"}
