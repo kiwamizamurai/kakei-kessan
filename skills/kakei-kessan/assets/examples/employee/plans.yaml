@@ -9,7 +9,8 @@
   budget:
     monthly:
       income: 640000
-      housing: 45000
+      housing: 25000
+      interest: 20000
       food: 70000
       utilities: 32000
       childcare: 40000

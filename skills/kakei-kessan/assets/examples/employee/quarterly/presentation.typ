@@ -78,7 +78,7 @@
   ("特別配当の原資となる流動性を保つ", "生活費の6ヶ月分以上", num(of-role(cur-bs, "cash") / (amount(ytd, role("living-cost")) / qm1), digits: 1) + "ヶ月分", "達成"),
 ), font: 12pt)
 #pagebreak()
-#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "貯蓄率の逆ツリー", "財政状態", "キャッシュ・フロー", "キャッシュ・アロケーション"))
+#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "貯蓄率の逆ツリー", "財政状態", "キャッシュ・フロー", "キャッシュ・アロケーション", "主な財務指標"))
 #pagebreak()
 #header("損益サマリー（累計）", subtitle: "単位：円、収入比は収入を100とした割合")
 #let pl-row(label, f) = (label, yen(f(ly)), pct(share(f(ly), income(ly))), yen(f(plan)), pct(share(f(plan), income(plan))), yen(f(ytd)), pct(share(f(ytd), income(ytd))), signed-pct(growth(f(ytd), f(ly))), signed-pct(growth(f(ytd), f(plan))))
@@ -165,6 +165,9 @@
   ("家族還元は" + man(returned(ytd)) + "万円", "還元性向" + pct(payout(ytd)) + "。外食・こづかいの普通配当が中心。"),
   ("手元資金も増加", "返済と積立と還元をまかなったうえで、" + man(cf-cur.sum()) + "万円を積み増した。"),
 ), size: 12pt)
+#pagebreak()
+#header("主な財務指標", subtitle: "第" + str(q) + "四半期累計。残高は期末時点")
+#indicator-slide(accounts, data)
 #if "allocation-plan" in data [
   #pagebreak()
   #header("資金配分の計画と進捗", subtitle: "単位：円、実績は第" + str(q) + "四半期累計")
@@ -241,7 +244,7 @@
 #header("生活費の明細", subtitle: "単位：円")
 #let living = role("living-cost")
 #let living-notes = (
-  housing: "返済と管理費の月45,000円。固定費",
+  housing: "管理費などの月25,000円。利息は支払利息に計上",
   food: "食料品の値上がりが主因。月平均は約6.7万円",
   utilities: "電気・ガス料金の上昇",
   childcare: "保育料と習い事。子の成長に伴い増加",

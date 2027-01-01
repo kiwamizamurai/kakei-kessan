@@ -13,7 +13,8 @@
       housing: 90000
       food: 50000
       utilities: 42000
-      other-living: 53000
+      other-living: 52700
+      interest: 300
       family-return: 40000
       business-expense: 60000
       tax: 45000

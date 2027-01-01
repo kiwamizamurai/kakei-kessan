@@ -77,7 +77,7 @@
   ("支出の伸びを収入の伸び以内に抑える", "累計の前年比" + signed-pct(growth(income(ytd), income(ly))) + "以内", "支出" + signed-pct(growth(expense(ytd), expense(ly))), "未達（継続）"),
 ), font: 12pt)
 #pagebreak()
-#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "貯蓄率の逆ツリー", "財政状態", "キャッシュ・フロー", "キャッシュ・アロケーション"))
+#section-divider("01", "決算概要", ("損益サマリー（3-way比較）", "剰余の増減分析", "貯蓄率の逆ツリー", "財政状態", "キャッシュ・フロー", "キャッシュ・アロケーション", "主な財務指標"))
 #pagebreak()
 #header("損益サマリー（累計）", subtitle: "単位：円、収入比は収入を100とした割合")
 #let pl-row(label, f) = (label, yen(f(ly)), pct(share(f(ly), income(ly))), yen(f(plan)), pct(share(f(plan), income(plan))), yen(f(ytd)), pct(share(f(ytd), income(ytd))), signed-pct(growth(f(ytd), f(ly))), signed-pct(growth(f(ytd), f(plan))))
@@ -164,6 +164,9 @@
   ("積立と返済は計画どおり", "NISAの積立18万円と自動車ローンの返済13.5万円を実行した。"),
   ("手元資金は減少", "取崩しは8.7万円。流動性は6ヶ月分を保っている。"),
 ), size: 12pt)
+#pagebreak()
+#header("主な財務指標", subtitle: "第" + str(q) + "四半期累計。残高は期末時点")
+#indicator-slide(accounts, data)
 #if "allocation-plan" in data [
   #pagebreak()
   #header("資金配分の計画と進捗", subtitle: "単位：円、実績は第" + str(q) + "四半期累計")

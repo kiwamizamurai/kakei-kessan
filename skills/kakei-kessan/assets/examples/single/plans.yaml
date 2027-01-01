@@ -12,7 +12,8 @@
       rent: 72000
       food: 32000
       utilities: 20000
-      other-living: 31000
+      other-living: 30200
+      interest: 800
       family-return: 34000
       insurance: 8000
       tax: 70000

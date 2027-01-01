@@ -9,7 +9,8 @@ months:
       food: 60500
       utilities: 26200
       education: 52700
-      other-living: 57600
+      other-living: 56100
+      interest: 1500
       return-ordinary: 32500
       return-memorial: 5200
       return-special: 22300
@@ -25,7 +26,8 @@ months:
       food: 60400
       utilities: 26100
       education: 52700
-      other-living: 57500
+      other-living: 56000
+      interest: 1500
       return-ordinary: 32500
       return-memorial: 5100
       return-special: 22200
@@ -41,7 +43,8 @@ months:
       food: 106100
       utilities: 45900
       education: 92500
-      other-living: 101000
+      other-living: 99500
+      interest: 1500
       return-ordinary: 57000
       return-memorial: 9000
       return-special: 39000
@@ -58,7 +61,8 @@ months:
       food: 53000
       utilities: 22900
       education: 46100
-      other-living: 50400
+      other-living: 48900
+      interest: 1500
       return-ordinary: 36400
       return-memorial: 4600
       insurance: 15700
@@ -76,7 +80,8 @@ months:
       food: 53200
       utilities: 23000
       education: 46400
-      other-living: 50700
+      other-living: 49200
+      interest: 1500
       return-ordinary: 24800
       return-memorial: 3200
       insurance: 15800
@@ -93,7 +98,8 @@ months:
       food: 52100
       utilities: 22500
       education: 45400
-      other-living: 49600
+      other-living: 48100
+      interest: 1500
       return-ordinary: 24800
       return-memorial: 3200
       insurance: 15500
@@ -111,7 +117,8 @@ months:
       food: 53500
       utilities: 23100
       education: 46700
-      other-living: 50900
+      other-living: 49400
+      interest: 1500
       return-ordinary: 15800
       return-memorial: 1900
       return-special: 10300
@@ -130,7 +137,8 @@ months:
       food: 42900
       utilities: 18500
       education: 37300
-      other-living: 40800
+      other-living: 39300
+      interest: 1500
       return-ordinary: 54400
       return-memorial: 6400
       return-special: 35200
@@ -149,7 +157,8 @@ months:
       food: 140000
       utilities: 60500
       education: 122000
-      other-living: 133100
+      other-living: 131600
+      interest: 1500
       return-ordinary: 14800
       return-memorial: 1700
       return-special: 9500
@@ -167,7 +176,8 @@ months:
       food: 53200
       utilities: 23000
       education: 46400
-      other-living: 50700
+      other-living: 49200
+      interest: 1500
       return-ordinary: 11700
       return-memorial: 1800
       return-special: 15500
@@ -185,7 +195,8 @@ months:
       food: 36300
       utilities: 15700
       education: 31700
-      other-living: 34600
+      other-living: 33100
+      interest: 1500
       return-ordinary: 64800
       return-memorial: 9600
       return-special: 85600
@@ -203,7 +214,8 @@ months:
       food: 52800
       utilities: 22800
       education: 46000
-      other-living: 50200
+      other-living: 48700
+      interest: 1500
       return-ordinary: 10500
       return-memorial: 1600
       return-special: 13900
@@ -231,7 +243,8 @@ months:
       food: 57000
       utilities: 24600
       education: 49700
-      other-living: 54300
+      other-living: 52800
+      interest: 1500
       return-ordinary: 30600
       return-memorial: 3400
       insurance: 14000
@@ -248,7 +261,8 @@ months:
       food: 53800
       utilities: 23300
       education: 46900
-      other-living: 51200
+      other-living: 49700
+      interest: 1500
       return-ordinary: 23400
       return-memorial: 2600
       insurance: 13200
@@ -267,7 +281,8 @@ months:
       food: 119200
       utilities: 51500
       education: 103900
-      other-living: 113400
+      other-living: 111900
+      interest: 1500
       return-ordinary: 31000
       return-memorial: 14000
       return-special: 65000
@@ -296,7 +311,8 @@ months:
       food: 56100
       utilities: 24800
       education: 52800
-      other-living: 50600
+      other-living: 49100
+      interest: 1500
       return-ordinary: 32000
       insurance: 16100
       tax: 108100
@@ -313,7 +329,8 @@ months:
       food: 56500
       utilities: 24900
       education: 53200
-      other-living: 50900
+      other-living: 49400
+      interest: 1500
       return-ordinary: 28000
       insurance: 16300
       tax: 109000
@@ -330,7 +347,8 @@ months:
       food: 54300
       utilities: 24000
       education: 51100
-      other-living: 48900
+      other-living: 47400
+      interest: 1500
       return-ordinary: 30000
       return-memorial: 12000
       insurance: 15600
@@ -348,7 +366,8 @@ months:
       food: 56600
       utilities: 25000
       education: 53400
-      other-living: 51100
+      other-living: 49600
+      interest: 1500
       return-ordinary: 29000
       insurance: 16300
       tax: 109200
@@ -365,7 +384,8 @@ months:
       food: 45900
       utilities: 20300
       education: 43300
-      other-living: 41400
+      other-living: 39900
+      interest: 1500
       return-ordinary: 32000
       return-memorial: 10000
       return-special: 60000
@@ -385,7 +405,8 @@ months:
       food: 147100
       utilities: 64900
       education: 138400
-      other-living: 132600
+      other-living: 131100
+      interest: 1500
       return-ordinary: 29000
       insurance: 42400
       tax: 283500
@@ -402,7 +423,8 @@ months:
       food: 55700
       utilities: 24600
       education: 52400
-      other-living: 50200
+      other-living: 48700
+      interest: 1500
       return-ordinary: 30000
       insurance: 22600
       tax: 107600
@@ -419,7 +441,8 @@ months:
       food: 36600
       utilities: 16200
       education: 34500
-      other-living: 33000
+      other-living: 31500
+      interest: 1500
       return-ordinary: 32000
       return-memorial: 15000
       return-special: 120000
@@ -438,7 +461,8 @@ months:
       food: 55200
       utilities: 24300
       education: 51900
-      other-living: 49700
+      other-living: 48200
+      interest: 1500
       return-ordinary: 28000
       insurance: 22500
       tax: 106600
@@ -468,7 +492,8 @@ months:
       food: 63000
       utilities: 26000
       education: 45000
-      other-living: 45000
+      other-living: 43500
+      interest: 1500
       return-ordinary: 25000
       return-memorial: 6000
       insurance: 20000
@@ -500,7 +525,8 @@ months:
       food: 62000
       utilities: 28000
       education: 45000
-      other-living: 43000
+      other-living: 41500
+      interest: 1500
       return-ordinary: 30000
       insurance: 20000
       tax: 95000
@@ -540,7 +566,8 @@ months:
       food: 79000
       utilities: 27000
       education: 75000
-      other-living: 278500
+      other-living: 277000
+      interest: 1500
       return-ordinary: 32000
       return-memorial: 15000
       return-special: 70000
@@ -560,6 +587,8 @@ months:
 years:
   "2024":
     pl:
+      tax: 1454000
+      interest: 18000
       income: 6200000
       expense: 5780000
       living: 3600000
@@ -567,7 +596,7 @@ years:
       return-memorial: 50000
       return-special: 220000
     oci: {valuation: 12000}
-    bs: {assets: 2400000, equity: 1135500, cash: 1863500}
+    bs: {assets: 2400000, equity: 1135500, cash: 1863500, auto-loan: 1245000}
     cf: {operating: -20000, investing: -180000, financing: -180000}
     saving: 180000
     members: 4
