@@ -7,6 +7,7 @@
   <a href="https://github.com/kiwamizamurai/kakei-kessan/actions/workflows/build.yml"><img src="https://github.com/kiwamizamurai/kakei-kessan/actions/workflows/build.yml/badge.svg" alt="build"></a>
   <a href="https://kiwamizamurai.github.io/kakei-kessan/getting-started/"><img src="https://img.shields.io/badge/Claude_Desktop-%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B-D97757?logo=claude&logoColor=white" alt="Claude Desktop で始める"></a>
   <a href="https://kiwamizamurai.github.io/kakei-kessan/getting-started/"><img src="https://img.shields.io/badge/Claude_Code-%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B-37352F?logo=claude&logoColor=white" alt="Claude Code で始める"></a>
+  <a href="https://kiwamizamurai.github.io/kakei-kessan/getting-started/"><img src="https://img.shields.io/badge/Claude_Cowork-%E8%A9%A6%E9%A8%93%E7%9A%84-8A8984?logo=claude&logoColor=white" alt="Claude Cowork で始める（試験的）"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37352F" alt="License: MIT"></a>
   <a href="https://typst.app/"><img src="https://img.shields.io/badge/typst-0.15-239DAD" alt="Typst 0.15"></a>
 </p>
@@ -40,6 +41,8 @@ https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをイ�
 5. 文章を書いて PDF を出す
 
 最初にできるのは簡易版（短信 1 ページと説明資料のスライド）です。翌月からは「11月の決算をやって」と頼むと、前月比と推移が増えます。下の出力の例にある通常版は、データがたまってから頼めます。
+
+Claude Cowork で使う場合は、[kakei-kessan.zip](https://github.com/kiwamizamurai/kakei-kessan/releases/latest/download/kakei-kessan.zip) を claude.ai/plugins にアップロードします（試験的。[手順](https://kiwamizamurai.github.io/kakei-kessan/getting-started/)）。
 
 自分でインストールする場合（`gh skill` は GitHub CLI のプレビュー機能です）：
 

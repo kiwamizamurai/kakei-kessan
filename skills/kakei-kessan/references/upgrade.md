@@ -21,3 +21,4 @@ bash <skill>/scripts/upgrade.sh
 | 版 | 移行 |
 | --- | --- |
 | 0.1.0 | 最初の版 |
+| 0.2.0 | 移行は不要（Claude Cowork 用の準備を追加） |

@@ -2,9 +2,9 @@
 name: kakei-kessan
 description: 家計を上場企業の開示書類（決算短信・有価証券報告書・決算説明資料）の様式で PDF にする。「家計の決算を始めたい」「11月の決算をやって」「今月の明細を集めて」「有価証券報告書を作って」「数字合ってるか見て」のような、家計簿・家計の決算・月次締め・kakei-kessan に関する依頼で使う。
 license: MIT
-compatibility: typst 0.15 以上と Noto CJK フォントが必要（PNG での確認に pdftoppm）。bash が使える macOS と Linux 向け。サイトからの明細収集には Claude in Chrome が必要（なくても CSV や手入力で使える）。
+compatibility: typst 0.15 以上と Noto CJK フォントが必要（PNG での確認に pdftoppm）。bash が使える macOS と Linux 向け（Claude Cowork の隔離環境は bootstrap.sh で準備する）。サイトからの明細収集には Claude in Chrome が必要（なくても CSV や手入力で使える）。
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # 家計の決算
@@ -43,6 +43,7 @@ metadata:
 | 数字の確認 | `references/figure-check.md` |
 | 文章を書く・直す | `references/writing.md` |
 | 下書きを直す、相談する | `references/review.md` |
+| Claude Cowork や claude.ai など、クラウドの隔離環境で動いている | 最初に `references/cowork.md` |
 | data のキーが分からない | `references/data-keys.md` |
 | 本体を新しくする | `references/upgrade.md` |
 
