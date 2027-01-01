@@ -5,6 +5,8 @@
 
 <p align="center">
   <a href="https://github.com/kiwamizamurai/kakei-kessan/actions/workflows/build.yml"><img src="https://github.com/kiwamizamurai/kakei-kessan/actions/workflows/build.yml/badge.svg" alt="build"></a>
+  <a href="https://kiwamizamurai.github.io/kakei-kessan/getting-started/"><img src="https://img.shields.io/badge/Claude_Desktop-%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B-D97757?logo=claude&logoColor=white" alt="Claude Desktop で始める"></a>
+  <a href="https://kiwamizamurai.github.io/kakei-kessan/getting-started/"><img src="https://img.shields.io/badge/Claude_Code-%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B-37352F?logo=claude&logoColor=white" alt="Claude Code で始める"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37352F" alt="License: MIT"></a>
   <a href="https://typst.app/"><img src="https://img.shields.io/badge/typst-0.15-239DAD" alt="Typst 0.15"></a>
 </p>
@@ -23,7 +25,7 @@ AI エージェントに話しかけて、毎月・四半期・年度ごとに�
 
 ## はじめかた
 
-AI エージェント（Claude Code を想定）に、次の 1 行を渡します。
+[はじめかたのページ](https://kiwamizamurai.github.io/kakei-kessan/getting-started/)のボタンを押すと、指示文が入った状態で Claude Desktop か Claude Code が開きます。手で渡す場合は、AI エージェントに次の 1 行を渡します。
 
 ```
 https://github.com/kiwamizamurai/kakei-kessan の kakei-kessan スキルをインストールして、家計の決算を始めて
