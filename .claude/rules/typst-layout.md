@@ -16,7 +16,7 @@ paths:
 - フォントは `lib/theme.typ` の `SERIF`（短信・有報）と `SANS`（説明資料）。
 - 編集したら `mise run check` で、警告もエラーも出ないことを確かめる。
 
-## 短信・有報（`earnings-report.typ`、`securities-report.typ`）
+## 短信・有報・規約（`earnings-report.typ`、`securities-report.typ`、`household-rules.typ`）
 
 - 表は `grid-table`（数値表。文字だけの表は `numeric: false`）、財務諸表は `statement` と `line-item` `section-row` `subtotal-row` `total-row`。
 - 財務諸表の科目行は `account-lines` / `grouped-lines` / `cash-flow-rows` で木から生成する。

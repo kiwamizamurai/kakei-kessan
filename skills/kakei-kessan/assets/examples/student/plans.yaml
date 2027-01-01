@@ -43,7 +43,7 @@
     - {label: "投資有価証券の価格が下がる", account: "securities", rate: -0.2}
   equipment-plans:
     - {name: "パソコンの更新", timing: "卒業後", budget: 150000, funding: "自己資金", note: "就労後の更新を想定"}
-  filing: {basis: "家計規約第○条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
+  filing: {basis: "家計規約第5条（金融商品取引法第24条第1項に準拠）", inspection-place: "自宅"}
   long-term:
     surplus: [-163000, -120000, 300000]
     initial-surplus: [-120000, -120000, 300000]

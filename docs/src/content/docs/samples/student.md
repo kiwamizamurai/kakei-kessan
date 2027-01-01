@@ -36,3 +36,4 @@ sidebar:
 | 質疑応答要旨 | [student-quarterly_qa-summary.pdf](/kakei-kessan/samples/student-quarterly_qa-summary.pdf) |
 | 固定資産の取得に関するお知らせ | [student-quarterly_acquisition-notice.pdf](/kakei-kessan/samples/student-quarterly_acquisition-notice.pdf) |
 | 有価証券報告書 | [student-annual_securities-report.pdf](/kakei-kessan/samples/student-annual_securities-report.pdf) |
+| 家計規約 | [student-annual_household-rules.pdf](/kakei-kessan/samples/student-annual_household-rules.pdf) |
